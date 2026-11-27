@@ -1,0 +1,152 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql";
+
+export const VIEWS: { id: AppView; label: string; short: string }[] = [
+  { id: "dashboard", label: "Enrollment Dashboard", short: "Dashboard" },
+  { id: "ipeds", label: "IPEDS 12-Month Enrollment", short: "IPEDS E12" },
+  { id: "hei", label: "Ohio HEI Files", short: "HEI" },
+  { id: "validation", label: "Edit Checks", short: "Edit Checks" },
+  { id: "dictionary", label: "Data Dictionary", short: "Dictionary" },
+  { id: "sql", label: "SQL", short: "SQL" },
+];
+
+const GITHUB_REPO_URL = "https://github.com/MikeCostarella/IR_ReportingSandbox";
+const MY_WEBSITE_URL = "https://mikecostarella.github.io/MyWebSite/";
+const STATEHOUSE_HOME_URL = "https://mikecostarella.github.io/StatehouseHome/";
+
+// Statewide "State of Ohio" projects, surfaced as their own menu section.
+const OHIO_PAGES: { label: string; url: string }[] = [
+  { label: "Counties Hub", url: "https://mikecostarella.github.io/OhioCounties/" },
+  { label: "Learning Institutions", url: "https://mikecostarella.github.io/OhioLearningInstitutions/" },
+  { label: "Hospitals", url: "https://mikecostarella.github.io/OhioHospitals/" },
+  { label: "State Vendors", url: "https://mikecostarella.github.io/OhioStateVendors/" },
+  { label: "Liquor Permits", url: "https://mikecostarella.github.io/OhioLiquorPermits/" },
+  { label: "Corrections", url: "https://mikecostarella.github.io/OhioCorrections/" },
+].sort((a, b) => a.label.localeCompare(b.label));
+
+// The specifications the sandbox's file formats were built from.
+const DATA_LINKS: { label: string; url: string }[] = [
+  { label: "IPEDS survey materials & import specs", url: "https://surveys.nces.ed.gov/ipeds/public/survey-materials/index" },
+  { label: "IPEDS 12-Month Enrollment overview", url: "https://nces.ed.gov/ipeds/use-the-data/survey-components/9/12-month-enrollment" },
+  { label: "ODHE HEI system", url: "https://highered.ohio.gov/data-reports/hei-system" },
+  { label: "HEI file documentation — SN file", url: "https://highered.ohio.gov/data-reports/hei-system/hei-file-doc/hei-enrollment/hei-sn" },
+  { label: "HEI file documentation — SE file", url: "https://highered.ohio.gov/data-reports/hei-system/hei-file-doc/hei-enrollment/hei-se" },
+  { label: "Ellucian ODS GOVERNMENT_STUDENT view", url: "https://reports.utoledo.edu/metadata/metadata92/GOVERNMENT_STUDENT_ODS_target.html" },
+  { label: "Intro to HEI & IPEDS (course)", url: "https://mikecostarella.github.io/CS_IntroToHEI_IPEDS/" },
+];
+
+interface Props {
+  view: AppView;
+  onViewChange: (v: AppView) => void;
+  onExportCsv: () => void;
+  onDownloadFiles: () => void;
+  onHelp: () => void;
+  onAbout: () => void;
+}
+
+/**
+ * Hamburger accordion menu (left of the title). Sections: View, Tools,
+ * Data Sources, My Ohio Pages, and Links. Each section header is a
+ * collapsible toggle; the collapsed set persists while the app is open.
+ * Opens on click; closes on outside click / Escape.
+ */
+export default function MainMenu(p: Props) {
+  const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(["Tools", "Data Sources", "My Ohio Pages", "Links"]));
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDocMouseDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDocMouseDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocMouseDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const toggleSection = (name: string) =>
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+      return next;
+    });
+
+  const act = (fn: () => void) => () => {
+    fn();
+    setOpen(false);
+  };
+
+  const Section = ({ title, children }: { title: string; children: ReactNode }) => {
+    const isOpen = !collapsed.has(title);
+    return (
+      <>
+        <button type="button" className="menu-section-label menu-section-toggle" aria-expanded={isOpen} onClick={() => toggleSection(title)}>
+          <span>{title}</span>
+          <span className="menu-chevron" aria-hidden="true">{isOpen ? "▾" : "▸"}</span>
+        </button>
+        {isOpen && children}
+      </>
+    );
+  };
+
+  const Radio = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => (
+    <button type="button" role="menuitemradio" aria-checked={on} className={`menu-item${on ? " active" : ""}`} onClick={onClick}>
+      {label}
+    </button>
+  );
+
+  const Ext = ({ label, url }: { label: string; url: string }) => (
+    <a role="menuitem" className="menu-item menu-link" href={url} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+      {label} &#8599;
+    </a>
+  );
+
+  return (
+    <div id="main-menu" ref={ref}>
+      <button id="main-menu-btn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="menu-bars" aria-hidden="true"><span /><span /><span /></span>
+      </button>
+
+      {open && (
+        <div id="main-menu-dropdown" role="menu">
+          <Section title="View">
+            {VIEWS.map((v) => (
+              <Radio key={v.id} on={p.view === v.id} label={v.label} onClick={act(() => p.onViewChange(v.id))} />
+            ))}
+          </Section>
+
+          <Section title="Tools">
+            <button type="button" role="menuitem" className="menu-item" onClick={act(p.onDownloadFiles)}>Download submission files</button>
+            <button type="button" role="menuitem" className="menu-item" onClick={act(p.onExportCsv)}>Download this view as CSV</button>
+            <button type="button" role="menuitem" className="menu-item" onClick={act(p.onHelp)}>Help</button>
+            <button type="button" role="menuitem" className="menu-item" onClick={act(p.onAbout)}>About the sandbox</button>
+          </Section>
+
+          <Section title="Data Sources">
+            {DATA_LINKS.map((l) => <Ext key={l.url} label={l.label} url={l.url} />)}
+          </Section>
+
+          <Section title="My Ohio Pages">
+            {OHIO_PAGES.map((pg) => <Ext key={pg.url} label={pg.label} url={pg.url} />)}
+          </Section>
+
+          <Section title="Links">
+            <Ext label="GitHub Actions" url={`${GITHUB_REPO_URL}/actions`} />
+            <Ext label="GitHub Repository" url={GITHUB_REPO_URL} />
+            <Ext label="MyWebSite" url={MY_WEBSITE_URL} />
+            <Ext label="Statehouse Home" url={STATEHOUSE_HOME_URL} />
+          </Section>
+        </div>
+      )}
+    </div>
+  );
+}

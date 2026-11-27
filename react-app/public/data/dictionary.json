@@ -1,0 +1,1452 @@
+{
+ "objects": [
+  {
+   "name": "ACADEMIC_OUTCOME",
+   "kind": "table",
+   "rows": 594,
+   "description": "One row per award conferred: program, degree, CIP, IPEDS award category (ODS ACADEMIC_OUTCOME).",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "OUTCOME_NUMBER",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "OUTCOME_GRADUATION_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STATUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DEGREE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM_CLASSIFICATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "AWARD_CATEGORY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "ACADEMIC_PERIOD",
+   "kind": "table",
+   "rows": 5,
+   "description": "Banner term codes with HEI year/term equivalents and the 12-month window flag.",
+   "columns": [
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "ACADEMIC_PERIOD_DESC",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "ACADEMIC_YEAR",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_YEAR",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_TERM",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "START_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "END_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "IN_E12_PERIOD",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "CENSUS_SNAPSHOT",
+   "kind": "table",
+   "rows": 5,
+   "description": "Census date per term and whether the term's reporting data is frozen.",
+   "columns": [
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "CENSUS_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "FROZEN_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "FROZEN_AT",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "FROZEN_BY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "COURSE_SECTION",
+   "kind": "table",
+   "rows": 707,
+   "description": "One row per CRN per term: subject, number, level, credits, instruction method (ODS COURSE_SECTION).",
+   "columns": [
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "COURSE_REFERENCE_NUMBER",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "SUBJECT",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COURSE_NUMBER",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COURSE_TITLE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COURSE_LEVEL",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CREDIT_HOURS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "INSTRUCTION_METHOD",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CAMPUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "MAX_ENROLLMENT",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "DATA_DEFECT",
+   "kind": "table",
+   "rows": 7,
+   "description": "Sandbox-only: the defects planted in the synthetic data and the edit each should trip.",
+   "columns": [
+    {
+     "name": "DEFECT_ID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "KIND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DESCRIPTION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "EXPECTED_CATCH",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "ENROLLMENT",
+   "kind": "table",
+   "rows": 16528,
+   "description": "One row per person per term enrolled: status, time status, total credits (ODS ENROLLMENT).",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "ENROLLMENT_STATUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "ENROLLED_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CURRENT_TIME_STATUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_CREDITS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "ENROLLMENT_ADD_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "GOVERNMENT_STUDENT",
+   "kind": "table",
+   "rows": 16528,
+   "description": "One row per person per term per program: the IPEDS-oriented view \u2014 level, classification, population, time status, CIP, race rollup, residency, census FTE, cumulative GPA fields, distance-ed and high-school flags, HEI admission area and subsidy status (ODS GOVERNMENT_STUDENT).",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM_NUMBER",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "PRIMARY_PROGRAM_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STUDENT_LEVEL",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STUDENT_CLASSIFICATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STUDENT_CLASSIFICATION_BOAP",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STUDENT_POPULATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "ADMISSIONS_POPULATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CURRENT_TIME_STATUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DEGREE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COLLEGE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "MAJOR",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM_CLASSIFICATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PRIM_ETHNICITY_CATEGORY",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PRIM_ETHNICITY_CATEGORY_DESC",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RESIDENCY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CAMPUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_CREDITS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_CREDITS_ATTEMPTED",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_CREDITS_EARNED",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_GPA_CREDITS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "TOTAL_QUALITY_POINTS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CUMULATIVE_GPA",
+     "type": "REAL",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CENSUS_FTE_1",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "ENROLL_CENSUS_DATE1_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DISTANCE_ED_ALL_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DISTANCE_ED_SOME_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HIGH_SCHOOL_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DUAL_ENROLL_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "LIVING_ARRANGEMENT",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_ADMISSION_AREA",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_SUBSIDY_ELIGIBILITY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "INSTITUTION",
+   "kind": "table",
+   "rows": 1,
+   "description": "The reporting institution: IPEDS unit id and HEI institution/campus codes.",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "HEI_INSTITUTION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_CAMPUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "NAME",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CITY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STATE_PROVINCE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "PERSON_DETAIL",
+   "kind": "table",
+   "rows": 5636,
+   "description": "One row per person: name, birth date, sex, race/ethnicity indicators, citizenship, address (ODS PERSON_DETAIL / GOVERNMENT_STUDENT demographics).",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "ID",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "LAST_NAME",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "FIRST_NAME",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "BIRTH_DATE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "GENDER",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HISPANIC_LATINO_ETHNICITY_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_AMERICAN_INDIAN_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_ASIAN_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_BLACK_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_PACIFIC_ISLANDER_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_WHITE_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "RACE_COUNT",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CITIZENSHIP_TYPE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "NATION_OF_CITIZENSHIP",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STATE_PROVINCE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COUNTY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "POSTAL_CODE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HS_GRAD_YEAR",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "FIRST_GENERATION_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "PROGRAM",
+   "kind": "table",
+   "rows": 23,
+   "description": "Curriculum reference: degree, college, major, CIP code, HEI program/subject codes, degree-seeking flag.",
+   "columns": [
+    {
+     "name": "PROGRAM",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": false
+    },
+    {
+     "name": "PROGRAM_DESC",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "STUDENT_LEVEL",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DEGREE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COLLEGE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "COLLEGE_DESC",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DEPARTMENT",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "MAJOR",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "MAJOR_DESC",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "PROGRAM_CLASSIFICATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_PROGRAM_CODE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "HEI_SUBJECT_CODE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "DEGREE_SEEKING_IND",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    }
+   ]
+  },
+  {
+   "name": "STUDENT_COURSE",
+   "kind": "table",
+   "rows": 67053,
+   "description": "One row per registration: status, credits, final grade, quality points (ODS STUDENT_COURSE).",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "COURSE_REFERENCE_NUMBER",
+     "type": "TEXT",
+     "pk": true,
+     "notnull": true
+    },
+    {
+     "name": "REGISTRATION_STATUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "CREDIT_HOURS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": true
+    },
+    {
+     "name": "FINAL_GRADE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "QUALITY_POINTS",
+     "type": "REAL",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_partA",
+   "kind": "view",
+   "rows": 141,
+   "description": "IPEDS E12 Part A cells: headcount by line / race / sex.",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SURVSECT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PART",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "LINE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SEX",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "COUNT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_partB",
+   "kind": "view",
+   "rows": 1,
+   "description": "IPEDS E12 Part B: instructional activity (credit hours, doctoral FTE).",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SURVSECT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PART",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CREDHRSU",
+     "type": "INT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CONTHRS",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CREDHRSG",
+     "type": "INT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RDOCFTE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_partC",
+   "kind": "view",
+   "rows": 3,
+   "description": "IPEDS E12 Part C: distance-education counts by group.",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SURVSECT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PART",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "LINE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ENROLL_EXCLUSIVE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ENROLL_SOME",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_partD",
+   "kind": "view",
+   "rows": 1,
+   "description": "IPEDS E12 Part D: students of unknown sex by level.",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SURVSECT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PART",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "FYSEXUG",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "FYSEXG",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_partE",
+   "kind": "view",
+   "rows": 15,
+   "description": "IPEDS E12 Part E: high-school students by race / sex.",
+   "columns": [
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SURVSECT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PART",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SEX",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "COUNT",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_e12_student",
+   "kind": "view",
+   "rows": 4647,
+   "description": "IPEDS 12-Month Enrollment: one row per unduplicated student with the survey attributes derived.",
+   "columns": [
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STUDENT_ID",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "UNITID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STUDENT_LEVEL",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_FULL_TIME",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_FIRST_TIME",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_TRANSFER",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_DEGREE_CERT_SEEKING",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_HIGH_SCHOOL",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "IS_DUAL",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_ETHNICITY",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SEX",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "GENDER_DETAIL",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DISTANCE_ED_ALL",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DISTANCE_ED_SOME",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DEGREE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "COLLEGE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PROGRAM_CLASSIFICATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "TERMS_ENROLLED",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_hei_se",
+   "kind": "view",
+   "rows": 16528,
+   "description": "HEI Student Entrance (SE) field values per student per term.",
+   "columns": [
+    {
+     "name": "HEI_YEAR",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "HEI_TERM",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STUDENT_IDENTIFIER",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "INSTITUTION_ASSIGNED_ID_SWITCH",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ADMISSION_AREA",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SEX",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DATE_OF_BIRTH",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "HISPANIC_LATINO",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_AMERICAN_INDIAN",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_ASIAN",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_BLACK",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_PACIFIC_ISLANDER",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RACE_WHITE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "NONRESIDENT_ALIEN",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "COUNTRY_OF_RESIDENCE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STATE_OF_RESIDENCE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "COUNTY_OF_RESIDENCE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ZIP_CODE",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "HS_GRADUATION_YEAR",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "FIRST_GENERATION",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DELETE_SWITCH",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  },
+  {
+   "name": "v_hei_sn",
+   "kind": "view",
+   "rows": 16528,
+   "description": "HEI Student Enrollment (SN) field values per student per term.",
+   "columns": [
+    {
+     "name": "HEI_YEAR",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "HEI_TERM",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ACADEMIC_PERIOD",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CAMPUS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STUDENT_IDENTIFIER",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "STUDENT_RANK",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "RESIDENCY_STATUS",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SPECIAL_STATUS",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "SUBSIDY_ELIGIBILITY",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CUM_GPA_CREDIT_HOURS_H",
+     "type": "INT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CUM_GPA_QUALITY_POINTS_H",
+     "type": "INT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "CUM_CREDIT_HOURS_EARNED_H",
+     "type": "INT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "ACADEMIC_PROGRAM_CODE",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "MAJOR_FIELD_OF_STUDY",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "LIVING_ARRANGEMENTS",
+     "type": "TEXT",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "INCARCERATED_STATUS",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "DELETE_SWITCH",
+     "type": "",
+     "pk": false,
+     "notnull": false
+    },
+    {
+     "name": "PERSON_UID",
+     "type": "INTEGER",
+     "pk": false,
+     "notnull": false
+    }
+   ]
+  }
+ ]
+}

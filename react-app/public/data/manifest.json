@@ -1,0 +1,20 @@
+{
+ "built": "2026-11-27T10:55:18-05:00",
+ "files": [
+  "e12.json",
+  "hei.json",
+  "validation.json",
+  "dashboard.json",
+  "dictionary.json",
+  "sql.json",
+  "12MonthEnrollment_AllParts_2026-11-27.txt",
+  "12MonthEnrollment_readable.csv",
+  "MVSU_SN_2025AU.txt",
+  "MVSU_SE_2025AU.csv",
+  "MVSU_SN_2025AU_rejects.csv"
+ ],
+ "e12File": "12MonthEnrollment_AllParts_2026-11-27.txt",
+ "snFile": "MVSU_SN_2025AU.txt",
+ "seFile": "MVSU_SE_2025AU.csv",
+ "rejectsFile": "MVSU_SN_2025AU_rejects.csv"
+}

@@ -1,0 +1,113 @@
+# IR Reporting Sandbox
+
+A working model of the reporting cycle an institutional-research office runs:
+student data lands in Banner, the Operational Data Store (ODS) flattens it for
+reporting, the analyst extracts it with SQL, checks it, files it with the
+federal government (**IPEDS**) and the state (**Ohio HEI**), and turns the same
+data into dashboards. Built as a React + TypeScript + Vite PWA on GitHub Pages
+over a Python/SQLite data pipeline.
+
+**Live site:** https://mikecostarella.github.io/IR_ReportingSandbox/
+
+Created by Mike Costarella, Costarella Innovations, LLC.
+
+> **Every number in this sandbox is synthetic.** "Mahoning Valley State
+> University" does not exist, IPEDS unit id 999999 is the test id, and no real
+> student, employee or institution is represented. It is a sandbox built to
+> talk through the file layouts and the work — not a claim of prior IR
+> experience.
+
+## What it does
+
+- **Enrollment Dashboard** — census headcount by term and level, FTE, full-time
+  share, first-year retention, mix by college / classification / entry
+  population / race-ethnicity (IPEDS rollup) / residency / home county, distance
+  education, awards, largest programs.
+- **IPEDS 12-Month Enrollment** — the E12 survey built from the ODS: the Part A
+  matrix (line × race/ethnicity × sex), Parts B–F, the **key-value pair upload
+  file** exactly as the IPEDS Data Collection System takes it, and a plain-English
+  account of how each cell is derived.
+- **Ohio HEI files** — the **Student Enrollment (SN)** fixed-width file with
+  its header record and 59-column layout (rendered with a column ruler and each
+  field shaded), the **Student Entrance (SE)** file in HEI's CSV form, the code
+  tables, and the records the pre-submission edits held back.
+- **Edit Checks** — twenty pre-submission rules across the ODS, IPEDS and HEI,
+  each with its rule, severity, rows caught and a sample; plus the seven defects
+  deliberately planted in the data and whether each was caught (7 of 7).
+- **Data Dictionary** — every table and view with its columns and row counts.
+- **SQL** — the schema, derivation and survey-view scripts, copyable.
+- Fleet **hamburger accordion menu** (View, Tools, Data Sources, My Ohio Pages,
+  Links), **view tabs** callable from the URL (`#/view/ipeds`, `#/view/hei`, …),
+  a **help pane** that slides in at the right edge, CSV export of the current
+  view (UTF-8 BOM, RFC-4180), download of the submission files, and a **build
+  timestamp** in the footer. Installable PWA.
+
+## What is real, and what is not
+
+| Real (from published specifications) | Sandbox assumption |
+|---|---|
+| IPEDS key-value pair file format; E12 Part/line/key structure; Part A line numbers for 4-year degree-granting institutions; race/ethnicity rollup rules | The institution, every person and registration, the credit-hour FTE divisors |
+| ODHE HEI header record (institution · file type · year · term · record count) and text-file rules (fixed length, left-justified, CRLF, no trailing line break) | — |
+| HEI SN record layout, all 59 columns | Rank, residency and special-status **code values** (ODHE's verification tables could not be fetched; the HEI tab says which codes are documented and which are labelled assumptions) |
+| HEI SE field list and positions through column 34 | SE is written in HEI's CSV form rather than guessing the remaining fixed positions |
+| Ellucian ODS view and column names (`GOVERNMENT_STUDENT`, `PERSON_DETAIL`, `ENROLLMENT`, `COURSE_SECTION`, `STUDENT_COURSE`, `ACADEMIC_OUTCOME`) | The sandbox keeps a subset of each view's columns |
+
+Specification sources are linked under **Data Sources** in the app's menu and
+summarised in [`docs/specs.md`](docs/specs.md).
+
+## Repository layout
+
+```
+IR_ReportingSandbox/
+├─ tools/                      Python 3.10+, standard library only
+│  ├─ 01_generate_ods.py       synthetic ODS -> tools/out/ods.sqlite
+│  ├─ 02_export_ipeds_e12.py   IPEDS key-value upload file + e12.json
+│  ├─ 03_export_hei.py         HEI SN (fixed-width) + SE (csv) + hei.json
+│  ├─ 04_validate.py           edit checks -> validation.json
+│  ├─ build-data.py            runs 01–04, writes dashboard/dictionary/sql JSON,
+│  │                           stages everything into react-app/public/data/
+│  └─ sql/
+│     ├─ 001_schema.sql        ODS-shaped tables
+│     ├─ 010_derive.sql        race rollup, GPA, distance-ed derivations
+│     ├─ 020_ipeds_e12_views.sql  v_e12_student + Parts A–E as views
+│     └─ 030_hei_views.sql     v_hei_sn, v_hei_se
+├─ react-app/                  React 18 + TypeScript (strict) + Vite + vite-plugin-pwa
+│  ├─ public/data/             the staged JSON and submission files (committed)
+│  └─ src/
+│     ├─ views/                Dashboard, Ipeds, Hei, Validation, Dictionary, Sql
+│     ├─ components/           MainMenu, BuildStamp, BarChart, TrendChart, Panels
+│     └─ styles/               tokens.css (fleet palette), global.css
+├─ docs/specs.md               what was verified about each format, and where
+└─ .github/workflows/deploy.yml  build react-app/ and deploy to GitHub Pages
+```
+
+## Rebuilding the data
+
+```powershell
+cd C:\projects\IR_ReportingSandbox\tools; python build-data.py
+```
+
+Deterministic for a given seed (`--seed`, default 20261201); `--students` sets
+the approximate Fall 2025 headcount. Only `react-app/public/data/` changes; the
+SQLite database stays in `tools/out/` and is not committed.
+
+## Building the app
+
+```powershell
+cd C:\projects\IR_ReportingSandbox\react-app; npm install; npm run build
+```
+
+`npm run build` runs `tsc -b && vite build`. `npm run dev` serves it locally.
+
+## Data
+
+| What | Source |
+|---|---|
+| IPEDS import specifications | https://surveys.nces.ed.gov/ipeds/public/survey-materials/index |
+| IPEDS 12-Month Enrollment | https://nces.ed.gov/ipeds/use-the-data/survey-components/9/12-month-enrollment |
+| ODHE HEI file documentation — SN, SE | https://highered.ohio.gov/data-reports/hei-system/hei-file-doc/hei-enrollment/hei-sn · …/hei-se |
+| ODHE HEI data reporters training (header record, text-file rules, submission windows) | https://dam.assets.ohio.gov/image/upload/highered.ohio.gov/hei/COF-HEI_Data_Reporters_Training_Sept_2026_FINAL.pdf |
+| Ellucian ODS reporting views | public ODS metadata sites, e.g. https://reports.utoledo.edu/metadata/metadata92/GOVERNMENT_STUDENT_ODS_target.html |
+| Key-value writer cross-check | IPEDSuploadables (R package) — https://github.com/AlisonLanski/IPEDSuploadables |
+
+© 2026 Costarella Innovations, LLC. All rights reserved.

@@ -1,0 +1,2745 @@
+{
+ "generated": "2026-11-27T10:55:17-05:00",
+ "institution": {
+  "UNITID": 999999,
+  "HEI_INSTITUTION": "MVSU",
+  "HEI_CAMPUS": "MVSU",
+  "NAME": "Mahoning Valley State University (fictional)",
+  "CITY": "Youngstown",
+  "STATE_PROVINCE": "OH"
+ },
+ "terms": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "ACADEMIC_PERIOD_DESC": "Fall 2024",
+   "ACADEMIC_YEAR": "2425",
+   "HEI_YEAR": 2024,
+   "HEI_TERM": "AU",
+   "START_DATE": "2024-08-26",
+   "END_DATE": "2024-12-13",
+   "IN_E12_PERIOD": 0,
+   "CENSUS_DATE": "2024-09-09",
+   "FROZEN_IND": "Y",
+   "FROZEN_AT": "2024-09-09T17:00:00"
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "ACADEMIC_PERIOD_DESC": "Spring 2025",
+   "ACADEMIC_YEAR": "2425",
+   "HEI_YEAR": 2025,
+   "HEI_TERM": "SP",
+   "START_DATE": "2025-01-13",
+   "END_DATE": "2025-05-09",
+   "IN_E12_PERIOD": 0,
+   "CENSUS_DATE": "2025-01-27",
+   "FROZEN_IND": "Y",
+   "FROZEN_AT": "2025-01-27T17:00:00"
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "ACADEMIC_PERIOD_DESC": "Summer 2025",
+   "ACADEMIC_YEAR": "2526",
+   "HEI_YEAR": 2025,
+   "HEI_TERM": "SM",
+   "START_DATE": "2025-06-02",
+   "END_DATE": "2025-08-01",
+   "IN_E12_PERIOD": 1,
+   "CENSUS_DATE": "2025-06-09",
+   "FROZEN_IND": "Y",
+   "FROZEN_AT": "2025-06-09T17:00:00"
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "ACADEMIC_PERIOD_DESC": "Fall 2025",
+   "ACADEMIC_YEAR": "2526",
+   "HEI_YEAR": 2025,
+   "HEI_TERM": "AU",
+   "START_DATE": "2025-08-25",
+   "END_DATE": "2025-12-12",
+   "IN_E12_PERIOD": 1,
+   "CENSUS_DATE": "2025-09-08",
+   "FROZEN_IND": "Y",
+   "FROZEN_AT": "2025-09-08T17:00:00"
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "ACADEMIC_PERIOD_DESC": "Spring 2026",
+   "ACADEMIC_YEAR": "2526",
+   "HEI_YEAR": 2026,
+   "HEI_TERM": "SP",
+   "START_DATE": "2026-01-12",
+   "END_DATE": "2026-05-08",
+   "IN_E12_PERIOD": 1,
+   "CENSUS_DATE": "2026-01-26",
+   "FROZEN_IND": "N",
+   "FROZEN_AT": null
+  }
+ ],
+ "headcount": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 309,
+   "FTE": 354.6,
+   "CREDITS": 3192.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 216,
+   "FTE": 119.0,
+   "CREDITS": 1071.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 2790,
+   "FTE": 3592.3,
+   "CREDITS": 43110.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 694,
+   "FTE": 354.0,
+   "CREDITS": 4248.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 254,
+   "FTE": 286.1,
+   "CREDITS": 2575.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 234,
+   "FTE": 130.1,
+   "CREDITS": 1171.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 2652,
+   "FTE": 3421.2,
+   "CREDITS": 41057.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 623,
+   "FTE": 326.6,
+   "CREDITS": 3920.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 41,
+   "FTE": 45.7,
+   "CREDITS": 411.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 139,
+   "FTE": 77.0,
+   "CREDITS": 693.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 292,
+   "FTE": 355.2,
+   "CREDITS": 4263.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 496,
+   "FTE": 267.1,
+   "CREDITS": 3205.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 296,
+   "FTE": 344.2,
+   "CREDITS": 3098.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 234,
+   "FTE": 134.5,
+   "CREDITS": 1210.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 2848,
+   "FTE": 3694.1,
+   "CREDITS": 44331.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 817,
+   "FTE": 407.0,
+   "CREDITS": 4885.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 236,
+   "FTE": 273.9,
+   "CREDITS": 2465.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_LEVEL": "GR",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 197,
+   "FTE": 111.6,
+   "CREDITS": 1004.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "FT",
+   "N": 2467,
+   "FTE": 3192.6,
+   "CREDITS": 38313.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_LEVEL": "UG",
+   "CURRENT_TIME_STATUS": "PT",
+   "N": 693,
+   "FTE": 348.5,
+   "CREDITS": 4183.0
+  }
+ ],
+ "byCollege": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "GR",
+   "N": 145
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "UG",
+   "N": 529
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "CA",
+   "COLLEGE_DESC": "College of Creative Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 131
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "GR",
+   "N": 97
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "UG",
+   "N": 195
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "GR",
+   "N": 75
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "UG",
+   "N": 509
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "LA",
+   "COLLEGE_DESC": "College of Liberal Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 569
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "GR",
+   "N": 190
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "UG",
+   "N": 967
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "GR",
+   "N": 18
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "UG",
+   "N": 584
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "GR",
+   "N": 137
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "UG",
+   "N": 504
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "CA",
+   "COLLEGE_DESC": "College of Creative Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 128
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "GR",
+   "N": 89
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "UG",
+   "N": 175
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "GR",
+   "N": 66
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "UG",
+   "N": 459
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "LA",
+   "COLLEGE_DESC": "College of Liberal Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 531
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "GR",
+   "N": 176
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "UG",
+   "N": 914
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "GR",
+   "N": 20
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "UG",
+   "N": 564
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "GR",
+   "N": 58
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "UG",
+   "N": 123
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "CA",
+   "COLLEGE_DESC": "College of Creative Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 26
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "GR",
+   "N": 29
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "UG",
+   "N": 37
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "GR",
+   "N": 26
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "UG",
+   "N": 119
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "LA",
+   "COLLEGE_DESC": "College of Liberal Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 118
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "GR",
+   "N": 54
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "UG",
+   "N": 199
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "GR",
+   "N": 13
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "UG",
+   "N": 166
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "GR",
+   "N": 139
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "UG",
+   "N": 554
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "CA",
+   "COLLEGE_DESC": "College of Creative Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 137
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "GR",
+   "N": 105
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "UG",
+   "N": 190
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "GR",
+   "N": 70
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "UG",
+   "N": 493
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "LA",
+   "COLLEGE_DESC": "College of Liberal Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 576
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "GR",
+   "N": 187
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "UG",
+   "N": 990
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "GR",
+   "N": 29
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "UG",
+   "N": 725
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "GR",
+   "N": 110
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "BU",
+   "COLLEGE_DESC": "College of Business",
+   "STUDENT_LEVEL": "UG",
+   "N": 468
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "CA",
+   "COLLEGE_DESC": "College of Creative Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 116
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "GR",
+   "N": 85
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "ED",
+   "COLLEGE_DESC": "College of Education",
+   "STUDENT_LEVEL": "UG",
+   "N": 165
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "GR",
+   "N": 52
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "HH",
+   "COLLEGE_DESC": "College of Health & Human Services",
+   "STUDENT_LEVEL": "UG",
+   "N": 422
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "LA",
+   "COLLEGE_DESC": "College of Liberal Arts",
+   "STUDENT_LEVEL": "UG",
+   "N": 497
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "GR",
+   "N": 158
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "ST",
+   "COLLEGE_DESC": "College of STEM",
+   "STUDENT_LEVEL": "UG",
+   "N": 833
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "GR",
+   "N": 28
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "COLLEGE": "UC",
+   "COLLEGE_DESC": "University College",
+   "STUDENT_LEVEL": "UG",
+   "N": 659
+  }
+ ],
+ "byProgram": [
+  {
+   "PROGRAM": "BSN-NURS",
+   "PROGRAM_DESC": "BSN Nursing",
+   "COLLEGE": "HH",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BSN",
+   "CIP": "51.3801",
+   "FALL_2025": 413,
+   "FALL_2024": 424,
+   "FALL_2025_FT": 349,
+   "GPA_F25": 3.03
+  },
+  {
+   "PROGRAM": "UND-UND",
+   "PROGRAM_DESC": "Undeclared (degree-seeking)",
+   "COLLEGE": "UC",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "UND",
+   "CIP": "24.0102",
+   "FALL_2025": 363,
+   "FALL_2024": 359,
+   "FALL_2025_FT": 317,
+   "GPA_F25": 2.95
+  },
+  {
+   "PROGRAM": "BS-CSIS",
+   "PROGRAM_DESC": "BS Computer Science & Info Systems",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BS",
+   "CIP": "11.0101",
+   "FALL_2025": 342,
+   "FALL_2024": 344,
+   "FALL_2025_FT": 289,
+   "GPA_F25": 3.0
+  },
+  {
+   "PROGRAM": "BSBA-MGMT",
+   "PROGRAM_DESC": "BSBA Management",
+   "COLLEGE": "BU",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BSBA",
+   "CIP": "52.0201",
+   "FALL_2025": 342,
+   "FALL_2024": 329,
+   "FALL_2025_FT": 289,
+   "GPA_F25": 3.06
+  },
+  {
+   "PROGRAM": "BS-BIOL",
+   "PROGRAM_DESC": "BS Biology",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BS",
+   "CIP": "26.0101",
+   "FALL_2025": 298,
+   "FALL_2024": 276,
+   "FALL_2025_FT": 258,
+   "GPA_F25": 2.99
+  },
+  {
+   "PROGRAM": "BA-PSYC",
+   "PROGRAM_DESC": "BA Psychology",
+   "COLLEGE": "LA",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BA",
+   "CIP": "42.0101",
+   "FALL_2025": 282,
+   "FALL_2024": 283,
+   "FALL_2025_FT": 247,
+   "GPA_F25": 3.02
+  },
+  {
+   "PROGRAM": "BS-MECH",
+   "PROGRAM_DESC": "BS Mechanical Engineering",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BS",
+   "CIP": "14.1901",
+   "FALL_2025": 254,
+   "FALL_2024": 251,
+   "FALL_2025_FT": 219,
+   "GPA_F25": 3.0
+  },
+  {
+   "PROGRAM": "HS-CCP",
+   "PROGRAM_DESC": "College Credit Plus (high school)",
+   "COLLEGE": "UC",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "ND",
+   "CIP": "24.0102",
+   "FALL_2025": 237,
+   "FALL_2024": 147,
+   "FALL_2025_FT": 0,
+   "GPA_F25": 2.98
+  },
+  {
+   "PROGRAM": "BSBA-ACCT",
+   "PROGRAM_DESC": "BSBA Accounting",
+   "COLLEGE": "BU",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BSBA",
+   "CIP": "52.0301",
+   "FALL_2025": 212,
+   "FALL_2024": 200,
+   "FALL_2025_FT": 174,
+   "GPA_F25": 3.05
+  },
+  {
+   "PROGRAM": "BS-CRIM",
+   "PROGRAM_DESC": "BS Criminal Justice",
+   "COLLEGE": "LA",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BS",
+   "CIP": "43.0104",
+   "FALL_2025": 209,
+   "FALL_2024": 212,
+   "FALL_2025_FT": 178,
+   "GPA_F25": 2.96
+  },
+  {
+   "PROGRAM": "BSED-ECE",
+   "PROGRAM_DESC": "BSEd Early Childhood Education",
+   "COLLEGE": "ED",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BSED",
+   "CIP": "13.1210",
+   "FALL_2025": 190,
+   "FALL_2024": 195,
+   "FALL_2025_FT": 160,
+   "GPA_F25": 2.99
+  },
+  {
+   "PROGRAM": "MBA",
+   "PROGRAM_DESC": "Master of Business Administration",
+   "COLLEGE": "BU",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "MBA",
+   "CIP": "52.0201",
+   "FALL_2025": 139,
+   "FALL_2024": 145,
+   "FALL_2025_FT": 88,
+   "GPA_F25": 3.42
+  },
+  {
+   "PROGRAM": "BFA-ART",
+   "PROGRAM_DESC": "BFA Studio Art",
+   "COLLEGE": "CA",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BFA",
+   "CIP": "50.0701",
+   "FALL_2025": 137,
+   "FALL_2024": 131,
+   "FALL_2025_FT": 122,
+   "GPA_F25": 3.01
+  },
+  {
+   "PROGRAM": "MS-CSIS",
+   "PROGRAM_DESC": "MS Computing & Information Systems",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "MS",
+   "CIP": "11.0101",
+   "FALL_2025": 126,
+   "FALL_2024": 131,
+   "FALL_2025_FT": 72,
+   "GPA_F25": 3.45
+  },
+  {
+   "PROGRAM": "ND-UG",
+   "PROGRAM_DESC": "Non-degree undergraduate",
+   "COLLEGE": "UC",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "ND",
+   "CIP": "24.0102",
+   "FALL_2025": 125,
+   "FALL_2024": 78,
+   "FALL_2025_FT": 27,
+   "GPA_F25": 2.94
+  },
+  {
+   "PROGRAM": "MSED",
+   "PROGRAM_DESC": "MSEd Curriculum & Instruction",
+   "COLLEGE": "ED",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "MSED",
+   "CIP": "13.0301",
+   "FALL_2025": 105,
+   "FALL_2024": 97,
+   "FALL_2025_FT": 59,
+   "GPA_F25": 3.51
+  },
+  {
+   "PROGRAM": "BS-MATH",
+   "PROGRAM_DESC": "BS Mathematics",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BS",
+   "CIP": "27.0101",
+   "FALL_2025": 96,
+   "FALL_2024": 96,
+   "FALL_2025_FT": 79,
+   "GPA_F25": 2.9
+  },
+  {
+   "PROGRAM": "BA-HIST",
+   "PROGRAM_DESC": "BA History",
+   "COLLEGE": "LA",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "BA",
+   "CIP": "54.0101",
+   "FALL_2025": 85,
+   "FALL_2024": 74,
+   "FALL_2025_FT": 72,
+   "GPA_F25": 2.99
+  },
+  {
+   "PROGRAM": "AAS-RESP",
+   "PROGRAM_DESC": "AAS Respiratory Care",
+   "COLLEGE": "HH",
+   "STUDENT_LEVEL": "UG",
+   "DEGREE": "AAS",
+   "CIP": "51.0908",
+   "FALL_2025": 80,
+   "FALL_2024": 85,
+   "FALL_2025_FT": 68,
+   "GPA_F25": 3.05
+  },
+  {
+   "PROGRAM": "MSN-NURS",
+   "PROGRAM_DESC": "MSN Nursing",
+   "COLLEGE": "HH",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "MSN",
+   "CIP": "51.3808",
+   "FALL_2025": 70,
+   "FALL_2024": 75,
+   "FALL_2025_FT": 42,
+   "GPA_F25": 3.44
+  },
+  {
+   "PROGRAM": "PHD-MATE",
+   "PROGRAM_DESC": "PhD Materials Science & Engineering",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "PHD",
+   "CIP": "14.1801",
+   "FALL_2025": 33,
+   "FALL_2024": 30,
+   "FALL_2025_FT": 13,
+   "GPA_F25": 3.26
+  },
+  {
+   "PROGRAM": "ND-GR",
+   "PROGRAM_DESC": "Non-degree graduate",
+   "COLLEGE": "UC",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "ND",
+   "CIP": "24.0102",
+   "FALL_2025": 29,
+   "FALL_2024": 18,
+   "FALL_2025_FT": 7,
+   "GPA_F25": 2.97
+  },
+  {
+   "PROGRAM": "MS-MATE",
+   "PROGRAM_DESC": "MS Materials Science",
+   "COLLEGE": "ST",
+   "STUDENT_LEVEL": "GR",
+   "DEGREE": "MS",
+   "CIP": "40.1001",
+   "FALL_2025": 28,
+   "FALL_2024": 29,
+   "FALL_2025_FT": 15,
+   "GPA_F25": 3.5
+  }
+ ],
+ "demographics": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 0,
+   "RACE_DESC": null,
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "F",
+   "N": 84
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "M",
+   "N": 65
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "F",
+   "N": 131
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "M",
+   "N": 132
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "N",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "F",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "M",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "F",
+   "N": 70
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "M",
+   "N": 32
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "F",
+   "N": 317
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "M",
+   "N": 211
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "N",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 6,
+   "RACE_DESC": "Native Hawaiian or Other Pacific Islander",
+   "GENDER": "M",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "F",
+   "N": 1468
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "M",
+   "N": 1247
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "N",
+   "N": 41
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "F",
+   "N": 53
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "M",
+   "N": 43
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "F",
+   "N": 49
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "M",
+   "N": 42
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 0,
+   "RACE_DESC": null,
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "F",
+   "N": 79
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "M",
+   "N": 60
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "F",
+   "N": 121
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "M",
+   "N": 125
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "N",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "F",
+   "N": 6
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "M",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "F",
+   "N": 63
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "M",
+   "N": 25
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "F",
+   "N": 308
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "M",
+   "N": 196
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "N",
+   "N": 5
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 6,
+   "RACE_DESC": "Native Hawaiian or Other Pacific Islander",
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "F",
+   "N": 1385
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "M",
+   "N": 1163
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "N",
+   "N": 41
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "F",
+   "N": 50
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "M",
+   "N": 39
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "F",
+   "N": 49
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "M",
+   "N": 37
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "F",
+   "N": 28
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "M",
+   "N": 21
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "F",
+   "N": 24
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "M",
+   "N": 33
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "F",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "F",
+   "N": 15
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "M",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "F",
+   "N": 76
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "M",
+   "N": 40
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "F",
+   "N": 354
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "M",
+   "N": 300
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "N",
+   "N": 13
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "F",
+   "N": 18
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "M",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "F",
+   "N": 15
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "M",
+   "N": 9
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 0,
+   "RACE_DESC": null,
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "F",
+   "N": 86
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "M",
+   "N": 69
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "F",
+   "N": 135
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "M",
+   "N": 126
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "N",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "F",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "M",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "F",
+   "N": 59
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "M",
+   "N": 34
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "F",
+   "N": 322
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "M",
+   "N": 228
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "N",
+   "N": 9
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 6,
+   "RACE_DESC": "Native Hawaiian or Other Pacific Islander",
+   "GENDER": "M",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "F",
+   "N": 1564
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "M",
+   "N": 1312
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "N",
+   "N": 40
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "F",
+   "N": 53
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "M",
+   "N": 39
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "F",
+   "N": 56
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "M",
+   "N": 41
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "N",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 0,
+   "RACE_DESC": null,
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "F",
+   "N": 82
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "M",
+   "N": 68
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 1,
+   "RACE_DESC": "Nonresident alien",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "F",
+   "N": 120
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "M",
+   "N": 108
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 2,
+   "RACE_DESC": "Hispanic/Latino",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "F",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 3,
+   "RACE_DESC": "American Indian or Alaska Native",
+   "GENDER": "M",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "F",
+   "N": 56
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 4,
+   "RACE_DESC": "Asian",
+   "GENDER": "M",
+   "N": 32
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "F",
+   "N": 277
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "M",
+   "N": 189
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 5,
+   "RACE_DESC": "Black or African American",
+   "GENDER": "N",
+   "N": 6
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 6,
+   "RACE_DESC": "Native Hawaiian or Other Pacific Islander",
+   "GENDER": "M",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "F",
+   "N": 1329
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "M",
+   "N": 1109
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 7,
+   "RACE_DESC": "White",
+   "GENDER": "N",
+   "N": 38
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "F",
+   "N": 47
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "M",
+   "N": 35
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 8,
+   "RACE_DESC": "Two or more races",
+   "GENDER": "N",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "F",
+   "N": 47
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "M",
+   "N": 32
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RACE": 9,
+   "RACE_DESC": "Race and ethnicity unknown",
+   "GENDER": "N",
+   "N": 1
+  }
+ ],
+ "population": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_POPULATION": "C",
+   "N": 1764
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_POPULATION": "F",
+   "N": 1093
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_POPULATION": "H",
+   "N": 147
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_POPULATION": "N",
+   "N": 96
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_POPULATION": "T",
+   "N": 909
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_POPULATION": "C",
+   "N": 3399
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_POPULATION": "F",
+   "N": 64
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_POPULATION": "H",
+   "N": 152
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_POPULATION": "N",
+   "N": 103
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_POPULATION": "T",
+   "N": 45
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_POPULATION": "C",
+   "N": 727
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_POPULATION": "F",
+   "N": 107
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_POPULATION": "H",
+   "N": 48
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_POPULATION": "N",
+   "N": 46
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_POPULATION": "T",
+   "N": 40
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_POPULATION": "C",
+   "N": 3066
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_POPULATION": "F",
+   "N": 542
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_POPULATION": "H",
+   "N": 237
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_POPULATION": "N",
+   "N": 154
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_POPULATION": "T",
+   "N": 196
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_POPULATION": "C",
+   "N": 3064
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_POPULATION": "F",
+   "N": 116
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_POPULATION": "H",
+   "N": 224
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_POPULATION": "N",
+   "N": 161
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_POPULATION": "T",
+   "N": 28
+  }
+ ],
+ "residency": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RESIDENCY": "I",
+   "N": 3495
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RESIDENCY": "N",
+   "N": 150
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "RESIDENCY": "O",
+   "N": 364
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RESIDENCY": "I",
+   "N": 3281
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RESIDENCY": "N",
+   "N": 139
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "RESIDENCY": "O",
+   "N": 343
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RESIDENCY": "I",
+   "N": 846
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RESIDENCY": "N",
+   "N": 49
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "RESIDENCY": "O",
+   "N": 73
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RESIDENCY": "I",
+   "N": 3663
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RESIDENCY": "N",
+   "N": 156
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "RESIDENCY": "O",
+   "N": 376
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RESIDENCY": "I",
+   "N": 3133
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RESIDENCY": "N",
+   "N": 151
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "RESIDENCY": "O",
+   "N": 309
+  }
+ ],
+ "counties": [
+  {
+   "COUNTY": "Mahoning",
+   "STATE_PROVINCE": "OH",
+   "N": 1111
+  },
+  {
+   "COUNTY": "Trumbull",
+   "STATE_PROVINCE": "OH",
+   "N": 807
+  },
+  {
+   "COUNTY": "Columbiana",
+   "STATE_PROVINCE": "OH",
+   "N": 335
+  },
+  {
+   "COUNTY": "Cuyahoga",
+   "STATE_PROVINCE": "OH",
+   "N": 285
+  },
+  {
+   "COUNTY": "Stark",
+   "STATE_PROVINCE": "OH",
+   "N": 261
+  },
+  {
+   "COUNTY": "Summit",
+   "STATE_PROVINCE": "OH",
+   "N": 226
+  },
+  {
+   "COUNTY": "Portage",
+   "STATE_PROVINCE": "OH",
+   "N": 160
+  },
+  {
+   "COUNTY": "Ashtabula",
+   "STATE_PROVINCE": "OH",
+   "N": 114
+  },
+  {
+   "COUNTY": "Lake",
+   "STATE_PROVINCE": "OH",
+   "N": 95
+  },
+  {
+   "COUNTY": "Franklin",
+   "STATE_PROVINCE": "OH",
+   "N": 79
+  },
+  {
+   "COUNTY": "Medina",
+   "STATE_PROVINCE": "OH",
+   "N": 73
+  },
+  {
+   "COUNTY": "Erie",
+   "STATE_PROVINCE": "NY",
+   "N": 54
+  },
+  {
+   "COUNTY": "Lawrence",
+   "STATE_PROVINCE": "PA",
+   "N": 53
+  },
+  {
+   "COUNTY": "Mercer",
+   "STATE_PROVINCE": "PA",
+   "N": 49
+  },
+  {
+   "COUNTY": "Wayne",
+   "STATE_PROVINCE": "MI",
+   "N": 47
+  },
+  {
+   "COUNTY": "Hancock",
+   "STATE_PROVINCE": "WV",
+   "N": 45
+  },
+  {
+   "COUNTY": "Allen",
+   "STATE_PROVINCE": "IN",
+   "N": 43
+  },
+  {
+   "COUNTY": "Orange",
+   "STATE_PROVINCE": "FL",
+   "N": 43
+  },
+  {
+   "COUNTY": "Allegheny",
+   "STATE_PROVINCE": "PA",
+   "N": 42
+  },
+  {
+   "COUNTY": "Jefferson",
+   "STATE_PROVINCE": "OH",
+   "N": 41
+  }
+ ],
+ "distanceEd": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "EXCLUSIVE": 145,
+   "SOME": 2107,
+   "NONE_": 1757
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "EXCLUSIVE": 67,
+   "SOME": 1839,
+   "NONE_": 1857
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "EXCLUSIVE": 223,
+   "SOME": 548,
+   "NONE_": 197
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "EXCLUSIVE": 189,
+   "SOME": 2386,
+   "NONE_": 1620
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "EXCLUSIVE": 90,
+   "SOME": 1890,
+   "NONE_": 1613
+  }
+ ],
+ "classification": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "DR",
+   "N": 30
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "FR",
+   "N": 1447
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "HS",
+   "N": 147
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "JR",
+   "N": 627
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "MA",
+   "N": 477
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "ND",
+   "N": 96
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "SO",
+   "N": 739
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "STUDENT_CLASSIFICATION": "SR",
+   "N": 446
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "DR",
+   "N": 26
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "FR",
+   "N": 921
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "HS",
+   "N": 152
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "JR",
+   "N": 735
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "MA",
+   "N": 442
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "ND",
+   "N": 103
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "SO",
+   "N": 855
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "STUDENT_CLASSIFICATION": "SR",
+   "N": 529
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "DR",
+   "N": 15
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "FR",
+   "N": 197
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "HS",
+   "N": 48
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "JR",
+   "N": 176
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "MA",
+   "N": 152
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "ND",
+   "N": 46
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "SO",
+   "N": 181
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "STUDENT_CLASSIFICATION": "SR",
+   "N": 153
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "DR",
+   "N": 33
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "FR",
+   "N": 947
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "HS",
+   "N": 237
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "JR",
+   "N": 759
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "MA",
+   "N": 468
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "ND",
+   "N": 154
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "SO",
+   "N": 885
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "SR",
+   "N": 711
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "STUDENT_CLASSIFICATION": "XX",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "DR",
+   "N": 28
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "FR",
+   "N": 553
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "HS",
+   "N": 224
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "JR",
+   "N": 655
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "MA",
+   "N": 377
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "ND",
+   "N": 161
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "SO",
+   "N": 760
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "STUDENT_CLASSIFICATION": "SR",
+   "N": 835
+  }
+ ],
+ "awards": [
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "03",
+   "DEGREE": "AAS",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BA",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BFA",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BS",
+   "N": 15
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSBA",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSED",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSN",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BS",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSBA",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSN",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MBA",
+   "N": 3
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MS",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSED",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSN",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "AWARD_CATEGORY": "17",
+   "DEGREE": "PHD",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "03",
+   "DEGREE": "AAS",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BA",
+   "N": 10
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BFA",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BS",
+   "N": 26
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSBA",
+   "N": 18
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSED",
+   "N": 4
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSN",
+   "N": 9
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MBA",
+   "N": 9
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MS",
+   "N": 8
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSED",
+   "N": 7
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSN",
+   "N": 5
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "AWARD_CATEGORY": "17",
+   "DEGREE": "PHD",
+   "N": 2
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "03",
+   "DEGREE": "AAS",
+   "N": 8
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BA",
+   "N": 32
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BFA",
+   "N": 18
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BS",
+   "N": 107
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSBA",
+   "N": 55
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSED",
+   "N": 21
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "BSN",
+   "N": 36
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "05",
+   "DEGREE": "UND",
+   "N": 1
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MBA",
+   "N": 41
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MS",
+   "N": 67
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSED",
+   "N": 28
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "07",
+   "DEGREE": "MSN",
+   "N": 23
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "AWARD_CATEGORY": "17",
+   "DEGREE": "PHD",
+   "N": 7
+  }
+ ],
+ "sections": [
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 2,
+   "CREDITS": 6.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 11,
+   "CREDITS": 35.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 5,
+   "CREDITS": 15.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 25,
+   "CREDITS": 78.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 8,
+   "CREDITS": 30.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202430",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 107,
+   "CREDITS": 328.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 1,
+   "CREDITS": 3.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 14,
+   "CREDITS": 43.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 3,
+   "CREDITS": 9.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 29,
+   "CREDITS": 87.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 11,
+   "CREDITS": 34.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202510",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 100,
+   "CREDITS": 313.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 1,
+   "CREDITS": 3.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 7,
+   "CREDITS": 22.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 10,
+   "CREDITS": 36.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 27,
+   "CREDITS": 84.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 4,
+   "CREDITS": 12.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202520",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 26,
+   "CREDITS": 80.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 1,
+   "CREDITS": 3.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 20,
+   "CREDITS": 62.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 8,
+   "CREDITS": 22.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 26,
+   "CREDITS": 82.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 6,
+   "CREDITS": 16.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202530",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 97,
+   "CREDITS": 300.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 3,
+   "CREDITS": 12.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "HY",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 16,
+   "CREDITS": 49.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 3,
+   "CREDITS": 9.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "OL",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 25,
+   "CREDITS": 77.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "GR",
+   "SECTIONS": 9,
+   "CREDITS": 25.0
+  },
+  {
+   "ACADEMIC_PERIOD": "202610",
+   "INSTRUCTION_METHOD": "TR",
+   "COURSE_LEVEL": "UG",
+   "SECTIONS": 102,
+   "CREDITS": 320.0
+  }
+ ],
+ "retention": {
+  "COHORT": 729,
+  "RETAINED": 551
+ },
+ "tableCounts": {
+  "PERSON_DETAIL": 5636,
+  "GOVERNMENT_STUDENT": 16528,
+  "ENROLLMENT": 16528,
+  "COURSE_SECTION": 707,
+  "STUDENT_COURSE": 67053,
+  "ACADEMIC_OUTCOME": 594,
+  "PROGRAM": 23
+ }
+}

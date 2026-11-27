@@ -1,0 +1,618 @@
+{
+ "generated": "2026-11-27T10:55:15-05:00",
+ "institution": "MVSU",
+ "campus": "MVSU",
+ "institutionName": "Mahoning Valley State University (fictional)",
+ "year": 2025,
+ "term": "AU",
+ "termLabel": "Autumn 2025",
+ "sn": {
+  "file": "MVSU_SN_2025AU.txt",
+  "header": "MVSUSN2025AU004191",
+  "recordLength": 59,
+  "records": 4191,
+  "candidates": 4195,
+  "rejected": 4,
+  "layout": [
+   {
+    "name": "CAMPUS",
+    "start": 1,
+    "length": 4,
+    "end": 4,
+    "kind": "A",
+    "justify": "L",
+    "domain": null
+   },
+   {
+    "name": "STUDENT_IDENTIFIER",
+    "start": 5,
+    "length": 9,
+    "end": 13,
+    "kind": "AN",
+    "justify": "L",
+    "domain": null
+   },
+   {
+    "name": "STUDENT_RANK",
+    "start": 14,
+    "length": 2,
+    "end": 15,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "DR",
+     "FR",
+     "HS",
+     "JR",
+     "MA",
+     "ND",
+     "SO",
+     "SR"
+    ]
+   },
+   {
+    "name": "RESIDENCY_STATUS",
+    "start": 16,
+    "length": 1,
+    "end": 16,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "E",
+     "N",
+     "R"
+    ]
+   },
+   {
+    "name": "SPECIAL_STATUS",
+    "start": 17,
+    "length": 1,
+    "end": 17,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "C",
+     "N",
+     "P",
+     "S"
+    ]
+   },
+   {
+    "name": "SUBSIDY_ELIGIBILITY",
+    "start": 18,
+    "length": 2,
+    "end": 19,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "EL",
+     "IA",
+     "IO"
+    ]
+   },
+   {
+    "name": "CUM_GPA_CREDIT_HOURS_H",
+    "start": 20,
+    "length": 5,
+    "end": 24,
+    "kind": "N",
+    "justify": "R",
+    "domain": null
+   },
+   {
+    "name": "CUM_GPA_QUALITY_POINTS_H",
+    "start": 25,
+    "length": 6,
+    "end": 30,
+    "kind": "N",
+    "justify": "R",
+    "domain": null
+   },
+   {
+    "name": "CUM_CREDIT_HOURS_EARNED_H",
+    "start": 31,
+    "length": 5,
+    "end": 35,
+    "kind": "N",
+    "justify": "R",
+    "domain": null
+   },
+   {
+    "name": "ACADEMIC_PROGRAM_CODE",
+    "start": 36,
+    "length": 15,
+    "end": 50,
+    "kind": "AN",
+    "justify": "L",
+    "domain": null
+   },
+   {
+    "name": "MAJOR_FIELD_OF_STUDY",
+    "start": 51,
+    "length": 6,
+    "end": 56,
+    "kind": "AN",
+    "justify": "L",
+    "domain": null
+   },
+   {
+    "name": "LIVING_ARRANGEMENTS",
+    "start": 57,
+    "length": 1,
+    "end": 57,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "D",
+     "L",
+     "U"
+    ]
+   },
+   {
+    "name": "INCARCERATED_STATUS",
+    "start": 58,
+    "length": 1,
+    "end": 58,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "N",
+     "Y"
+    ]
+   },
+   {
+    "name": "DELETE_SWITCH",
+    "start": 59,
+    "length": 1,
+    "end": 59,
+    "kind": "A",
+    "justify": "L",
+    "domain": [
+     "N",
+     "Y"
+    ]
+   }
+  ],
+  "sample": [
+   "MVSUM00100001SRRNEL1320003135813200BSBA-ACCT      520301DNN",
+   "MVSUM00100002FRRNEL0130000430001300UNDECI         UNDECIDNN",
+   "MVSUM00100003JRRNEL0340000810009400BA-PSYC        420101DNN",
+   "MVSUM00100008FRRNEL0420001017404200BA-PSYC        420101LNN",
+   "MVSUM00100009SORNEL0450001500006900BS-BIOL        260101DNN",
+   "MVSUM00100012SRRNEL0490001740010900BSBA-MGMT      520201DNN",
+   "MVSUM00100013SORNEL0590001514805900BSN-NURS       513801DNN",
+   "MVSUM00100014FRRNEL0130000320001300BSN-NURS       513801DNN",
+   "MVSUM00100016FRNNIO0320000500002500BS-BIOL        260101LNN",
+   "MVSUM00100018FRRNEL0280000630002800BS-CRIM        430104DNN",
+   "MVSUM00100019JRRNEL0720001457106900BSN-NURS       513801LNN",
+   "MVSUM00100020FRRNEL0130000460001300UNDECI         UNDECIDNN"
+  ],
+  "rejects": [
+   {
+    "STUDENT_IDENTIFIER": "M00100187",
+    "PERSON_UID": 100187,
+    "problems": [
+     "Cumulative GPA quality points reported with zero GPA credit hours"
+    ],
+    "record": {
+     "CAMPUS": "MVSU",
+     "STUDENT_IDENTIFIER": "M00100187",
+     "STUDENT_RANK": "FR",
+     "RESIDENCY_STATUS": "R",
+     "SPECIAL_STATUS": "N",
+     "SUBSIDY_ELIGIBILITY": "EL",
+     "CUM_GPA_CREDIT_HOURS_H": 0,
+     "CUM_GPA_QUALITY_POINTS_H": 2750,
+     "CUM_CREDIT_HOURS_EARNED_H": 300,
+     "ACADEMIC_PROGRAM_CODE": "BS-CRIM",
+     "MAJOR_FIELD_OF_STUDY": "430104",
+     "LIVING_ARRANGEMENTS": "D",
+     "INCARCERATED_STATUS": "N",
+     "DELETE_SWITCH": "N"
+    }
+   },
+   {
+    "STUDENT_IDENTIFIER": "M00102031",
+    "PERSON_UID": 102031,
+    "problems": [
+     "STUDENT_RANK: not alphabetic ('??')",
+     "STUDENT_RANK: '??' is not a valid code"
+    ],
+    "record": {
+     "CAMPUS": "MVSU",
+     "STUDENT_IDENTIFIER": "M00102031",
+     "STUDENT_RANK": "??",
+     "RESIDENCY_STATUS": "R",
+     "SPECIAL_STATUS": "N",
+     "SUBSIDY_ELIGIBILITY": "EL",
+     "CUM_GPA_CREDIT_HOURS_H": 3300,
+     "CUM_GPA_QUALITY_POINTS_H": 11400,
+     "CUM_CREDIT_HOURS_EARNED_H": 3300,
+     "ACADEMIC_PROGRAM_CODE": "BS-BIOL",
+     "MAJOR_FIELD_OF_STUDY": "260101",
+     "LIVING_ARRANGEMENTS": "D",
+     "INCARCERATED_STATUS": "N",
+     "DELETE_SWITCH": "N"
+    }
+   },
+   {
+    "STUDENT_IDENTIFIER": "M00102091X",
+    "PERSON_UID": 102091,
+    "problems": [
+     "STUDENT_IDENTIFIER: value 'M00102091X' is 10 characters, field is 9"
+    ],
+    "record": {
+     "CAMPUS": "MVSU",
+     "STUDENT_IDENTIFIER": "M00102091X",
+     "STUDENT_RANK": "JR",
+     "RESIDENCY_STATUS": "R",
+     "SPECIAL_STATUS": "N",
+     "SUBSIDY_ELIGIBILITY": "EL",
+     "CUM_GPA_CREDIT_HOURS_H": 3600,
+     "CUM_GPA_QUALITY_POINTS_H": 8100,
+     "CUM_CREDIT_HOURS_EARNED_H": 9500,
+     "ACADEMIC_PROGRAM_CODE": "UNDECI",
+     "MAJOR_FIELD_OF_STUDY": "UNDECI",
+     "LIVING_ARRANGEMENTS": "D",
+     "INCARCERATED_STATUS": "N",
+     "DELETE_SWITCH": "N"
+    }
+   },
+   {
+    "STUDENT_IDENTIFIER": "M00102202",
+    "PERSON_UID": 102202,
+    "problems": [
+     "Cumulative GPA quality points reported with zero GPA credit hours"
+    ],
+    "record": {
+     "CAMPUS": "MVSU",
+     "STUDENT_IDENTIFIER": "M00102202",
+     "STUDENT_RANK": "JR",
+     "RESIDENCY_STATUS": "R",
+     "SPECIAL_STATUS": "N",
+     "SUBSIDY_ELIGIBILITY": "EL",
+     "CUM_GPA_CREDIT_HOURS_H": 0,
+     "CUM_GPA_QUALITY_POINTS_H": 2750,
+     "CUM_CREDIT_HOURS_EARNED_H": 9600,
+     "ACADEMIC_PROGRAM_CODE": "BSN-NURS",
+     "MAJOR_FIELD_OF_STUDY": "513801",
+     "LIVING_ARRANGEMENTS": "D",
+     "INCARCERATED_STATUS": "N",
+     "DELETE_SWITCH": "N"
+    }
+   }
+  ],
+  "byRank": [
+   {
+    "code": "FR",
+    "count": 947
+   },
+   {
+    "code": "SO",
+    "count": 885
+   },
+   {
+    "code": "JR",
+    "count": 759
+   },
+   {
+    "code": "SR",
+    "count": 711
+   },
+   {
+    "code": "MA",
+    "count": 468
+   },
+   {
+    "code": "HS",
+    "count": 237
+   },
+   {
+    "code": "ND",
+    "count": 154
+   },
+   {
+    "code": "DR",
+    "count": 33
+   },
+   {
+    "code": "??",
+    "count": 1
+   }
+  ],
+  "byResidency": [
+   {
+    "code": "R",
+    "count": 3663
+   },
+   {
+    "code": "N",
+    "count": 532
+   }
+  ],
+  "bySubsidy": [
+   {
+    "code": "EL",
+    "count": 3319
+   },
+   {
+    "code": "IO",
+    "count": 876
+   }
+  ],
+  "byLiving": [
+   {
+    "code": "D",
+    "count": 3388
+   },
+   {
+    "code": "L",
+    "count": 713
+   },
+   {
+    "code": "U",
+    "count": 94
+   }
+  ],
+  "bySpecial": [
+   {
+    "code": "N",
+    "count": 3957
+   },
+   {
+    "code": "C",
+    "count": 238
+   }
+  ]
+ },
+ "se": {
+  "file": "MVSU_SE_2025AU.csv",
+  "records": 4191,
+  "columns": [
+   "STUDENT_IDENTIFIER",
+   "INSTITUTION_ASSIGNED_ID_SWITCH",
+   "ADMISSION_AREA",
+   "SEX",
+   "DATE_OF_BIRTH",
+   "HISPANIC_LATINO",
+   "RACE_AMERICAN_INDIAN",
+   "RACE_ASIAN",
+   "RACE_BLACK",
+   "RACE_PACIFIC_ISLANDER",
+   "RACE_WHITE",
+   "NONRESIDENT_ALIEN",
+   "COUNTRY_OF_RESIDENCE",
+   "STATE_OF_RESIDENCE",
+   "COUNTY_OF_RESIDENCE",
+   "ZIP_CODE",
+   "HS_GRADUATION_YEAR",
+   "FIRST_GENERATION",
+   "DELETE_SWITCH"
+  ],
+  "sample": [
+   [
+    "M00100001",
+    "Y",
+    "UND",
+    "F",
+    "05101998",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Cuyahoga",
+    "44130",
+    "2016",
+    "N",
+    "N"
+   ],
+   [
+    "M00100002",
+    "Y",
+    "UND",
+    "M",
+    "09131999",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Summit",
+    "44301",
+    "2017",
+    "Y",
+    "N"
+   ],
+   [
+    "M00100003",
+    "Y",
+    "UND",
+    "F",
+    "06202001",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Mahoning",
+    "44515",
+    "2019",
+    "U",
+    "N"
+   ],
+   [
+    "M00100008",
+    "Y",
+    "UND",
+    "M",
+    "02012005",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Summit",
+    "44301",
+    "2023",
+    "U",
+    "N"
+   ],
+   [
+    "M00100009",
+    "Y",
+    "UND",
+    "M",
+    "07262001",
+    "Y",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Stark",
+    "44646",
+    "2019",
+    "N",
+    "N"
+   ],
+   [
+    "M00100012",
+    "Y",
+    "UND",
+    "F",
+    "04292007",
+    "Y",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Mahoning",
+    "44502",
+    "2025",
+    "Y",
+    "N"
+   ],
+   [
+    "M00100013",
+    "Y",
+    "UND",
+    "F",
+    "07242005",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Columbiana",
+    "44432",
+    "2023",
+    "N",
+    "N"
+   ],
+   [
+    "M00100014",
+    "Y",
+    "UND",
+    "F",
+    "04262005",
+    "N",
+    "N",
+    "N",
+    "N",
+    "N",
+    "Y",
+    "N",
+    "US",
+    "OH",
+    "Mahoning",
+    "44504",
+    "2023",
+    "N",
+    "N"
+   ]
+  ],
+  "byAdmissionArea": [
+   {
+    "code": "UND",
+    "count": 3424
+   },
+   {
+    "code": "GRD",
+    "count": 501
+   },
+   {
+    "code": "HGH",
+    "count": 237
+   },
+   {
+    "code": "NDG",
+    "count": 29
+   }
+  ]
+ },
+ "codes": {
+  "STUDENT_RANK": {
+   "FR": "Freshman",
+   "SO": "Sophomore",
+   "JR": "Junior",
+   "SR": "Senior",
+   "MA": "Master's",
+   "DR": "Doctoral",
+   "HS": "High school (College Credit Plus)",
+   "ND": "Non-degree",
+   "_note": "Rank codes per the HEI Rank Codes table; verify against the current ODHE verification tables before a real submission."
+  },
+  "RESIDENCY_STATUS": {
+   "R": "Ohio resident for fee purposes",
+   "N": "Non-resident",
+   "E": "Resident by statute (code added by ODHE memo)",
+   "_note": "Code E is documented in ODHE's enrollment memos; R/N are the sandbox's labels for the resident / non-resident codes."
+  },
+  "SPECIAL_STATUS": {
+   "N": "None",
+   "C": "College Credit Plus (ORC 3365)",
+   "P": "PSEOP (legacy)",
+   "S": "Senior citizen (ORC 3345.27)"
+  },
+  "SUBSIDY_ELIGIBILITY": {
+   "EL": "Eligible for state subsidy",
+   "IO": "Ineligible \u2014 other",
+   "IA": "Ineligible \u2014 account not cleared",
+   "_note": "EL and IO are documented by ODHE; IA stands in for the 'account not cleared' status named in the memos."
+  },
+  "LIVING_ARRANGEMENTS": {
+   "L": "Lives on campus",
+   "D": "Does not live on campus",
+   "U": "Unknown"
+  }
+ },
+ "rejectsFile": "MVSU_SN_2025AU_rejects.csv"
+}

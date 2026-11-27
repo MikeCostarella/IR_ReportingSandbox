@@ -1,0 +1,170 @@
+﻿PART,LINE,LINE_LABEL,RACE,RACE_LABEL,SEX,SEX_LABEL,KEY,VALUE
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,3
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,4
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,25
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,16
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,1
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,4
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",4,Asian,2,Women,COUNT,7
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,19
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,26
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",6,Native Hawaiian or Other Pacific Islander,1,Men,COUNT,1
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,171
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,197
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",8,Two or more races,1,Men,COUNT,5
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,5
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,4
+A,1,"Full-time, first-time degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,7
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,3
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,7
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,6
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,10
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,1,Men,COUNT,1
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,1
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,3
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,9
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,9
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,65
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,80
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,5
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,2
+A,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,3
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,14
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,21
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,55
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,67
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,1,Men,COUNT,1
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,2
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,15
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",4,Asian,2,Women,COUNT,30
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,124
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,167
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",6,Native Hawaiian or Other Pacific Islander,1,Men,COUNT,2
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,667
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,765
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",8,Two or more races,1,Men,COUNT,20
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,21
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,18
+A,3,"Full-time, continuing degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,29
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,1
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,4
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,1
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,17
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,16
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,1
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,2
+A,7,"Full-time, non-degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,1
+A,11,Full-time graduate,1,Nonresident alien,1,Men,COUNT,29
+A,11,Full-time graduate,1,Nonresident alien,2,Women,COUNT,27
+A,11,Full-time graduate,2,Hispanic/Latino,1,Men,COUNT,7
+A,11,Full-time graduate,2,Hispanic/Latino,2,Women,COUNT,8
+A,11,Full-time graduate,3,American Indian or Alaska Native,2,Women,COUNT,1
+A,11,Full-time graduate,4,Asian,1,Men,COUNT,3
+A,11,Full-time graduate,4,Asian,2,Women,COUNT,7
+A,11,Full-time graduate,5,Black or African American,1,Men,COUNT,13
+A,11,Full-time graduate,5,Black or African American,2,Women,COUNT,15
+A,11,Full-time graduate,7,White,1,Men,COUNT,58
+A,11,Full-time graduate,7,White,2,Women,COUNT,79
+A,11,Full-time graduate,8,Two or more races,1,Men,COUNT,5
+A,11,Full-time graduate,8,Two or more races,2,Women,COUNT,2
+A,11,Full-time graduate,9,Race and ethnicity unknown,1,Men,COUNT,3
+A,11,Full-time graduate,9,Race and ethnicity unknown,2,Women,COUNT,1
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,1
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,4
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,2
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,1,Men,COUNT,1
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,1
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",4,Asian,2,Women,COUNT,2
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,7
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,15
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,41
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,60
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,8
+A,15,"Part-time, first-time degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,4
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,2
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,1,Men,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,3
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,2
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,22
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,19
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,1
+A,16,"Part-time, transfer-in degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,1
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,4
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,8
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,23
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,22
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,1,Men,COUNT,1
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,1
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,4
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",4,Asian,2,Women,COUNT,10
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,29
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,64
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,190
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,243
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",8,Two or more races,1,Men,COUNT,8
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,12
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,4
+A,17,"Part-time, continuing degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,11
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",1,Nonresident alien,1,Men,COUNT,2
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",1,Nonresident alien,2,Women,COUNT,7
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",2,Hispanic/Latino,1,Men,COUNT,15
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",2,Hispanic/Latino,2,Women,COUNT,13
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",3,American Indian or Alaska Native,2,Women,COUNT,3
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",4,Asian,1,Men,COUNT,5
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",4,Asian,2,Women,COUNT,9
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",5,Black or African American,1,Men,COUNT,26
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",5,Black or African American,2,Women,COUNT,27
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",7,White,1,Men,COUNT,130
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",7,White,2,Women,COUNT,157
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",8,Two or more races,1,Men,COUNT,2
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",8,Two or more races,2,Women,COUNT,4
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,1,Men,COUNT,2
+A,21,"Part-time, non-degree/certificate-seeking undergraduate",9,Race and ethnicity unknown,2,Women,COUNT,7
+A,25,Part-time graduate,1,Nonresident alien,1,Men,COUNT,26
+A,25,Part-time graduate,1,Nonresident alien,2,Women,COUNT,27
+A,25,Part-time graduate,2,Hispanic/Latino,1,Men,COUNT,7
+A,25,Part-time graduate,2,Hispanic/Latino,2,Women,COUNT,11
+A,25,Part-time graduate,4,Asian,1,Men,COUNT,3
+A,25,Part-time graduate,4,Asian,2,Women,COUNT,3
+A,25,Part-time graduate,5,Black or African American,1,Men,COUNT,9
+A,25,Part-time graduate,5,Black or African American,2,Women,COUNT,24
+A,25,Part-time graduate,7,White,1,Men,COUNT,91
+A,25,Part-time graduate,7,White,2,Women,COUNT,110
+A,25,Part-time graduate,8,Two or more races,1,Men,COUNT,1
+A,25,Part-time graduate,8,Two or more races,2,Women,COUNT,2
+A,25,Part-time graduate,9,Race and ethnicity unknown,1,Men,COUNT,5
+A,25,Part-time graduate,9,Race and ethnicity unknown,2,Women,COUNT,3
+B,,,,,,,CREDHRSU,95017
+B,,,,,,,CONTHRS,0
+B,,,,,,,CREDHRSG,7958
+B,,,,,,,RDOCFTE,33.17
+C,1,"Full-time, first-time degree/certificate-seeking undergraduate",,,,,ENROLL_EXCLUSIVE,37
+C,1,"Full-time, first-time degree/certificate-seeking undergraduate",,,,,ENROLL_SOME,2923
+C,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",,,,,ENROLL_EXCLUSIVE,32
+C,2,"Full-time, transfer-in degree/certificate-seeking undergraduate",,,,,ENROLL_SOME,210
+C,3,"Full-time, continuing degree/certificate-seeking undergraduate",,,,,ENROLL_EXCLUSIVE,39
+C,3,"Full-time, continuing degree/certificate-seeking undergraduate",,,,,ENROLL_SOME,479
+D,,,,,,,FYSEXUG,54
+D,,,,,,,FYSEXG,7
+E,,,1,Nonresident alien,1,Men,COUNT,1
+E,,,1,Nonresident alien,2,Women,COUNT,6
+E,,,2,Hispanic/Latino,1,Men,COUNT,12
+E,,,2,Hispanic/Latino,2,Women,COUNT,9
+E,,,3,American Indian or Alaska Native,2,Women,COUNT,2
+E,,,4,Asian,1,Men,COUNT,3
+E,,,4,Asian,2,Women,COUNT,5
+E,,,5,Black or African American,1,Men,COUNT,17
+E,,,5,Black or African American,2,Women,COUNT,22
+E,,,7,White,1,Men,COUNT,93
+E,,,7,White,2,Women,COUNT,112
+E,,,8,Two or more races,1,Men,COUNT,1
+E,,,8,Two or more races,2,Women,COUNT,1
+E,,,9,Race and ethnicity unknown,1,Men,COUNT,2
+E,,,9,Race and ethnicity unknown,2,Women,COUNT,4
+F,,,,,,,ENROLLHS,1
+F,,,,,,,ENROLLHS_WITHIN,1
+F,,,,,,,ENROLLHS_OUTSIDE,2

@@ -1,0 +1,17 @@
+# Node
+react-app/node_modules/
+react-app/dist/
+react-app/dev-dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated database (rebuild with tools/build-data.py); the staged JSON and
+# submission files in react-app/public/data/ ARE committed so Pages can serve them
+tools/out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/

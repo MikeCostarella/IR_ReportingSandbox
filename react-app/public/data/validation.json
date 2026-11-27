@@ -1,0 +1,371 @@
+{
+ "generated": "2026-11-27T10:55:17-05:00",
+ "heiTerm": "2025AU",
+ "e12Window": "2025-07-01 to 2026-06-30",
+ "summary": {
+  "checks": 20,
+  "errors": 5,
+  "warnings": 1,
+  "passed": 14,
+  "rowsFlagged": 8,
+  "plantedDefects": 7,
+  "plantedCaught": 7
+ },
+ "checks": [
+  {
+   "id": "ODS-01",
+   "scope": "ods",
+   "severity": "warning",
+   "title": "Census snapshot frozen for every reported term",
+   "rule": "Each academic period in the IPEDS 12-month window and the HEI term must have a frozen census snapshot before extraction.",
+   "status": "warn",
+   "count": 1,
+   "sample": [
+    {
+     "ACADEMIC_PERIOD": "202610",
+     "ACADEMIC_PERIOD_DESC": "Spring 2026",
+     "CENSUS_DATE": "2026-01-26",
+     "FROZEN_IND": "N"
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "ODS-02",
+   "scope": "ods",
+   "severity": "error",
+   "title": "Every enrolled student has a person record with demographics",
+   "rule": "GOVERNMENT_STUDENT.PERSON_UID must join to PERSON_DETAIL with GENDER and BIRTH_DATE populated.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "ODS-03",
+   "scope": "ods",
+   "severity": "error",
+   "title": "Primary program exists and carries a CIP code",
+   "rule": "Every student-term's PROGRAM must exist in PROGRAM with a six-digit CIP (PROGRAM_CLASSIFICATION like 99.9999).",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "ODS-04",
+   "scope": "ods",
+   "severity": "error",
+   "title": "Registered credit hours agree with the student-term total",
+   "rule": "Sum of STUDENT_COURSE.CREDIT_HOURS (status RE) must equal GOVERNMENT_STUDENT.TOTAL_CREDITS for the term.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "ODS-05",
+   "scope": "ods",
+   "severity": "warning",
+   "title": "Full-time status matches the credit-hour threshold",
+   "rule": "UG 12+ credits and GR 9+ credits should be FT; anything else PT (institutional rule).",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "E12-01",
+   "scope": "ipeds",
+   "severity": "error",
+   "title": "Race/ethnicity category in range 1\u20139",
+   "rule": "PRIM_ETHNICITY_CATEGORY must be 1..9 for every student in the 12-month population (IPEDS edit).",
+   "status": "fail",
+   "count": 2,
+   "sample": [
+    {
+     "PERSON_UID": 103024,
+     "STUDENT_ID": "M00103024",
+     "RACE_ETHNICITY": 0
+    },
+    {
+     "PERSON_UID": 105484,
+     "STUDENT_ID": "M00105484",
+     "RACE_ETHNICITY": 0
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "E12-02",
+   "scope": "ipeds",
+   "severity": "error",
+   "title": "Every student lands in exactly one Part A line",
+   "rule": "Part A total + unknown-sex (Part D) must equal the unduplicated headcount; no student may be double counted.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {
+    "partATotal": 4586,
+    "partDUnknownSex": 61,
+    "unduplicatedHeadcount": 4647,
+    "excludedForRace": 2
+   }
+  },
+  {
+   "id": "E12-03",
+   "scope": "ipeds",
+   "severity": "error",
+   "title": "Distance-education counts cannot exceed the line total (Part C \u2264 Part A)",
+   "rule": "For each Part C line, exclusive + some distance-ed students must be \u2264 the students in that group.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "E12-04",
+   "scope": "ipeds",
+   "severity": "error",
+   "title": "Dual-enrolled students are high-school students (Part F)",
+   "rule": "DUAL_ENROLL_IND = Y requires HIGH_SCHOOL_IND = Y.",
+   "status": "fail",
+   "count": 1,
+   "sample": [
+    {
+     "PERSON_UID": 102954,
+     "ACADEMIC_PERIOD": "202530",
+     "HIGH_SCHOOL_IND": "N",
+     "DUAL_ENROLL_IND": "Y"
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "E12-05",
+   "scope": "ipeds",
+   "severity": "warning",
+   "title": "Race/ethnicity unknown share under 5%",
+   "rule": "IPEDS flags a large 'unknown' share for explanation; the sandbox warns above 5%.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {
+    "unknown": 106,
+    "headcount": 4647,
+    "share": 0.0228
+   }
+  },
+  {
+   "id": "E12-06",
+   "scope": "ipeds",
+   "severity": "warning",
+   "title": "Instructional activity is consistent with headcount",
+   "rule": "UG credit hours / UG headcount should fall in a plausible 15\u201330 range for a 12-month period.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {
+    "CREDHRSU": 95017,
+    "ugHeadcount": 4059,
+    "hoursPerStudent": 23.41
+   }
+  },
+  {
+   "id": "E12-07",
+   "scope": "ipeds",
+   "severity": "error",
+   "title": "Part E high-school count \u2264 Part A non-degree lines",
+   "rule": "High-school students (Part E) are a subset of the non-degree-seeking undergraduate lines 7 and 21.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {
+    "partE": 290,
+    "linesSevenAndTwentyOne": 452
+   }
+  },
+  {
+   "id": "HEI-01",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Student identifier fits the AN9 field",
+   "rule": "SN cols 5-13: identifier is at most 9 characters, no embedded spaces.",
+   "status": "fail",
+   "count": 1,
+   "sample": [
+    {
+     "STUDENT_IDENTIFIER": "M00102091X",
+     "PERSON_UID": 102091
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "HEI-02",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Student Rank is a valid HEI code and consistent with admission area",
+   "rule": "SN cols 14-15 must be in the Rank Codes table; HGH \u2194 HS, GRD \u2194 MA/DR, UND \u2194 FR/SO/JR/SR/ND (non-degree undergraduates are admitted in the UND area), NDG \u2194 ND.",
+   "status": "fail",
+   "count": 1,
+   "sample": [
+    {
+     "STUDENT_IDENTIFIER": "M00102031",
+     "STUDENT_RANK": "??",
+     "ADMISSION_AREA": "UND",
+     "PERSON_UID": 102031
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "HEI-03",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Cumulative GPA fields are internally consistent",
+   "rule": "SN cols 20-30: quality points / GPA hours must equal the cumulative GPA (\u2264 4.000); no quality points without hours.",
+   "status": "fail",
+   "count": 2,
+   "sample": [
+    {
+     "STUDENT_IDENTIFIER": "M00100187",
+     "CUM_GPA_CREDIT_HOURS_H": 0,
+     "CUM_GPA_QUALITY_POINTS_H": 2750,
+     "PERSON_UID": 100187
+    },
+    {
+     "STUDENT_IDENTIFIER": "M00102202",
+     "CUM_GPA_CREDIT_HOURS_H": 0,
+     "CUM_GPA_QUALITY_POINTS_H": 2750,
+     "PERSON_UID": 102202
+    }
+   ],
+   "measured": {}
+  },
+  {
+   "id": "HEI-04",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Earned hours are at least the GPA hours passed",
+   "rule": "SN cols 31-35: cumulative credit hours earned cannot be less than zero and should not be wildly below GPA hours.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "HEI-05",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Subsidy eligibility agrees with residency",
+   "rule": "A non-resident (N) cannot be subsidy-eligible (EL); residents in degree programs are EL unless an exception applies.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "HEI-06",
+   "scope": "hei",
+   "severity": "warning",
+   "title": "Non-resident share below 50% (ODHE warning B11)",
+   "rule": "ODHE warns when half or more of the SN records carry a non-resident residency status.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {
+    "nonResident": 532,
+    "records": 4195,
+    "share": 0.1268
+   }
+  },
+  {
+   "id": "HEI-07",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Every SN student has an SE record",
+   "rule": "ODHE loads SE before SN; an SN record without an SE record for the same identifier is rejected.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  },
+  {
+   "id": "HEI-08",
+   "scope": "hei",
+   "severity": "error",
+   "title": "Date of birth is a real MMDDYYYY date and the student is 12\u201390",
+   "rule": "SE cols 15-22; UKUKUNKN is allowed when unknown.",
+   "status": "pass",
+   "count": 0,
+   "sample": [],
+   "measured": {}
+  }
+ ],
+ "plantedDefects": [
+  {
+   "DEFECT_ID": 1,
+   "PERSON_UID": 103024,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "ipeds-race",
+   "DESCRIPTION": "PRIM_ETHNICITY_CATEGORY = 0 (outside 1..9)",
+   "EXPECTED_CATCH": "IPEDS E12 edit: race/ethnicity category invalid",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 2,
+   "PERSON_UID": 105484,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "ipeds-race",
+   "DESCRIPTION": "PRIM_ETHNICITY_CATEGORY = 0 (outside 1..9)",
+   "EXPECTED_CATCH": "IPEDS E12 edit: race/ethnicity category invalid",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 3,
+   "PERSON_UID": 102954,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "ipeds-dual",
+   "DESCRIPTION": "DUAL_ENROLL_IND = Y while HIGH_SCHOOL_IND = N",
+   "EXPECTED_CATCH": "IPEDS E12 Part F edit: dual-enrolled students must be high-school students",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 4,
+   "PERSON_UID": 100187,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "hei-gpa",
+   "DESCRIPTION": "Cumulative GPA quality points > 0 with 0 GPA credit hours",
+   "EXPECTED_CATCH": "HEI SN edit: quality points / GPA hours inconsistent",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 5,
+   "PERSON_UID": 102202,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "hei-gpa",
+   "DESCRIPTION": "Cumulative GPA quality points > 0 with 0 GPA credit hours",
+   "EXPECTED_CATCH": "HEI SN edit: quality points / GPA hours inconsistent",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 6,
+   "PERSON_UID": 102031,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "hei-rank",
+   "DESCRIPTION": "STUDENT_CLASSIFICATION = XX (no HEI rank mapping)",
+   "EXPECTED_CATCH": "HEI SN edit: Student Rank not a valid code",
+   "caught": true
+  },
+  {
+   "DEFECT_ID": 7,
+   "PERSON_UID": 102091,
+   "ACADEMIC_PERIOD": "202530",
+   "KIND": "hei-width",
+   "DESCRIPTION": "Student identifier is 10 characters (field is 9)",
+   "EXPECTED_CATCH": "HEI SN edit: field width / record length",
+   "caught": true
+  }
+ ]
+}
