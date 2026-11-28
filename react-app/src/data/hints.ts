@@ -16,13 +16,15 @@ export const HINTS = {
 
   stats: {
     headcount:
-      "Students enrolled on the Fall 2025 census date, each counted once. The same figure as the first tile on the dashboard.",
+      "Students enrolled on the Fall 2025 census date, each counted once. The same figure as the first tile on the dashboard. Click to open the dashboard.",
     people:
-      "Rows in PERSON_DETAIL: every made-up person in the database, across all five terms. Higher than any one term's headcount because students arrive and leave.",
+      "Rows in PERSON_DETAIL: every made-up person in the database, across all five terms. Higher than any one term's headcount because students arrive and leave. Click to see the table in the Data Dictionary.",
     registrations:
-      "Rows in STUDENT_COURSE: one per student per course section, across all terms. Credit hours and distance-education status are built up from these.",
+      "Rows in STUDENT_COURSE: one per student per course section, across all terms. Credit hours and distance-education status are built up from these. Click to see the table in the Data Dictionary.",
     checks:
-      "Rules run before anything is filed, across the ODS, the IPEDS survey and the HEI files. \"Failing\" counts the error-level rules that caught at least one row. The defects were planted on purpose; the Edit Checks tab lists them.",
+      "Rules run before anything is filed, across the ODS, the IPEDS survey and the HEI files. Click to see all of them on the Edit Checks tab.",
+    failing:
+      "The error-level rules that caught at least one row. The defects behind them were planted on purpose. Click to see just these rules.",
     synthetic:
       "Every person, registration and count here is generated. Mahoning Valley State University is fictional, and IPEDS unit id 999999 is the test id.",
   },
@@ -329,6 +331,12 @@ export const CHECK_HINTS = {
     rows: "Rows caught by all the checks together. A student-term is one student in one term, the unit most checks examine.",
     planted: "Seven mistakes were written into the data on purpose, each of a kind a real submission can contain. This is how many of them the checks found.",
     scope: "The data the checks cover: the IPEDS 12-month window and the HEI term.",
+  },
+  results: {
+    all: "Every result.",
+    errors: "Only the rules that failed: at least one row broke a rule that would stop a submission.",
+    warnings: "Only the rules that raised a warning: unusual, but not blocking.",
+    passed: "Only the rules no row broke.",
   },
   scopes: {
     all: "Every check.",

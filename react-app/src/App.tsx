@@ -23,8 +23,17 @@ function viewFromHash(): AppView {
   return m && VIEW_IDS.has(m[1]) ? (m[1] as AppView) : "dashboard";
 }
 
+/** Optional ?key=value after the view id, e.g. #/view/validation?show=errors. */
+function paramFromHash(key: string): string | undefined {
+  const q = window.location.hash.split("?")[1];
+  return q ? new URLSearchParams(q).get(key) ?? undefined : undefined;
+}
+
 export default function App() {
   const [view, setView] = useState<AppView>(() => viewFromHash());
+  // Bumped on every navigation so a view re-applies a deep-link filter even
+  // when the address has not changed (clicking "5 failing" a second time).
+  const [nav, setNav] = useState(0);
   const [helpOpen, setHelpOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const manifest = useData<Manifest>("manifest.json").data;
@@ -32,15 +41,19 @@ export default function App() {
   const validation = useData<Validation>("validation.json").data;
 
   useEffect(() => {
-    const onHash = () => setView(viewFromHash());
+    const onHash = () => {
+      setView(viewFromHash());
+      setNav((n) => n + 1);
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const go = useCallback((v: AppView) => {
-    setView(v);
-    const h = `#/view/${v}`;
+  const go = useCallback((v: AppView, query?: string) => {
+    const h = `#/view/${v}${query ? `?${query}` : ""}`;
     if (window.location.hash !== h) window.history.pushState(null, "", h);
+    setView(v);
+    setNav((n) => n + 1);
   }, []);
 
   const dashCsv = useDashboardCsv();
@@ -86,10 +99,14 @@ export default function App() {
       </header>
 
       <div className="stats">
-        <span data-tip={HINTS.stats.headcount}><b>{dash ? fmtInt(fall) : "…"}</b> Fall 2025 headcount</span>
-        <span data-tip={HINTS.stats.people}><b>{dash ? fmtInt(dash.tableCounts.PERSON_DETAIL) : "…"}</b> synthetic people</span>
-        <span data-tip={HINTS.stats.registrations}><b>{dash ? fmtInt(dash.tableCounts.STUDENT_COURSE) : "…"}</b> registrations</span>
-        <span data-tip={HINTS.stats.checks}><b>{validation ? validation.summary.checks : "…"}</b> edit checks · <b>{validation ? validation.summary.errors : "…"}</b> failing</span>
+        <button type="button" className="stat-link" data-tip={HINTS.stats.headcount} onClick={() => go("dashboard")}><b>{dash ? fmtInt(fall) : "…"}</b> Fall 2025 headcount</button>
+        <button type="button" className="stat-link" data-tip={HINTS.stats.people} onClick={() => go("dictionary", "object=PERSON_DETAIL")}><b>{dash ? fmtInt(dash.tableCounts.PERSON_DETAIL) : "…"}</b> synthetic people</button>
+        <button type="button" className="stat-link" data-tip={HINTS.stats.registrations} onClick={() => go("dictionary", "object=STUDENT_COURSE")}><b>{dash ? fmtInt(dash.tableCounts.STUDENT_COURSE) : "…"}</b> registrations</button>
+        <span>
+          <button type="button" className="stat-link" data-tip={HINTS.stats.checks} onClick={() => go("validation")}><b>{validation ? validation.summary.checks : "…"}</b> edit checks</button>
+          {" · "}
+          <button type="button" className="stat-link" data-tip={HINTS.stats.failing} onClick={() => go("validation", "show=errors")}><b>{validation ? validation.summary.errors : "…"}</b> failing</button>
+        </span>
         <span className="synthetic-badge" data-tip={HINTS.stats.synthetic}>Synthetic data — no real students</span>
       </div>
 
@@ -105,8 +122,8 @@ export default function App() {
         {view === "dashboard" && <DashboardView />}
         {view === "ipeds" && <IpedsView />}
         {view === "hei" && <HeiView />}
-        {view === "validation" && <ValidationView />}
-        {view === "dictionary" && <DictionaryView />}
+        {view === "validation" && <ValidationView show={paramFromHash("show")} nav={nav} />}
+        {view === "dictionary" && <DictionaryView object={paramFromHash("object")} nav={nav} />}
         {view === "sql" && <SqlView />}
       </main>
 

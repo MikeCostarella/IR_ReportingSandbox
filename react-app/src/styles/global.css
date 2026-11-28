@@ -266,3 +266,9 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .card h2[data-tip], .card h3[data-tip], .dict-nav h2[data-tip] { width: fit-content; text-decoration: underline dotted var(--text-card-label); text-underline-offset: 5px; }
 .site-table th[data-tip] span { text-decoration: underline dotted var(--text-card-label); text-underline-offset: 4px; }
 .kv-label[data-tip] { text-decoration: underline dotted var(--text-card-label); text-underline-offset: 4px; }
+
+/* ---- Header figures that link to their view ---- */
+.stat-link { border: none; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+.stat-link:hover, .stat-link:focus-visible { color: var(--text-main); text-decoration: underline; text-underline-offset: 3px; }
+.stat-link:hover b, .stat-link:focus-visible b { color: var(--text-accent); }
+.seg-next { margin-left: 10px; }

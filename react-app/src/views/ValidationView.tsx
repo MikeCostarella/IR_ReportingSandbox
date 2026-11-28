@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
@@ -18,21 +18,35 @@ export function useValidationCsv(): { header: string[]; rows: (string | number)[
 
 const SCOPE_LABEL = { ods: "ODS", ipeds: "IPEDS E12", hei: "Ohio HEI" } as const;
 
+/** Result filter. The ids double as the ?show= value in #/view/validation?show=errors. */
+type Show = "all" | "errors" | "warnings" | "passed";
+const SHOW_STATUS: Record<Exclude<Show, "all">, Check["status"]> = { errors: "fail", warnings: "warn", passed: "pass" };
+const asShow = (v: string | undefined): Show => (v === "errors" || v === "warnings" || v === "passed" ? v : "all");
+
 function Status({ c }: { c: Check }) {
   const cls = c.status === "pass" ? "ok" : c.status === "warn" ? "warn" : "fail";
   const text = c.status === "pass" ? "Pass" : c.status === "warn" ? `Warning · ${c.count}` : `Error · ${c.count}`;
   return <span className={`status ${cls}`} data-tip={CHECK_HINTS.status[c.status === "pass" ? "pass" : c.status === "warn" ? "warn" : "fail"]}>{text}</span>;
 }
 
-export default function ValidationView() {
+export default function ValidationView({ show: showParam, nav }: { show?: string; nav?: number }) {
   const { data, error, loading } = useData<Validation>("validation.json");
   const dash = useData<Dashboard>("dashboard.json").data;
   const [scope, setScope] = useState<"all" | "ods" | "ipeds" | "hei">("all");
   const [open, setOpen] = useState<string | null>(null);
+  const [show, setShow] = useState<Show>(() => asShow(showParam));
+  // Arriving by a header link, a tab or a deep link (re)applies that link's
+  // result filter and clears the scope, so the count shown matches the link.
+  useEffect(() => {
+    setShow(asShow(showParam));
+    setScope("all");
+  }, [showParam, nav]);
   if (loading) return <Loading what="the edit checks" />;
   if (error || !data) return <LoadError what="validation.json" error={error ?? "empty"} />;
 
-  const checks = data.checks.filter((c) => scope === "all" || c.scope === scope);
+  const checks = data.checks.filter((c) => (scope === "all" || c.scope === scope) && (show === "all" || c.status === SHOW_STATUS[show]));
+  const countOf = (k: Show) => (k === "all" ? data.checks.length : data.checks.filter((c) => c.status === SHOW_STATUS[k]).length);
+  const SHOW_LABEL: Record<Show, string> = { all: "All results", errors: "Failing", warnings: "Warnings", passed: "Passing" };
   const s = data.summary;
 
   return (
@@ -51,6 +65,13 @@ export default function ValidationView() {
           </button>
         ))}
       </div>
+      <div className="seg tabs-inline seg-next" role="tablist" aria-label="Result">
+        {(["all", "errors", "warnings", "passed"] as const).map((k) => (
+          <button key={k} type="button" role="tab" aria-selected={show === k} className={show === k ? "active" : ""} data-tip={CHECK_HINTS.results[k]} onClick={() => setShow(k)}>
+            {SHOW_LABEL[k]} · {countOf(k)}
+          </button>
+        ))}
+      </div>
 
       <section className="card wide">
         <h2 data-tip={CHECK_HINTS.cards.edits}>Pre-submission edits</h2>
@@ -59,6 +80,7 @@ export default function ValidationView() {
           <table className="site-table county-table checks">
             <thead><tr><th data-tip={CHECK_HINTS.columns.id}><span>ID</span></th><th data-tip={CHECK_HINTS.columns.scope}><span>Scope</span></th><th data-tip={CHECK_HINTS.columns.check}><span>Check</span></th><th data-tip={CHECK_HINTS.columns.result}><span>Result</span></th></tr></thead>
             <tbody>
+              {checks.length === 0 && <tr><td colSpan={4} className="card-note">No checks match this filter.</td></tr>}
               {checks.map((c) => (
                 <>
                   <tr key={c.id} className={"check-row" + (open === c.id ? " is-open" : "")} onClick={() => setOpen(open === c.id ? null : c.id)}>

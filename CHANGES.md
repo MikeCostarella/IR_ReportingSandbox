@@ -17,6 +17,13 @@
   every SN and SE field, in the shaded records, the layout table and the code
   tables. Edit Checks: each result pill. Dictionary and SQL: each object and
   script in the side list.
+- Header figures are links: headcount opens the dashboard, people and
+  registrations open their tables in the Data Dictionary, "edit checks" opens
+  Edit Checks, and "failing" opens it showing only the failing rules. Deep
+  links: `#/view/validation?show=errors|warnings|passed` and
+  `#/view/dictionary?object=<NAME>`.
+- Edit Checks: a result filter (All results / Failing / Warnings / Passing,
+  each with its count) beside the scope filter.
 - `react-app/src/lib/tips.ts`: `tipBars`, shared by the views, builds a bar's
   hover text from its count, share and definition.
 - `BarChart` / `TrendChart`: rows and columns carry `data-tip` in place of the

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
@@ -16,9 +16,13 @@ export function useDictionaryCsv(): { header: string[]; rows: (string | number)[
   }, [data]);
 }
 
-export default function DictionaryView() {
+export default function DictionaryView({ object, nav }: { object?: string; nav?: number }) {
   const { data, error, loading } = useData<Dictionary>("dictionary.json");
-  const [sel, setSel] = useState<string>("GOVERNMENT_STUDENT");
+  const [sel, setSel] = useState<string>(object ?? "GOVERNMENT_STUDENT");
+  // A header link or deep link (#/view/dictionary?object=PERSON_DETAIL) selects its object.
+  useEffect(() => {
+    if (object) setSel(object);
+  }, [object, nav]);
   if (loading) return <Loading what="the data dictionary" />;
   if (error || !data) return <LoadError what="dictionary.json" error={error ?? "empty"} />;
   const obj = data.objects.find((o) => o.name === sel) ?? data.objects[0];
