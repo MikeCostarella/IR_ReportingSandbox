@@ -4,9 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
  * One shared tooltip for the whole app. Any element (HTML or SVG) carrying a
  * data-tip attribute shows its text on hover, and on keyboard focus. Rendered
  * position: fixed at the document root, so it is never clipped by a scrolling
- * tab bar, table or card. Text lives in data/hints.ts.
+ * tab bar, table or card. Text lives in data/hints.ts. An element may also
+ * carry data-tip-url: the address is shown under the text (the tip itself
+ * cannot be clicked, so the element is expected to open it).
  */
-interface Tip { text: string; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
+interface Tip { text: string; url: string | null; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
 
 const GAP = 8;
 const EDGE = 8;
@@ -23,7 +25,7 @@ export default function HoverTip() {
       const text = el.getAttribute("data-tip");
       if (!text) return;
       current.current = el;
-      setTip({ text, rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
+      setTip({ text, url: el.getAttribute("data-tip-url"), rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
     };
     const hide = () => {
       if (!current.current) return;
@@ -97,6 +99,12 @@ export default function HoverTip() {
       style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: "hidden" }}
     >
       {tip.text}
+      {tip.url && (
+        <div className="hover-tip-url">
+          <span>{tip.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+          <em>Click to open in a new tab</em>
+        </div>
+      )}
     </div>
   );
 }

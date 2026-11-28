@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { AppView } from "../components/MainMenu";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
-import { FLOW_HINTS } from "../data/hints";
+import { FLOW_HINTS, FLOW_URLS } from "../data/hints";
 import type { Dashboard, E12, Hei, Validation } from "../types/data";
 
 /**
@@ -37,11 +37,21 @@ const elbow = (x1: number, y1: number, x2: number, y2: number) => {
  * One connector. The visible line is thin, so a wide invisible copy of the
  * same path sits on top to catch the pointer and carry the hover text: what
  * moves along the arrow, and in which format. data-tip-at="pointer" keeps the
- * tip beside the cursor, since a long elbow has a large bounding box.
+ * tip beside the cursor, since a long elbow has a large bounding box. An arrow
+ * that refers to a web site (FLOW_URLS) shows its address and opens it on click.
  */
+const openSite = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
+
 function Edge({ id, d, kind }: { id: string; d: string; kind?: "dashed" | "return" }) {
+  const url = FLOW_URLS[id];
   return (
-    <g className="flow-edge" data-tip={FLOW_HINTS.links[id]} data-tip-at="pointer">
+    <g
+      className={"flow-edge" + (url ? " link" : "")}
+      data-tip={FLOW_HINTS.links[id]}
+      data-tip-at="pointer"
+      data-tip-url={url}
+      onClick={url ? () => openSite(url) : undefined}
+    >
       <path className={"flow-link" + (kind ? ` ${kind}` : "")} d={d} markerEnd="url(#flow-arrow)" />
       <path className="flow-hit" d={d} />
     </g>
@@ -126,12 +136,14 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
 
             {nodes.map((n) => {
               const b = at(n.id);
-              const go = n.to ? () => onGo(n.to![0], n.to![1]) : undefined;
+              const url = FLOW_URLS[n.id];
+              const go = n.to ? () => onGo(n.to![0], n.to![1]) : url ? () => openSite(url) : undefined;
               return (
                 <g
                   key={n.id}
                   className={`flow-node ${n.kind}` + (go ? " link" : "")}
                   data-tip={FLOW_HINTS.nodes[n.id]}
+                  data-tip-url={url}
                   role={go ? "link" : undefined}
                   tabIndex={go ? 0 : undefined}
                   aria-label={go ? `${n.title}: ${n.sub}` : undefined}
@@ -148,8 +160,8 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
         </div>
         <p className="card-note">
           Hover a box for what happens there, or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
-          Banner and the two agencies have no page here. Dashed boxes are outside the sandbox, and nothing is actually submitted:
-          the pipeline stops at the files.
+          A box or arrow that refers to a web site shows its address in the hover text and opens that site in a new tab.
+          Dashed boxes are outside the sandbox, and nothing is actually submitted: the pipeline stops at the files.
         </p>
         <div className="flow-legend">
           {([["source", "Source data"], ["process", "Process"], ["output", "File produced"], ["dest", "Where it goes"], ["held", "Sent back for correction"], ["outside", "Outside the sandbox"]] as const).map(([k, label]) => (

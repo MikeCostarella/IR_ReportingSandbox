@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-11-28 — web addresses in the Data Flow hover text
+
+- A Data Flow box or arrow that refers to a web site now shows its address
+  under the hover text and opens it in a new tab on click: the IPEDS Data
+  Collection System and import specifications, ODHE's HEI system page and SN
+  file documentation, NCES "Use the Data", and ODHE's site. Addresses are in
+  `FLOW_URLS` in `data/hints.ts`.
+- `HoverTip`: optional `data-tip-url`.
+
 ## 2026-11-28 — hover text on the Data Flow arrows
 
 - Each arrow on the Data Flow diagram now has a hover explanation: what moves

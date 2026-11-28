@@ -381,6 +381,23 @@ export const SQL_HINTS = {
 };
 
 // ============================================================ Data Flow view
+/**
+ * The web site a box or an arrow refers to, keyed by node id or "from>to".
+ * Shown under the hover text; clicking the box or arrow opens it in a new tab.
+ */
+export const FLOW_URLS: Record<string, string> = {
+  nces: "https://surveys.nces.ed.gov/ipeds/",
+  "kvFile>nces": "https://surveys.nces.ed.gov/ipeds/",
+  "checks>kvFile": "https://surveys.nces.ed.gov/ipeds/public/survey-materials/index",
+  portal: "https://highered.ohio.gov/data-reports/hei-system",
+  "heiFiles>portal": "https://highered.ohio.gov/data-reports/hei-system",
+  "checks>heiFiles": "https://highered.ohio.gov/data-reports/hei-system/hei-file-doc/hei-enrollment/hei-sn",
+  published: "https://nces.ed.gov/ipeds/use-the-data",
+  "nces>published": "https://nces.ed.gov/ipeds/use-the-data",
+  state: "https://highered.ohio.gov/",
+  "portal>state": "https://highered.ohio.gov/",
+};
+
 export const FLOW_HINTS = {
   card:
     "The whole reporting cycle on one screen, left to right: where the records start, each process that reshapes them, and where the results are sent. Hover a box for what happens there, or an arrow for what moves along it and in which format; click a box to open the table, script, file or tab it stands for.",
