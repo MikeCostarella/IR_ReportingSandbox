@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import type { SqlCatalog } from "../types/data";
+import { SQL_HINTS } from "../data/hints";
 
 const BLURB: Record<string, string> = {
   "001_schema.sql": "The ODS-shaped tables, with the ODS view each one stands in for.",
@@ -19,8 +20,8 @@ export default function SqlView() {
   return (
     <div className="page dict">
       <aside className="dict-nav">
-        <h2>Scripts</h2>
-        {data.files.map((f) => <button key={f.name} type="button" className={"dict-item" + (f.name === file.name ? " active" : "")} onClick={() => setSel(f.name)}><span className="mono">{f.name}</span></button>)}
+        <h2 data-tip={SQL_HINTS.scripts}>Scripts</h2>
+        {data.files.map((f) => <button key={f.name} type="button" className={"dict-item" + (f.name === file.name ? " active" : "")} data-tip={BLURB[f.name]} onClick={() => setSel(f.name)}><span className="mono">{f.name}</span></button>)}
         <p className="fineprint">Numbered, rerunnable, run in order by <code>tools/build-data.py</code>. SQLite dialect; the window functions and CTEs are the same on Oracle and SQL Server.</p>
       </aside>
       <section className="card dict-main">

@@ -3,6 +3,7 @@ import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Dictionary } from "../types/data";
+import { DICT_HINTS } from "../data/hints";
 
 export function useDictionaryCsv(): { header: string[]; rows: (string | number)[][] } | null {
   const { data } = useData<Dictionary>("dictionary.json");
@@ -27,10 +28,10 @@ export default function DictionaryView() {
   return (
     <div className="page dict">
       <aside className="dict-nav">
-        <h2>Tables</h2>
-        {tables.map((o) => <button key={o.name} type="button" className={"dict-item" + (o.name === obj.name ? " active" : "")} onClick={() => setSel(o.name)}><span>{o.name}</span><span className="dict-n">{fmtInt(o.rows)}</span></button>)}
-        <h2>Views</h2>
-        {views.map((o) => <button key={o.name} type="button" className={"dict-item" + (o.name === obj.name ? " active" : "")} onClick={() => setSel(o.name)}><span>{o.name}</span><span className="dict-n">{fmtInt(o.rows)}</span></button>)}
+        <h2 data-tip={DICT_HINTS.tables}>Tables</h2>
+        {tables.map((o) => <button key={o.name} type="button" className={"dict-item" + (o.name === obj.name ? " active" : "")} data-tip={o.description || undefined} onClick={() => setSel(o.name)}><span>{o.name}</span><span className="dict-n">{fmtInt(o.rows)}</span></button>)}
+        <h2 data-tip={DICT_HINTS.views}>Views</h2>
+        {views.map((o) => <button key={o.name} type="button" className={"dict-item" + (o.name === obj.name ? " active" : "")} data-tip={o.description || undefined} onClick={() => setSel(o.name)}><span>{o.name}</span><span className="dict-n">{fmtInt(o.rows)}</span></button>)}
       </aside>
       <section className="card dict-main">
         <div className="eyebrow">{obj.kind === "view" ? "View" : "Table"} · {fmtInt(obj.rows)} rows · {obj.columns.length} columns</div>
@@ -38,7 +39,7 @@ export default function DictionaryView() {
         <p className="card-note">{obj.description}</p>
         <div className="table-scroll">
           <table className="site-table county-table">
-            <thead><tr><th><span>Column</span></th><th><span>Type</span></th><th><span>Key</span></th></tr></thead>
+            <thead><tr><th data-tip={DICT_HINTS.column}><span>Column</span></th><th data-tip={DICT_HINTS.type}><span>Type</span></th><th data-tip={DICT_HINTS.key}><span>Key</span></th></tr></thead>
             <tbody>{obj.columns.map((c) => <tr key={c.name}><td className="mono">{c.name}</td><td>{c.type || "—"}</td><td>{c.pk ? "PK" : ""}{c.notnull && !c.pk ? "not null" : ""}</td></tr>)}</tbody>
           </table>
         </div>

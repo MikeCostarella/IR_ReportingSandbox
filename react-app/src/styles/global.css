@@ -252,3 +252,17 @@ button, input, select { font: inherit; }
   .tile-value { font-size: 22px; }
   .kv { grid-template-columns: 110px 1fr; }
 }
+
+/* ---- Hover explanations (components/HoverTip.tsx; text in data/hints.ts) ---- */
+.hover-tip {
+  position: fixed; z-index: 2100; max-width: 340px; pointer-events: none;
+  background: #0a1928; color: var(--text-main); border: 1px solid var(--border-accent);
+  border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+[data-tip] { cursor: help; }
+button[data-tip], a[data-tip] { cursor: pointer; }
+/* A dotted underline marks a heading that has an explanation. */
+.card h2[data-tip], .card h3[data-tip], .dict-nav h2[data-tip] { width: fit-content; text-decoration: underline dotted var(--text-card-label); text-underline-offset: 5px; }
+.site-table th[data-tip] span { text-decoration: underline dotted var(--text-card-label); text-underline-offset: 4px; }
+.kv-label[data-tip] { text-decoration: underline dotted var(--text-card-label); text-underline-offset: 4px; }

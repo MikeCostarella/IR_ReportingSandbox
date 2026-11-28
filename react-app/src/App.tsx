@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import MainMenu, { VIEWS, type AppView } from "./components/MainMenu";
 import BuildStamp from "./components/BuildStamp";
+import HoverTip from "./components/HoverTip";
 import { AboutContent, Dialog, HelpContent, HelpPane } from "./components/Panels";
 import DashboardView, { useDashboardCsv } from "./views/DashboardView";
 import IpedsView, { useIpedsCsv } from "./views/IpedsView";
@@ -11,6 +12,7 @@ import SqlView from "./views/SqlView";
 import { dataUrl, useData } from "./hooks/useData";
 import { downloadCsv, toCsv } from "./lib/csv";
 import { fmtInt } from "./lib/format";
+import { HINTS } from "./data/hints";
 import type { Dashboard, Manifest, Validation } from "./types/data";
 
 const VIEW_IDS = new Set<string>(VIEWS.map((v) => v.id));
@@ -74,26 +76,26 @@ export default function App() {
           <MainMenu view={view} onViewChange={go} onExportCsv={exportCsv} onDownloadFiles={downloadFiles} onHelp={() => setHelpOpen(true)} onAbout={() => setAboutOpen(true)} />
           <div>
             <h1>IR Reporting Sandbox</h1>
-            <div className="sub">Banner ODS → SQL → IPEDS & Ohio HEI files → edit checks → dashboards, on synthetic data</div>
+            <div className="sub" data-tip={HINTS.masthead.pipeline}>Banner ODS → SQL → IPEDS & Ohio HEI files → edit checks → dashboards, on synthetic data</div>
           </div>
         </div>
         <div className="masthead-right">
-          <button type="button" className="help-btn" aria-label="Help" title="Help" onClick={() => setHelpOpen((o) => !o)}>?</button>
+          <button type="button" className="help-btn" aria-label="Help" data-tip={HINTS.masthead.help} onClick={() => setHelpOpen((o) => !o)}>?</button>
           <div className="credit">Created by: Mike Costarella</div>
         </div>
       </header>
 
       <div className="stats">
-        <span><b>{dash ? fmtInt(fall) : "…"}</b> Fall 2025 headcount</span>
-        <span><b>{dash ? fmtInt(dash.tableCounts.PERSON_DETAIL) : "…"}</b> synthetic people</span>
-        <span><b>{dash ? fmtInt(dash.tableCounts.STUDENT_COURSE) : "…"}</b> registrations</span>
-        <span><b>{validation ? validation.summary.checks : "…"}</b> edit checks · <b>{validation ? validation.summary.errors : "…"}</b> failing</span>
-        <span className="synthetic-badge" title="Mahoning Valley State University is fictional; IPEDS unit id 999999 is the test id">Synthetic data — no real students</span>
+        <span data-tip={HINTS.stats.headcount}><b>{dash ? fmtInt(fall) : "…"}</b> Fall 2025 headcount</span>
+        <span data-tip={HINTS.stats.people}><b>{dash ? fmtInt(dash.tableCounts.PERSON_DETAIL) : "…"}</b> synthetic people</span>
+        <span data-tip={HINTS.stats.registrations}><b>{dash ? fmtInt(dash.tableCounts.STUDENT_COURSE) : "…"}</b> registrations</span>
+        <span data-tip={HINTS.stats.checks}><b>{validation ? validation.summary.checks : "…"}</b> edit checks · <b>{validation ? validation.summary.errors : "…"}</b> failing</span>
+        <span className="synthetic-badge" data-tip={HINTS.stats.synthetic}>Synthetic data — no real students</span>
       </div>
 
       <nav className="tabbar" role="tablist" aria-label="Views">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" role="tab" aria-selected={view === v.id} className={view === v.id ? "active" : ""} onClick={() => go(v.id)}>
+          <button key={v.id} type="button" role="tab" aria-selected={view === v.id} className={view === v.id ? "active" : ""} data-tip={HINTS.tabs[v.id]} onClick={() => go(v.id)}>
             <span className="tab-long">{v.label}</span><span className="tab-short">{v.short}</span>
           </button>
         ))}
@@ -112,6 +114,7 @@ export default function App() {
       <Dialog open={aboutOpen} onClose={() => setAboutOpen(false)} title="About the IR Reporting Sandbox" eyebrow="Mahoning Valley State University (fictional) · IPEDS 999999 · HEI MVSU"><AboutContent /></Dialog>
 
       <BuildStamp dataBuilt={manifest?.built} />
+      <HoverTip />
     </div>
   );
 }

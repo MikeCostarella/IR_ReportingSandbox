@@ -1,5 +1,27 @@
 # Changes
 
+## 2026-11-28 — hover explanations
+
+- `react-app/src/components/HoverTip.tsx`: one shared tooltip, shown on hover
+  and keyboard focus for any element with a `data-tip` attribute; positioned
+  at the document root so scrolling containers never clip it.
+- `react-app/src/data/hints.ts`: all hover text in one file, each line
+  describing what the sandbox actually computes.
+- Explanations on the masthead, stats strip, the six view tabs, the footer
+  stamps, and everything on the Enrollment Dashboard: tiles, chart titles,
+  every bar and column, term labels, and the programs table headings.
+- The same on the other five views: their tiles, sub-tabs (Survey cells /
+  Key-value upload file / How the cells are derived; SN / SE / Codes & edits;
+  the Edit Checks scope filter), card titles and table headings. IPEDS: each
+  Part A line and race/ethnicity column, and every survey variable name. HEI:
+  every SN and SE field, in the shaded records, the layout table and the code
+  tables. Edit Checks: each result pill. Dictionary and SQL: each object and
+  script in the side list.
+- `react-app/src/lib/tips.ts`: `tipBars`, shared by the views, builds a bar's
+  hover text from its count, share and definition.
+- `BarChart` / `TrendChart`: rows and columns carry `data-tip` in place of the
+  browser-default SVG `<title>` tooltips.
+
 ## 2026-11-27 — initial build
 
 - `tools/`: synthetic ODS generator (SQLite, stdlib only), IPEDS 12-Month

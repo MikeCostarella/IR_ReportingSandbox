@@ -1,0 +1,98 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+/**
+ * One shared tooltip for the whole app. Any element (HTML or SVG) carrying a
+ * data-tip attribute shows its text on hover, and on keyboard focus. Rendered
+ * position: fixed at the document root, so it is never clipped by a scrolling
+ * tab bar, table or card. Text lives in data/hints.ts.
+ */
+interface Tip { text: string; rect: DOMRect; x: number | null; y: number | null }
+
+const GAP = 8;
+const EDGE = 8;
+
+export default function HoverTip() {
+  const [tip, setTip] = useState<Tip | null>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const current = useRef<Element | null>(null);
+
+  useEffect(() => {
+    const find = (t: EventTarget | null) => (t instanceof Element ? t.closest("[data-tip]") : null);
+    const show = (el: Element, x: number | null, y: number | null) => {
+      const text = el.getAttribute("data-tip");
+      if (!text) return;
+      current.current = el;
+      setTip({ text, rect: el.getBoundingClientRect(), x, y });
+    };
+    const hide = () => {
+      if (!current.current) return;
+      current.current = null;
+      setTip(null);
+    };
+    const onOver = (e: MouseEvent) => {
+      const el = find(e.target);
+      if (!el) hide();
+      else if (el !== current.current) show(el, e.clientX, e.clientY);
+    };
+    const onFocus = (e: FocusEvent) => {
+      const el = find(e.target);
+      // Keyboard focus only: a mouse click should not pin the tip open.
+      if (el && el.matches(":focus-visible")) show(el, null, null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hide();
+    };
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mousedown", hide);
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("focusout", hide);
+    document.addEventListener("keydown", onKey);
+    document.documentElement.addEventListener("mouseleave", hide);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mousedown", hide);
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("focusout", hide);
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.removeEventListener("mouseleave", hide);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+  }, []);
+
+  // Place the box once its size is known: below the target (above when there
+  // is no room, or by the pointer when the target is taller than the window),
+  // centred on the pointer, kept inside the window.
+  useLayoutEffect(() => {
+    if (!tip || !box.current) {
+      setPos(null);
+      return;
+    }
+    const b = box.current.getBoundingClientRect();
+    const centre = tip.x ?? tip.rect.left + tip.rect.width / 2;
+    const left = Math.max(EDGE, Math.min(centre - b.width / 2, window.innerWidth - b.width - EDGE));
+    let top = tip.rect.bottom + GAP;
+    const above = tip.rect.top - GAP - b.height;
+    if (top + b.height > window.innerHeight - EDGE) {
+      if (above >= EDGE) top = above;
+      // Target taller than the window: sit just under the pointer instead.
+      else top = Math.max(EDGE, Math.min((tip.y ?? tip.rect.top) + 18, window.innerHeight - b.height - EDGE));
+    }
+    setPos({ left, top });
+  }, [tip]);
+
+  if (!tip) return null;
+  return (
+    <div
+      ref={box}
+      className="hover-tip"
+      role="tooltip"
+      style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: "hidden" }}
+    >
+      {tip.text}
+    </div>
+  );
+}

@@ -1,0 +1,372 @@
+// Hover explanations. Every piece of hover text in the app lives here so the
+// wording can be edited in one place. Each string describes what the sandbox
+// actually computes (see tools/build-data.py and tools/sql/), in plain English.
+//
+// Shown by components/HoverTip.tsx on any element carrying a data-tip attribute.
+
+import type { AppView } from "../components/MainMenu";
+
+export const HINTS = {
+  masthead: {
+    pipeline:
+      "The reporting cycle this sandbox models, left to right: student records in a Banner-style Operational Data Store (ODS), SQL extracts, the federal (IPEDS) and state (Ohio HEI) submission files, the checks run before filing, and dashboards built from the same data.",
+    menu: "Menu: switch views, export the current view as CSV, download the submission files, and open the data sources and links.",
+    help: "Help: what each tab shows and how to read the submission files.",
+  },
+
+  stats: {
+    headcount:
+      "Students enrolled on the Fall 2025 census date, each counted once. The same figure as the first tile on the dashboard.",
+    people:
+      "Rows in PERSON_DETAIL: every made-up person in the database, across all five terms. Higher than any one term's headcount because students arrive and leave.",
+    registrations:
+      "Rows in STUDENT_COURSE: one per student per course section, across all terms. Credit hours and distance-education status are built up from these.",
+    checks:
+      "Rules run before anything is filed, across the ODS, the IPEDS survey and the HEI files. \"Failing\" counts the error-level rules that caught at least one row. The defects were planted on purpose; the Edit Checks tab lists them.",
+    synthetic:
+      "Every person, registration and count here is generated. Mahoning Valley State University is fictional, and IPEDS unit id 999999 is the test id.",
+  },
+
+  tabs: {
+    dashboard: "Census headcount, FTE, retention and the enrollment mix, drawn from the same data the submission files use.",
+    ipeds: "The federal 12-Month Enrollment survey built from the ODS: every student enrolled during the year, counted once, and the upload file as IPEDS takes it.",
+    hei: "Ohio's state submission: the Student Enrollment (SN) and Student Entrance (SE) files, with their layouts, code tables and the records held back.",
+    validation: "The rules run before anything is filed, the rows each one caught, and the defects planted to test them.",
+    dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts.",
+    sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell.",
+  } satisfies Record<AppView, string>,
+
+  tiles: {
+    headcount:
+      "Students enrolled on the census date (the 14th day of the term), each counted once in their primary program. Census is the official point-in-time count: adds and drops after that date do not change it.",
+    change:
+      "Percent change in census headcount from the previous fall. Fall is compared with fall because spring and summer terms are always smaller.",
+    fte:
+      "Full-time equivalent: total credit hours restated as a number of full-time students. Here undergraduate credits are divided by 12 and graduate credits by 9. Those divisors are this sandbox's assumption, and each reporting body sets its own. FTE can exceed headcount when many students carry more than the full-time minimum.",
+    fullTime:
+      "Share of census students carrying a full-time load: 12 or more credits for undergraduates, 9 or more for graduate students.",
+    retention:
+      "Of the full-time, first-time, degree-seeking undergraduates who started in Fall 2024, the share enrolled again in Fall 2025. This is the standard first-to-second-year retention measure.",
+    census:
+      "The date Fall 2025 enrollment was captured, and whether that snapshot is frozen. A frozen snapshot is a saved copy that no longer changes, so every report for the term uses the same numbers.",
+  },
+
+  cards: {
+    byTerm:
+      "Census headcount for each term in the sandbox, split by level. Hover a column for its count, or a term name for a note about that term.",
+    byCollege:
+      "Fall 2025 students grouped by the college that owns their primary program. Hover a bar for the undergraduate and graduate split.",
+    byClassification:
+      "Class standing for undergraduates, set by credits earned, and degree level for graduate students. High-school and non-degree students are shown separately.",
+    byPopulation:
+      "How each student entered, or stands, this term. IPEDS reports first-time and transfer-in students on different lines from continuing students, so this split feeds the federal survey directly.",
+    byRace:
+      "Each student is placed in exactly one federal category, in a fixed order: nonresident first, then Hispanic/Latino of any race, then two or more races, then the single race reported. No race reported is Unknown.",
+    sex:
+      "IPEDS collects sex as men and women. Students with no value on record are counted as unknown and reported in a separate part of the survey.",
+    byResidency:
+      "Residency for tuition purposes, which is not the same as where a student lives. It decides in-state or out-of-state fees and Ohio subsidy eligibility.",
+    byCounty: "The ten counties where the most Fall 2025 students have their home address.",
+    distanceEd:
+      "Each student's Fall 2025 schedule sorted the way IPEDS asks: every course online, some online, or none online. Derived from the instruction method of each registered section. Hybrid sections are not counted as online.",
+    sections: "Course sections, not students: how many sections were offered in each delivery mode in Fall 2025.",
+    awards:
+      "Degrees conferred across the terms shown, by level. Awards are counted, not people, so a student who earns two degrees is counted twice.",
+    programs: "The twelve programs with the most Fall 2025 students. The CSV export has all of them.",
+  },
+
+  columns: {
+    program: "The program of study a student is admitted to: a degree plus a major.",
+    college: "Code of the college that owns the program.",
+    degree: "The credential the program leads to, such as BS or MBA.",
+    cip: "Classification of Instructional Programs: the federal six-digit code for a field of study. It lets programs be compared across institutions, and IPEDS reports by it.",
+    fall2024: "Students with this as their primary program in Fall 2024.",
+    fall2025: "Students with this as their primary program in Fall 2025.",
+    fullTime: "Share of the program's Fall 2025 students carrying a full-time load.",
+    gpa: "Average cumulative GPA of the program's Fall 2025 students, on a 4.0 scale.",
+  },
+
+  footer: {
+    data: "When the Python pipeline last generated the synthetic database and the files this site reads.",
+    build: "When this version of the site was built.",
+  },
+};
+
+/** Per-bar definitions, keyed by the label the chart shows. */
+export const TERM_HINT: Record<string, string> = {
+  "Fall 2024": "The previous fall: the baseline for the year-over-year change and the starting term of the retention cohort.",
+  "Spring 2025": "Spring headcount normally sits below fall, because some students finish in December and others do not return.",
+  "Summer 2025": "Summer is a much smaller term. Most students do not enroll.",
+  "Fall 2025": "The current reporting term. The tiles and the charts below all describe this term.",
+  "Spring 2026": "In progress. Its census snapshot is not frozen yet, so this count can still change.",
+};
+
+export const POPULATION_HINT: Record<string, string> = {
+  "First-time": "New to college this term, with no earlier college enrollment after high school.",
+  "Transfer-in": "New to this institution, having attended another college first.",
+  Continuing: "Enrolled here in an earlier term and still enrolled.",
+  Readmit: "Returning after a break in enrollment.",
+  "Non-degree": "Taking courses without seeking a degree or certificate.",
+  "High school (CCP)": "High-school students earning college credit through Ohio's College Credit Plus program.",
+};
+
+export const CLASS_HINT: Record<string, string> = {
+  Freshman: "Undergraduates with fewer than 30 credits earned.",
+  Sophomore: "Undergraduates with 30 to 59 credits earned.",
+  Junior: "Undergraduates with 60 to 89 credits earned.",
+  Senior: "Undergraduates with 90 or more credits earned.",
+  "Master's": "Graduate students in a master's program.",
+  Doctoral: "Graduate students in a doctoral program.",
+  "High school": "High-school students taking college courses (College Credit Plus).",
+  "Non-degree": "Enrolled in courses but not in a degree or certificate program.",
+};
+
+export const RACE_HINT: Record<string, string> = {
+  Nonresident: "Not a U.S. citizen or permanent resident. Reported here whatever race or ethnicity is on record. IPEDS now labels this category \"U.S. Nonresident\".",
+  Hispanic: "Hispanic or Latino, of any race.",
+  "Am. Indian": "American Indian or Alaska Native. One race reported, and not Hispanic/Latino.",
+  Asian: "One race reported, and not Hispanic/Latino.",
+  Black: "Black or African American. One race reported, and not Hispanic/Latino.",
+  "Pac. Islander": "Native Hawaiian or Other Pacific Islander. One race reported, and not Hispanic/Latino.",
+  White: "One race reported, and not Hispanic/Latino.",
+  "Two+": "Two or more races reported, and not Hispanic/Latino.",
+  Unknown: "No race or ethnicity on record.",
+};
+
+export const RESIDENCY_HINT: Record<string, string> = {
+  "In-state": "Ohio resident for fee purposes.",
+  "Out-of-state": "U.S. student whose residence for fee purposes is another state.",
+  "Nonresident alien": "Not a U.S. citizen or permanent resident.",
+};
+
+export const DISTANCE_HINT: Record<string, string> = {
+  "No online courses": "Every registered section this term meets in person or hybrid.",
+  "Some online": "At least one registered section is fully online, but not all of them.",
+  "Exclusively online": "Every registered section this term is fully online.",
+};
+
+export const AWARD_HINT: Record<string, string> = {
+  Associate: "Two-year degrees.",
+  "Bachelor's": "Four-year undergraduate degrees.",
+  "Master's": "Graduate degrees at the master's level.",
+  "Doctoral (research)": "Research doctorates such as the PhD.",
+};
+
+// ============================================================ IPEDS 12-Month Enrollment view
+export const IPEDS_HINTS = {
+  tiles: {
+    headcount:
+      "Every student enrolled for credit at any point between July 1 and June 30, counted once however many terms they attended. That is what \"unduplicated\" means, and why this is larger than any single term's headcount.",
+    cells:
+      "Part A is a grid. Each cell is one combination of enrollment line, race/ethnicity category and sex, and this is the number of cells that hold at least one student. The students in them add up to the figure underneath.",
+    credits:
+      "Part B, instructional activity: undergraduate credit hours from every counted registration in the 12 months. Graduate hours are reported separately, and doctoral students as an FTE.",
+    file:
+      "The text file sent to IPEDS, one line per survey cell. A cell that fails an edit check is held back instead of sent, because IPEDS would reject the whole import.",
+  },
+  tabs: {
+    cells: "The survey as a person reads it: each Part laid out as a table or a chart.",
+    file: "The same numbers as the machine reads them: the text file uploaded to the IPEDS Data Collection System, one cell per line.",
+    rules: "The rules that turn term-by-term student records into survey cells, and the choice made wherever IPEDS leaves one to the institution.",
+  },
+  cards: {
+    partA:
+      "The core of the survey. Each row is an enrollment line (full- or part-time; first-time, transfer-in, continuing, non-degree or graduate). The columns are the nine race/ethnicity categories, each split into men and women. Hover a row's category or a column heading for its definition.",
+    byLine: "The Part A row totals as a chart. Hover a bar for that line's definition.",
+    byRace: "The Part A column totals: each federal race/ethnicity category, men and women combined.",
+    partB:
+      "How much instruction was delivered in the 12 months, measured in credit hours instead of people. IPEDS uses these hours to work out a full-time-equivalent enrollment.",
+    partC:
+      "The same students sorted by how much of their year was online. \"Exclusively\" means every counted registration in the 12 months was in an online section.",
+    partDF:
+      "Part D counts students whose sex is not on record, because Part A has only men and women columns. Part F is three yes/no questions about high-school students enrolled for credit.",
+    partE:
+      "High-school students taking college courses for credit, by race/ethnicity. They are also counted in Part A, on the non-degree undergraduate lines.",
+    fileName: "The upload file. Its name carries the survey and the date it was generated.",
+    fileBody:
+      "Each line is one cell, written as KEY=VALUE pairs. UNITID is the institution's IPEDS id, SURVSECT names the survey, PART is the section, and the remaining pairs are that Part's keys and its count.",
+    download: "Download the file exactly as it would be uploaded.",
+    readable: "The same cells as a spreadsheet with labels, for checking by eye.",
+    rules: "Where each number on this tab comes from, and the choices behind it.",
+  },
+  columns: {
+    line: "IPEDS's own number for each kind of student. The numbers are not consecutive.",
+    category: "The kind of student counted on the line.",
+    men: "Men",
+    women: "Women",
+    total: "All students on the line: both sexes and every category.",
+    cLine: "1 is degree- or certificate-seeking undergraduates, 2 is non-degree undergraduates, 3 is graduate students.",
+    cGroup: "The group of students the line covers.",
+    exclusive: "Every counted registration in the 12 months was in an online section.",
+    some: "At least one online registration, and at least one that was not online.",
+  },
+  vars: {
+    CREDHRSU: "IPEDS variable name. Credit hours taken by undergraduates across the 12 months, from every counted registration.",
+    CONTHRS: "Clock (contact) hours, for programs measured in hours instead of credits. Zero here because every program is credit-based.",
+    CREDHRSG: "Graduate credit hours. Doctoral hours are left out here and reported as RDOCFTE.",
+    RDOCFTE: "Doctoral students expressed as full-time equivalents. This sandbox divides doctoral credit hours by 18. The divisor is the institution's own method.",
+    FYSEXUG: "Undergraduates in the 12-month headcount with no sex on record.",
+    FYSEXG: "Graduate students in the 12-month headcount with no sex on record.",
+    ENROLLHS: "Does the institution enroll high-school students in college courses for credit?",
+    ENROLLHS_WITHIN: "Are any of them enrolled through a formal dual-enrollment program? In Ohio that is College Credit Plus.",
+    ENROLLHS_OUTSIDE: "Are any high-school students enrolled for credit outside such a program?",
+  } as Record<string, string>,
+};
+
+/** Hover text for a Part A line, by IPEDS line number (4-year degree-granting). */
+export function lineHint(line: number): string {
+  const who: Record<number, string> = {
+    1: "undergraduates seeking a degree or certificate who entered college for the first time during the year.",
+    2: "undergraduates seeking a degree or certificate who transferred in from another college during the year.",
+    3: "undergraduates seeking a degree or certificate who are neither first-time nor transfer-in this year.",
+    7: "undergraduates not seeking a degree or certificate, including high-school students taking college courses.",
+    11: "graduate students, by their level in the last term enrolled.",
+  };
+  const base = line >= 15 ? line - 14 : line;
+  const attend = line >= 15 ? "Part-time" : "Full-time";
+  return `Line ${line}. ${attend} ${who[base] ?? "students."} Full- or part-time is taken from the first term enrolled in the year.`;
+}
+
+/** Hover text for a race/ethnicity column heading, by IPEDS category 1-9. */
+export function raceColumnHint(category: number, label: string): string {
+  const rule: Record<number, string> = {
+    1: "not a U.S. citizen or permanent resident; placed here whatever race is on record. IPEDS now labels this \"U.S. Nonresident\"",
+    2: "of any race",
+    8: "and not Hispanic/Latino",
+    9: "nothing on record",
+  };
+  return `${label}: ${rule[category] ?? "the one race reported, and not Hispanic/Latino"}.`;
+}
+
+// ============================================================ Ohio HEI Files view
+export const HEI_HINTS = {
+  tiles: {
+    term: "The term being reported. HEI names a term by year and a two-letter code: AU autumn, SP spring, SM summer.",
+    sn: "Student Enrollment records in the file as sent, one per student for the term. Candidates are all the students who could be reported; any that fail an edit are held back.",
+    se: "Student Entrance records: one demographic record per student. HEI must load these before the enrollment records that refer to them.",
+    header:
+      "The first line of the file. It names the institution, the file type (SN), the year, the term and how many records follow, so HEI can confirm it received the whole file.",
+  },
+  tabs: {
+    sn: "The per-term enrollment file: rank, residency, subsidy eligibility, cumulative GPA and program for each student, as fixed-width text.",
+    se: "The demographic file: sex, date of birth, race/ethnicity and residence for each student, sent once per admission area.",
+    codes: "The values each coded field may hold, which of them ODHE documents and which are this sandbox's assumptions, and the checks run before the file is written.",
+  },
+  cards: {
+    snFile:
+      "Fixed-width means there are no commas or tabs. Every field sits at the same character positions in every record, so position alone says what a value is.",
+    downloadSn: "Download the SN file exactly as it would be submitted.",
+    rejectsCsv: "Download the records that failed an edit and were left out of the file.",
+    ruler: "Column ruler. The top row marks the tens and the bottom row the ones, so you can read off the position of any character below.",
+    layout: "The published record layout: where each field sits, how long it is, and what it may contain.",
+    byRank: "Students by HEI rank code. \"??\" is a classification with no HEI rank, one of the defects planted in the data.",
+    byResidency:
+      "Blue bars: residency for fee purposes. Amber bars: whether the student is eligible for state subsidy. A non-resident is never subsidy-eligible.",
+    rejects:
+      "Records that failed an edit and were left out of the file. They go back to the office that owns the data to be corrected at the source, not patched in the export.",
+    seFile: "CSV: comma-separated values, with the column names in the first row.",
+    downloadSe: "Download the SE file exactly as it would be submitted.",
+    byArea: "SE records by admission area: the level at which the student was admitted.",
+    codes: "HEI checks every coded field against its own tables and rejects a file containing a value it does not recognise.",
+    edits: "The checks the exporter runs on every record before writing the file.",
+    more: "The other files a full HEI submission includes, which this sandbox does not generate.",
+  },
+  columns: {
+    cols: "The character positions the field occupies in every record.",
+    field: "The field's name. Hover a name for what it holds.",
+    len: "Number of characters.",
+    type: "Alphabetic: letters only. Alphanumeric: letters and digits. Numeric: digits only.",
+    just: "Which side the value sits on when it is shorter than the field. Text is left-justified and padded with spaces; numbers are right-justified and padded with zeros.",
+    domain: "The codes the field may hold, or the kind of content when it is not coded.",
+    rejectId: "The student's identifier as it would appear in the file.",
+    rejectProblem: "The edit the record failed.",
+    rejectRank: "The rank code on the record.",
+    rejectHours: "Cumulative GPA credit hours, in hundredths.",
+    rejectPoints: "Cumulative quality points, in hundredths.",
+    rejectProgram: "The student's program code.",
+  },
+  /** One line per SN / SE field, keyed by the field name in the layout. */
+  fields: {
+    CAMPUS: "Code of the campus where the student is enrolled.",
+    STUDENT_IDENTIFIER: "The student's identifier: at most nine characters, no spaces.",
+    STUDENT_RANK: "Class standing or level, as a two-letter HEI code such as FR, SR or MA.",
+    RESIDENCY_STATUS: "Resident or non-resident for fee purposes.",
+    SPECIAL_STATUS: "Marks a special enrollment category, such as College Credit Plus or senior citizen.",
+    SUBSIDY_ELIGIBILITY: "Whether the student counts toward state subsidy.",
+    CUM_GPA_CREDIT_HOURS_H: "Cumulative credit hours that count toward GPA, in hundredths with no decimal point: 01250 means 12.50.",
+    CUM_GPA_QUALITY_POINTS_H: "Cumulative quality points (grade points times credits), in hundredths. Divided by GPA hours they give the GPA.",
+    CUM_CREDIT_HOURS_EARNED_H: "Cumulative credit hours earned, in hundredths.",
+    ACADEMIC_PROGRAM_CODE: "The institution's code for the student's program.",
+    MAJOR_FIELD_OF_STUDY: "Subject code for the student's major.",
+    LIVING_ARRANGEMENTS: "On campus, off campus, or unknown.",
+    INCARCERATED_STATUS: "Y if the student is incarcerated, otherwise N.",
+    DELETE_SWITCH: "Y marks a record sent to remove one submitted earlier. N is a normal record.",
+    INSTITUTION_ASSIGNED_ID_SWITCH: "Y when the identifier is one the institution assigned.",
+    ADMISSION_AREA: "The level the student was admitted at: HGH high school, UND undergraduate, GRD graduate, NDG non-degree graduate, PRO professional.",
+    SEX: "Sex on record.",
+    DATE_OF_BIRTH: "Written MMDDYYYY, with no separators.",
+    HISPANIC_LATINO: "Y or N. Asked separately from race.",
+    RACE_AMERICAN_INDIAN: "Y or N. A student can have Y in more than one race column.",
+    RACE_ASIAN: "Y or N. A student can have Y in more than one race column.",
+    RACE_BLACK: "Y or N. A student can have Y in more than one race column.",
+    RACE_PACIFIC_ISLANDER: "Y or N. A student can have Y in more than one race column.",
+    RACE_WHITE: "Y or N. A student can have Y in more than one race column.",
+    NONRESIDENT_ALIEN: "Y if the student is not a U.S. citizen or permanent resident.",
+    COUNTRY_OF_RESIDENCE: "Country of the student's home address.",
+    STATE_OF_RESIDENCE: "State of the student's home address.",
+    COUNTY_OF_RESIDENCE: "County of the student's home address.",
+    ZIP_CODE: "ZIP code of the student's home address.",
+    HS_GRADUATION_YEAR: "Year the student finished high school.",
+    FIRST_GENERATION: "Y for a first-generation college student.",
+  } as Record<string, string>,
+};
+
+// ============================================================ Edit Checks view
+export const CHECK_HINTS = {
+  tiles: {
+    checks:
+      "Rules run against the data before anything is filed. Clean: no row broke the rule. With errors: at least one row broke a rule that would stop a submission. With warnings: something unusual that needs an explanation but does not block filing.",
+    rows: "Rows caught by all the checks together. A student-term is one student in one term, the unit most checks examine.",
+    planted: "Seven mistakes were written into the data on purpose, each of a kind a real submission can contain. This is how many of them the checks found.",
+    scope: "The data the checks cover: the IPEDS 12-month window and the HEI term.",
+  },
+  scopes: {
+    all: "Every check.",
+    ods: "Checks on the source data itself, before either submission is built.",
+    ipeds: "Checks on the IPEDS 12-Month Enrollment survey.",
+    hei: "Checks on the Ohio SN and SE files.",
+  },
+  cards: {
+    edits: "\"Edit\" is the reporting term for a validation rule. IPEDS and HEI each run their own on what they receive; these run first, so problems are found before filing.",
+    planted: "The seeded mistakes, with the check each one was expected to trip and whether it did.",
+  },
+  columns: {
+    id: "The prefix gives the scope: ODS, E12 (IPEDS) or HEI.",
+    scope: "The stage of the pipeline the check looks at.",
+    check: "The rule's name, with the condition that must hold written underneath.",
+    result: "Pass, or the severity and the number of rows that broke the rule. Click the row for a sample.",
+    defectNo: "Defect number.",
+    person: "PERSON_UID of the synthetic student the defect was written into.",
+    defect: "What was changed in the data.",
+    expected: "The check that should catch it.",
+    caught: "Whether a check flagged this exact row.",
+  },
+  status: {
+    pass: "No row broke this rule.",
+    warn: "Warning: the rule found something unusual. It does not block a submission, but it needs an explanation.",
+    fail: "Error: at least one row broke a rule that would stop the submission. The rows are held back until fixed at the source.",
+  },
+};
+
+// ============================================================ Data Dictionary and SQL views
+export const DICT_HINTS = {
+  tables: "Stored data: the ODS-shaped tables the generator fills. The number beside each is its row count.",
+  views: "Saved queries that derive the survey values from the tables. Nothing is stored; the rows are worked out when the view is read.",
+  column: "The column's name, following the Ellucian ODS reporting views.",
+  type: "The data type the database stores.",
+  key: "PK: part of the primary key, the columns that together identify one row. Not null: a value is required.",
+};
+
+export const SQL_HINTS = {
+  scripts: "The numbered SQL files, run in this order by the build. Hover a name for what the script does.",
+};

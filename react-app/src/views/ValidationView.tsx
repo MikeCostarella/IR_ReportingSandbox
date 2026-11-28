@@ -3,6 +3,7 @@ import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Check, Dashboard, Validation } from "../types/data";
+import { CHECK_HINTS } from "../data/hints";
 
 export function useValidationCsv(): { header: string[]; rows: (string | number)[][] } | null {
   const { data } = useData<Validation>("validation.json");
@@ -20,7 +21,7 @@ const SCOPE_LABEL = { ods: "ODS", ipeds: "IPEDS E12", hei: "Ohio HEI" } as const
 function Status({ c }: { c: Check }) {
   const cls = c.status === "pass" ? "ok" : c.status === "warn" ? "warn" : "fail";
   const text = c.status === "pass" ? "Pass" : c.status === "warn" ? `Warning · ${c.count}` : `Error · ${c.count}`;
-  return <span className={`status ${cls}`}>{text}</span>;
+  return <span className={`status ${cls}`} data-tip={CHECK_HINTS.status[c.status === "pass" ? "pass" : c.status === "warn" ? "warn" : "fail"]}>{text}</span>;
 }
 
 export default function ValidationView() {
@@ -37,26 +38,26 @@ export default function ValidationView() {
   return (
     <div className="page">
       <section className="tiles">
-        <div className="tile"><div className="tile-label">Checks</div><div className="tile-value">{s.checks}</div><div className="tile-sub">{s.passed} clean · {s.errors} with errors · {s.warnings} with warnings</div></div>
-        <div className="tile"><div className="tile-label">Rows flagged</div><div className="tile-value">{fmtInt(s.rowsFlagged)}</div><div className="tile-sub">across {dash ? fmtInt(dash.tableCounts.GOVERNMENT_STUDENT) : "…"} student-terms</div></div>
-        <div className="tile"><div className="tile-label">Planted defects caught</div><div className="tile-value">{s.plantedCaught} / {s.plantedDefects}</div><div className="tile-sub">deliberate errors seeded into the synthetic data</div></div>
-        <div className="tile"><div className="tile-label">Scope</div><div className="tile-value small">E12 {data.e12Window.replace(" to ", " – ")}</div><div className="tile-sub">HEI term {data.heiTerm}</div></div>
+        <div className="tile" data-tip={CHECK_HINTS.tiles.checks}><div className="tile-label">Checks</div><div className="tile-value">{s.checks}</div><div className="tile-sub">{s.passed} clean · {s.errors} with errors · {s.warnings} with warnings</div></div>
+        <div className="tile" data-tip={CHECK_HINTS.tiles.rows}><div className="tile-label">Rows flagged</div><div className="tile-value">{fmtInt(s.rowsFlagged)}</div><div className="tile-sub">across {dash ? fmtInt(dash.tableCounts.GOVERNMENT_STUDENT) : "…"} student-terms</div></div>
+        <div className="tile" data-tip={CHECK_HINTS.tiles.planted}><div className="tile-label">Planted defects caught</div><div className="tile-value">{s.plantedCaught} / {s.plantedDefects}</div><div className="tile-sub">deliberate errors seeded into the synthetic data</div></div>
+        <div className="tile" data-tip={CHECK_HINTS.tiles.scope}><div className="tile-label">Scope</div><div className="tile-value small">E12 {data.e12Window.replace(" to ", " – ")}</div><div className="tile-sub">HEI term {data.heiTerm}</div></div>
       </section>
 
       <div className="seg tabs-inline" role="tablist" aria-label="Scope">
         {(["all", "ods", "ipeds", "hei"] as const).map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={scope === k} className={scope === k ? "active" : ""} onClick={() => setScope(k)}>
+          <button key={k} type="button" role="tab" aria-selected={scope === k} className={scope === k ? "active" : ""} data-tip={CHECK_HINTS.scopes[k]} onClick={() => setScope(k)}>
             {k === "all" ? "All" : SCOPE_LABEL[k]}
           </button>
         ))}
       </div>
 
       <section className="card wide">
-        <h2>Pre-submission edits</h2>
+        <h2 data-tip={CHECK_HINTS.cards.edits}>Pre-submission edits</h2>
         <p className="card-note">Each rule is written the way IPEDS and HEI report theirs: what must be true, how many rows break it, and a sample. Errors stop a submission; warnings need an explanation. Click a row for the sample.</p>
         <div className="table-scroll">
           <table className="site-table county-table checks">
-            <thead><tr><th><span>ID</span></th><th><span>Scope</span></th><th><span>Check</span></th><th><span>Result</span></th></tr></thead>
+            <thead><tr><th data-tip={CHECK_HINTS.columns.id}><span>ID</span></th><th data-tip={CHECK_HINTS.columns.scope}><span>Scope</span></th><th data-tip={CHECK_HINTS.columns.check}><span>Check</span></th><th data-tip={CHECK_HINTS.columns.result}><span>Result</span></th></tr></thead>
             <tbody>
               {checks.map((c) => (
                 <>
@@ -85,11 +86,11 @@ export default function ValidationView() {
       </section>
 
       <section className="card wide">
-        <h2>Planted defects</h2>
+        <h2 data-tip={CHECK_HINTS.cards.planted}>Planted defects</h2>
         <p className="card-note">Seven errors were deliberately written into the synthetic data so the edits have something real to find. A check that catches its planted defect, and nothing else, is doing its job.</p>
         <div className="table-scroll">
           <table className="site-table county-table small">
-            <thead><tr><th><span>#</span></th><th><span>Person</span></th><th><span>Defect</span></th><th><span>Expected catch</span></th><th><span>Caught</span></th></tr></thead>
+            <thead><tr><th data-tip={CHECK_HINTS.columns.defectNo}><span>#</span></th><th data-tip={CHECK_HINTS.columns.person}><span>Person</span></th><th data-tip={CHECK_HINTS.columns.defect}><span>Defect</span></th><th data-tip={CHECK_HINTS.columns.expected}><span>Expected catch</span></th><th data-tip={CHECK_HINTS.columns.caught}><span>Caught</span></th></tr></thead>
             <tbody>{data.plantedDefects.map((d) => (
               <tr key={d.DEFECT_ID}><td className="mono">{d.DEFECT_ID}</td><td className="mono">{d.PERSON_UID}</td><td>{d.DESCRIPTION}</td><td>{d.EXPECTED_CATCH}</td><td><span className={"status " + (d.caught ? "ok" : "fail")}>{d.caught ? "Yes" : "Missed"}</span></td></tr>
             ))}</tbody>

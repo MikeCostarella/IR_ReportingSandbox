@@ -1,3 +1,4 @@
+import { HINTS } from "../data/hints";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql";
@@ -112,7 +113,7 @@ export default function MainMenu(p: Props) {
 
   return (
     <div id="main-menu" ref={ref}>
-      <button id="main-menu-btn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button id="main-menu-btn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded={open} data-tip={open ? undefined : HINTS.masthead.menu} onClick={() => setOpen((o) => !o)}>
         <span className="menu-bars" aria-hidden="true"><span /><span /><span /></span>
       </button>
 

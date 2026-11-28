@@ -4,6 +4,13 @@ import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { dataUrl, useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Hei, HeiLayoutField } from "../types/data";
+import { HEI_HINTS } from "../data/hints";
+
+/** Hover text for one SN / SE field: its name, its columns when known, and what it holds. */
+function fieldTip(name: string, cols?: string): string {
+  const what = HEI_HINTS.fields[name];
+  return `${name.replace(/_H$/, "").replace(/_/g, " ")}${cols ? ` (columns ${cols})` : ""}${what ? `. ${what}` : ""}`;
+}
 
 export function useHeiCsv(): { header: string[]; rows: (string | number)[][] } | null {
   const { data } = useData<Hei>("hei.json");
@@ -25,7 +32,7 @@ function Record({ text, layout }: { text: string; layout: HeiLayoutField[] }) {
   return (
     <div className="fw-record" aria-label={text}>
       {layout.map((f, i) => (
-        <span key={f.name} className="fw-field" style={{ background: FIELD_COLORS[i % FIELD_COLORS.length] + "33", borderColor: FIELD_COLORS[i % FIELD_COLORS.length] }} title={`${f.name} (cols ${f.start}-${f.end})`}>
+        <span key={f.name} className="fw-field" style={{ background: FIELD_COLORS[i % FIELD_COLORS.length] + "33", borderColor: FIELD_COLORS[i % FIELD_COLORS.length] }} data-tip={fieldTip(f.name, f.start === f.end ? String(f.start) : `${f.start}-${f.end}`)}>
           {text.slice(f.start - 1, f.end).replace(/ /g, " ")}
         </span>
       ))}
@@ -37,7 +44,7 @@ function Ruler({ length }: { length: number }) {
   const tens = Array.from({ length }, (_, i) => ((i + 1) % 10 === 0 ? String(Math.floor((i + 1) / 10)) : " "));
   const ones = Array.from({ length }, (_, i) => String((i + 1) % 10));
   return (
-    <div className="fw-ruler" aria-hidden="true">
+    <div className="fw-ruler" aria-hidden="true" data-tip={HEI_HINTS.cards.ruler}>
       <div>{tens.join("").replace(/ /g, " ")}</div>
       <div>{ones.join("")}</div>
     </div>
@@ -60,26 +67,26 @@ export default function HeiView() {
   return (
     <div className="page">
       <section className="tiles">
-        <div className="tile"><div className="tile-label">Term</div><div className="tile-value small">{data.termLabel}</div><div className="tile-sub">HEI year {data.year}, term {data.term} · campus {data.campus}</div></div>
-        <div className="tile"><div className="tile-label">SN records</div><div className="tile-value">{fmtInt(data.sn.records)}</div><div className="tile-sub">of {fmtInt(data.sn.candidates)} candidates; {data.sn.rejected} held back</div></div>
-        <div className="tile"><div className="tile-label">SE records</div><div className="tile-value">{fmtInt(data.se.records)}</div><div className="tile-sub">one per student in the SN file</div></div>
-        <div className="tile"><div className="tile-label">Header record</div><div className="tile-value small mono">{data.sn.header}</div><div className="tile-sub">inst · file type · year · term · record count</div></div>
+        <div className="tile" data-tip={HEI_HINTS.tiles.term}><div className="tile-label">Term</div><div className="tile-value small">{data.termLabel}</div><div className="tile-sub">HEI year {data.year}, term {data.term} · campus {data.campus}</div></div>
+        <div className="tile" data-tip={HEI_HINTS.tiles.sn}><div className="tile-label">SN records</div><div className="tile-value">{fmtInt(data.sn.records)}</div><div className="tile-sub">of {fmtInt(data.sn.candidates)} candidates; {data.sn.rejected} held back</div></div>
+        <div className="tile" data-tip={HEI_HINTS.tiles.se}><div className="tile-label">SE records</div><div className="tile-value">{fmtInt(data.se.records)}</div><div className="tile-sub">one per student in the SN file</div></div>
+        <div className="tile" data-tip={HEI_HINTS.tiles.header}><div className="tile-label">Header record</div><div className="tile-value small mono">{data.sn.header}</div><div className="tile-sub">inst · file type · year · term · record count</div></div>
       </section>
 
       <div className="seg tabs-inline" role="tablist" aria-label="HEI files">
-        <button type="button" role="tab" aria-selected={tab === "sn"} className={tab === "sn" ? "active" : ""} onClick={() => setTab("sn")}>SN — Student Enrollment</button>
-        <button type="button" role="tab" aria-selected={tab === "se"} className={tab === "se" ? "active" : ""} onClick={() => setTab("se")}>SE — Student Entrance</button>
-        <button type="button" role="tab" aria-selected={tab === "codes"} className={tab === "codes" ? "active" : ""} onClick={() => setTab("codes")}>Codes & edits</button>
+        <button type="button" role="tab" aria-selected={tab === "sn"} className={tab === "sn" ? "active" : ""} data-tip={HEI_HINTS.tabs.sn} onClick={() => setTab("sn")}>SN — Student Enrollment</button>
+        <button type="button" role="tab" aria-selected={tab === "se"} className={tab === "se" ? "active" : ""} data-tip={HEI_HINTS.tabs.se} onClick={() => setTab("se")}>SE — Student Entrance</button>
+        <button type="button" role="tab" aria-selected={tab === "codes"} className={tab === "codes" ? "active" : ""} data-tip={HEI_HINTS.tabs.codes} onClick={() => setTab("codes")}>Codes & edits</button>
       </div>
 
       {tab === "sn" && (
         <>
           <section className="card wide">
             <div className="card-head">
-              <h2>{data.sn.file} — fixed-width, {data.sn.recordLength} characters per record</h2>
+              <h2 data-tip={HEI_HINTS.cards.snFile}>{data.sn.file} — fixed-width, {data.sn.recordLength} characters per record</h2>
               <div className="btn-row">
-                <a className="btn btn-zoom" href={dataUrl(data.sn.file)} download>Download SN .txt</a>
-                <a className="btn btn-suggest" href={dataUrl(data.rejectsFile)} download>Held-back records .csv</a>
+                <a className="btn btn-zoom" href={dataUrl(data.sn.file)} download data-tip={HEI_HINTS.cards.downloadSn}>Download SN .txt</a>
+                <a className="btn btn-suggest" href={dataUrl(data.rejectsFile)} download data-tip={HEI_HINTS.cards.rejectsCsv}>Held-back records .csv</a>
               </div>
             </div>
             <p className="card-note">
@@ -88,23 +95,23 @@ export default function HeiView() {
               Submitted once per student per term through the HEI Core Portal after the term's GPA capture date (30 days after term end).
             </p>
             <Ruler length={data.sn.recordLength} />
-            <div className="fw-record header-record"><span className="fw-field" title="header record">{data.sn.header}</span></div>
+            <div className="fw-record header-record"><span className="fw-field" data-tip={HEI_HINTS.tiles.header}>{data.sn.header}</span></div>
             {data.sn.sample.map((rec, i) => <Record key={i} text={rec} layout={data.sn.layout} />)}
-            <p className="card-note">First {data.sn.sample.length} records shown with each field shaded — hover a field for its name and columns. {snText == null
+            <p className="card-note">First {data.sn.sample.length} records shown with each field shaded — hover a field for its name, columns and meaning. {snText == null
               ? <button type="button" className="copy-btn" onClick={loadSn}>Show the whole file</button>
               : <CopyButton text={snText} label="Copy whole file" />}</p>
             {snText != null && <pre className="filebox" aria-label="SN file">{snText}</pre>}
           </section>
 
           <section className="card wide">
-            <h2>Record layout</h2>
+            <h2 data-tip={HEI_HINTS.cards.layout}>Record layout</h2>
             <div className="table-scroll">
               <table className="site-table county-table">
-                <thead><tr><th><span>Cols</span></th><th><span>Field</span></th><th className="t-num"><span>Len</span></th><th><span>Type</span></th><th><span>Just.</span></th><th><span>Valid codes / format</span></th></tr></thead>
+                <thead><tr><th data-tip={HEI_HINTS.columns.cols}><span>Cols</span></th><th data-tip={HEI_HINTS.columns.field}><span>Field</span></th><th className="t-num" data-tip={HEI_HINTS.columns.len}><span>Len</span></th><th data-tip={HEI_HINTS.columns.type}><span>Type</span></th><th data-tip={HEI_HINTS.columns.just}><span>Just.</span></th><th data-tip={HEI_HINTS.columns.domain}><span>Valid codes / format</span></th></tr></thead>
                 <tbody>
                   {data.sn.layout.map((f, i) => (
                     <tr key={f.name}><td className="mono"><span className="swatch" style={{ background: FIELD_COLORS[i % FIELD_COLORS.length] }} />{f.start}{f.length > 1 ? `–${f.end}` : ""}</td>
-                      <td className="t-name">{f.name.replace(/_H$/, " (hundredths)").replace(/_/g, " ").toLowerCase()}</td>
+                      <td className="t-name" data-tip={HEI_HINTS.fields[f.name]}>{f.name.replace(/_H$/, " (hundredths)").replace(/_/g, " ").toLowerCase()}</td>
                       <td className="t-num">{f.length}</td><td>{f.kind === "A" ? "Alphabetic" : f.kind === "AN" ? "Alphanumeric" : "Numeric"}</td><td>{f.justify === "L" ? "left" : "right, zero-filled"}</td>
                       <td className="mono small">{f.domain ? f.domain.map((c) => `${c}`).join("  ") : f.kind === "N" ? "digits" : "free text"}</td></tr>
                   ))}
@@ -114,16 +121,16 @@ export default function HeiView() {
           </section>
 
           <div className="grid-2">
-            <section className="card"><h2>By student rank</h2><BarChart bars={data.sn.byRank.map((r) => ({ label: codeName("STUDENT_RANK", r.code), value: r.count }))} /></section>
-            <section className="card"><h2>By residency and subsidy</h2>
+            <section className="card"><h2 data-tip={HEI_HINTS.cards.byRank}>By student rank</h2><BarChart bars={data.sn.byRank.map((r) => ({ label: codeName("STUDENT_RANK", r.code), value: r.count }))} /></section>
+            <section className="card"><h2 data-tip={HEI_HINTS.cards.byResidency}>By residency and subsidy</h2>
               <BarChart bars={[...data.sn.byResidency.map((r) => ({ label: codeName("RESIDENCY_STATUS", r.code), value: r.count })), ...data.sn.bySubsidy.map((r) => ({ label: codeName("SUBSIDY_ELIGIBILITY", r.code), value: r.count, color: "#ffb300" }))]} /></section>
           </div>
 
           {data.sn.rejects.length > 0 && (
             <section className="card wide">
-              <h2>Records held back by the pre-submission edits ({data.sn.rejects.length})</h2>
+              <h2 data-tip={HEI_HINTS.cards.rejects}>Records held back by the pre-submission edits ({data.sn.rejects.length})</h2>
               <p className="card-note">ODHE rejects a whole file on an error, so the exporter keeps these out of the submission and lists them for the Registrar to fix at the source. The header's record count reflects the file as sent.</p>
-              <div className="table-scroll"><table className="site-table county-table"><thead><tr><th><span>Student identifier</span></th><th><span>Problem</span></th><th><span>Rank</span></th><th><span>GPA hrs</span></th><th><span>Quality pts</span></th><th><span>Program</span></th></tr></thead>
+              <div className="table-scroll"><table className="site-table county-table"><thead><tr><th data-tip={HEI_HINTS.columns.rejectId}><span>Student identifier</span></th><th data-tip={HEI_HINTS.columns.rejectProblem}><span>Problem</span></th><th data-tip={HEI_HINTS.columns.rejectRank}><span>Rank</span></th><th data-tip={HEI_HINTS.columns.rejectHours}><span>GPA hrs</span></th><th data-tip={HEI_HINTS.columns.rejectPoints}><span>Quality pts</span></th><th data-tip={HEI_HINTS.columns.rejectProgram}><span>Program</span></th></tr></thead>
                 <tbody>{data.sn.rejects.map((r) => <tr key={r.STUDENT_IDENTIFIER}><td className="mono">{r.STUDENT_IDENTIFIER}</td><td>{r.problems.join("; ")}</td><td className="mono">{r.record.STUDENT_RANK}</td><td className="t-num">{r.record.CUM_GPA_CREDIT_HOURS_H}</td><td className="t-num">{r.record.CUM_GPA_QUALITY_POINTS_H}</td><td className="mono">{r.record.ACADEMIC_PROGRAM_CODE}</td></tr>)}</tbody></table></div>
             </section>
           )}
@@ -134,8 +141,8 @@ export default function HeiView() {
         <>
           <section className="card wide">
             <div className="card-head">
-              <h2>{data.se.file} — HEI's CSV form</h2>
-              <div className="btn-row"><a className="btn btn-zoom" href={dataUrl(data.se.file)} download>Download SE .csv</a></div>
+              <h2 data-tip={HEI_HINTS.cards.seFile}>{data.se.file} — HEI's CSV form</h2>
+              <div className="btn-row"><a className="btn btn-zoom" href={dataUrl(data.se.file)} download data-tip={HEI_HINTS.cards.downloadSe}>Download SE .csv</a></div>
             </div>
             <p className="card-note">
               The Student Entrance file is a one-time demographic record per student per admission area (HGH high school,
@@ -146,32 +153,32 @@ export default function HeiView() {
             </p>
             <div className="table-scroll">
               <table className="site-table county-table small">
-                <thead><tr>{data.se.columns.map((c) => <th key={c}><span>{c.replace(/_/g, " ").toLowerCase()}</span></th>)}</tr></thead>
+                <thead><tr>{data.se.columns.map((c) => <th key={c} data-tip={HEI_HINTS.fields[c]}><span>{c.replace(/_/g, " ").toLowerCase()}</span></th>)}</tr></thead>
                 <tbody>{data.se.sample.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j} className="mono">{String(v)}</td>)}</tr>)}</tbody>
               </table>
             </div>
             <p className="card-note">First {data.se.sample.length} of {fmtInt(data.se.records)} records. Date of birth is MMDDYYYY; race is one Y/N column per category with a separate Hispanic/Latino indicator, which is how both HEI and IPEDS collect it.</p>
           </section>
-          <section className="card"><h2>By admission area</h2><BarChart bars={data.se.byAdmissionArea.map((r) => ({ label: { HGH: "High school (HGH)", UND: "Undergraduate (UND)", GRD: "Graduate (GRD)", NDG: "Non-degree graduate (NDG)", PRO: "Professional (PRO)" }[r.code] ?? r.code, value: r.count }))} /></section>
+          <section className="card"><h2 data-tip={HEI_HINTS.cards.byArea}>By admission area</h2><BarChart bars={data.se.byAdmissionArea.map((r) => ({ label: { HGH: "High school (HGH)", UND: "Undergraduate (UND)", GRD: "Graduate (GRD)", NDG: "Non-degree graduate (NDG)", PRO: "Professional (PRO)" }[r.code] ?? r.code, value: r.count }))} /></section>
         </>
       )}
 
       {tab === "codes" && (
         <section className="card wide prose">
-          <h2>Code tables used in the SN file</h2>
+          <h2 data-tip={HEI_HINTS.cards.codes}>Code tables used in the SN file</h2>
           <p>HEI validates every coded field against its verification tables and rejects the file on an error. These are the codes the sandbox emits, with which ones are documented by ODHE and which are the sandbox's own labelled assumptions.</p>
           {Object.entries(data.codes).map(([field, codes]) => (
             <div key={field} className="code-block">
-              <h3>{field.replace(/_/g, " ")}</h3>
+              <h3 data-tip={HEI_HINTS.fields[field]}>{field.replace(/_/g, " ")}</h3>
               <table className="site-table county-table small"><tbody>
                 {Object.entries(codes).filter(([k]) => k !== "_note").map(([k, v]) => <tr key={k}><td className="mono">{k}</td><td>{v}</td></tr>)}
               </tbody></table>
               {codes._note && <p className="fineprint">{codes._note}</p>}
             </div>
           ))}
-          <h3>Edits applied before the file is written</h3>
+          <h3 data-tip={HEI_HINTS.cards.edits}>Edits applied before the file is written</h3>
           <p>Field width and type for every column; code domain for every coded field; cumulative GPA quality points ÷ GPA hours must be a real GPA (no points without hours, nothing above 4.000); every SN student must have an SE record; rank must agree with the admission area. The full list with results is on the Edit Checks tab.</p>
-          <h3>What a real submission would add</h3>
+          <h3 data-tip={HEI_HINTS.cards.more}>What a real submission would add</h3>
           <p>The Course Enrollment (CN) file for every registration, the Academic Programs (AP) inventory the program codes must match, the Degree/Certificate (DC) file at year end, and reconciliation of the subsidy-eligible headcount to the SSI (State Share of Instruction) funding model.</p>
         </section>
       )}

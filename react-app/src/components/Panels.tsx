@@ -32,6 +32,11 @@ export function HelpContent() {
         government (IPEDS) and the state (Ohio HEI). Every number here is synthetic — a fictional university with a
         realistic shape — so the whole pipeline can be shown without a single real student record.
       </p>
+      <h3>Hover for an explanation</h3>
+      <p>
+        Rest the pointer on a tab, a tile, a chart title, a bar or a table heading for a short plain-English
+        explanation of what it shows and how it is calculated.
+      </p>
       <h3>The tabs</h3>
       <p><b>Dashboard</b> — census headcount, FTE, mix by college, population, residency, distance education, retention.</p>
       <p><b>IPEDS E12</b> — the 12-Month Enrollment survey built from the ODS: each Part's cells, the line definitions, and the key-value upload file exactly as IPEDS takes it.</p>
