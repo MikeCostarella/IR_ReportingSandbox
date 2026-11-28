@@ -300,3 +300,6 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .flow-key.dest { background: rgba(255, 179, 0, 0.13); border-color: #ffb300; }
 .flow-key.held { background: rgba(240, 138, 138, 0.13); border-color: #f08a8a; }
 .flow-key.outside { border-style: dashed; border-color: var(--text-muted-2); }
+.flow-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.flow-edge:hover .flow-link { stroke: var(--text-accent); stroke-width: 2.4; }
+.flow-edge:hover .flow-link.return { stroke: #ffb0a0; }

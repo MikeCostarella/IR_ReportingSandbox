@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-11-28 — hover text on the Data Flow arrows
+
+- Each arrow on the Data Flow diagram now has a hover explanation: what moves
+  along it and in which format, including the formats the receiving system
+  accepts (IPEDS: fixed length, key-value pair or XML, or manual entry; HEI:
+  fixed-width text or CSV). A wide invisible copy of each line catches the
+  pointer; the line highlights on hover.
+- `HoverTip`: `data-tip-at="pointer"` anchors a tip to the cursor.
+
 ## 2026-11-28 — Data Flow tab moved first
 
 - The Data Flow tab is now the first tab and the first entry under

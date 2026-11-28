@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
  * position: fixed at the document root, so it is never clipped by a scrolling
  * tab bar, table or card. Text lives in data/hints.ts.
  */
-interface Tip { text: string; rect: DOMRect; x: number | null; y: number | null }
+interface Tip { text: string; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
 
 const GAP = 8;
 const EDGE = 8;
@@ -23,7 +23,7 @@ export default function HoverTip() {
       const text = el.getAttribute("data-tip");
       if (!text) return;
       current.current = el;
-      setTip({ text, rect: el.getBoundingClientRect(), x, y });
+      setTip({ text, rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
     };
     const hide = () => {
       if (!current.current) return;
@@ -74,8 +74,12 @@ export default function HoverTip() {
     const b = box.current.getBoundingClientRect();
     const centre = tip.x ?? tip.rect.left + tip.rect.width / 2;
     const left = Math.max(EDGE, Math.min(centre - b.width / 2, window.innerWidth - b.width - EDGE));
-    let top = tip.rect.bottom + GAP;
-    const above = tip.rect.top - GAP - b.height;
+    // data-tip-at="pointer": anchor to the cursor instead of the element's box
+    // (a long connector line has a box far larger than the line itself).
+    const anchorTop = tip.atPointer ? (tip.y as number) - 10 : tip.rect.top;
+    const anchorBottom = tip.atPointer ? (tip.y as number) + 14 : tip.rect.bottom;
+    let top = anchorBottom + GAP;
+    const above = anchorTop - GAP - b.height;
     if (top + b.height > window.innerHeight - EDGE) {
       if (above >= EDGE) top = above;
       // Target taller than the window: sit just under the pointer instead.

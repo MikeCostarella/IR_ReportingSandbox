@@ -33,6 +33,21 @@ const elbow = (x1: number, y1: number, x2: number, y2: number) => {
   return y1 === y2 ? `M${x1} ${y1} L${x2} ${y2}` : `M${x1} ${y1} L${mid} ${y1} L${mid} ${y2} L${x2} ${y2}`;
 };
 
+/**
+ * One connector. The visible line is thin, so a wide invisible copy of the
+ * same path sits on top to catch the pointer and carry the hover text: what
+ * moves along the arrow, and in which format. data-tip-at="pointer" keeps the
+ * tip beside the cursor, since a long elbow has a large bounding box.
+ */
+function Edge({ id, d, kind }: { id: string; d: string; kind?: "dashed" | "return" }) {
+  return (
+    <g className="flow-edge" data-tip={FLOW_HINTS.links[id]} data-tip-at="pointer">
+      <path className={"flow-link" + (kind ? ` ${kind}` : "")} d={d} markerEnd="url(#flow-arrow)" />
+      <path className="flow-hit" d={d} />
+    </g>
+  );
+}
+
 export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) => void }) {
   const dash = useData<Dashboard>("dashboard.json").data;
   const val = useData<Validation>("validation.json").data;
@@ -99,14 +114,14 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
             ))}
 
             {links.map(([a, b, y1, y2]) => (
-              <path key={a + b} className="flow-link" d={elbow(at(a).r, y1, at(b).l - 3, y2)} markerEnd="url(#flow-arrow)" />
+              <Edge key={a + b} id={`${a}>${b}`} d={elbow(at(a).r, y1, at(b).l - 3, y2)} />
             ))}
             {after.map(([a, b, y]) => (
-              <path key={a + b} className="flow-link dashed" d={elbow(at(a).r, y, at(b).l - 3, y)} markerEnd="url(#flow-arrow)" />
+              <Edge key={a + b} id={`${a}>${b}`} kind="dashed" d={elbow(at(a).r, y, at(b).l - 3, y)} />
             ))}
             {/* The return path: failed rows drop out, are fixed at the source, and flow through again. */}
-            <path className="flow-link return" d={`M${checks.cx} ${checks.b} L${heldBox.cx} ${heldBox.t - 3}`} markerEnd="url(#flow-arrow)" />
-            <path className="flow-link return" d={`M${heldBox.l} ${heldBox.cy} L${banner.cx} ${heldBox.cy} L${banner.cx} ${banner.b + 3}`} markerEnd="url(#flow-arrow)" />
+            <Edge id="checks>held" kind="return" d={`M${checks.cx} ${checks.b} L${heldBox.cx} ${heldBox.t - 3}`} />
+            <Edge id="held>banner" kind="return" d={`M${heldBox.l} ${heldBox.cy} L${banner.cx} ${heldBox.cy} L${banner.cx} ${banner.b + 3}`} />
             <text x={(banner.cx + heldBox.l) / 2} y={heldBox.cy - 8} textAnchor="middle" className="flow-note">corrected in the source system, then run again</text>
 
             {nodes.map((n) => {
@@ -132,7 +147,7 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
           </svg>
         </div>
         <p className="card-note">
-          Hover a box for what happens there. Most boxes are links: click one to open the table, script, file or tab it stands for.
+          Hover a box for what happens there, or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
           Banner and the two agencies have no page here. Dashed boxes are outside the sandbox, and nothing is actually submitted:
           the pipeline stops at the files.
         </p>

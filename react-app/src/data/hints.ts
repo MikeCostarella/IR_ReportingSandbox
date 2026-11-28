@@ -383,7 +383,7 @@ export const SQL_HINTS = {
 // ============================================================ Data Flow view
 export const FLOW_HINTS = {
   card:
-    "The whole reporting cycle on one screen, left to right: where the records start, each process that reshapes them, and where the results are sent. Hover a box for what happens there; click one to open the table, script, file or tab it stands for.",
+    "The whole reporting cycle on one screen, left to right: where the records start, each process that reshapes them, and where the results are sent. Hover a box for what happens there, or an arrow for what moves along it and in which format; click a box to open the table, script, file or tab it stands for.",
   stages: {
     source: "Where the records are first entered.",
     store: "A copy reorganised for reporting, so reports do not query the live system.",
@@ -393,6 +393,41 @@ export const FLOW_HINTS = {
     write: "The files, in the exact layout each agency accepts.",
     submit: "Where each file is sent.",
     after: "What the receiving agency does with it. Outside the sandbox.",
+  } as Record<string, string>,
+  /** One line per arrow, keyed "from>to": what moves along it, and in which format. */
+  links: {
+    "banner>ods":
+      "Database to database, no file. A scheduled load copies Banner's records into the reporting tables. In the sandbox, the generator writes the tables straight into a SQLite database.",
+    "ods>derive":
+      "No file. SQL statements run inside the database and fill in the derived columns on the same tables.",
+    "derive>dashQueries":
+      "No file. Summary queries read the frozen tables and return counts.",
+    "derive>ipedsViews":
+      "No file. SQL views read the frozen tables and return one row per student for the 12-month year.",
+    "derive>heiViews":
+      "No file. SQL views read the frozen tables and return one row per student for the term.",
+    "dashQueries>dashboards":
+      "Query results, handed to whatever draws the charts. In the sandbox they are saved as a JSON file that this site reads.",
+    "ipedsViews>checks":
+      "Rows from the survey views, still inside the database, tested against the IPEDS rules.",
+    "heiViews>checks":
+      "Rows from the HEI views, still inside the database, tested against the HEI rules.",
+    "checks>kvFile":
+      "The cells that pass are written out as a file. IPEDS accepts three upload formats: fixed-length text, key-value pairs, or XML. The sandbox writes key-value pairs, one cell per line.",
+    "checks>heiFiles":
+      "The records that pass are written out as files. HEI takes fixed-width text with a header record, or CSV with the column names in the first row. The sandbox writes SN as fixed-width text and SE as CSV.",
+    "kvFile>nces":
+      "A person logs in to the IPEDS Data Collection System in a web browser and uploads the file, choosing its format: fixed length, key-value pair or XML. The other option is to type the numbers into the survey screens. Either way the system then runs its edits and the keyholder locks the survey.",
+    "heiFiles>portal":
+      "A person uploads the files through ODHE's HEI portal, as fixed-width text or CSV. Student Entrance goes first, because the enrollment records refer to it.",
+    "nces>published":
+      "Outside the sandbox. NCES releases what it collects as public data, first as provisional data and later as final.",
+    "portal>state":
+      "Outside the sandbox. ODHE loads the files into its HEI database, which feeds its published reports and the state funding formula.",
+    "checks>held":
+      "A list of the rows that failed an error-level rule. In the sandbox the HEI ones are saved as a CSV of held-back records.",
+    "held>banner":
+      "No file. The office that owns the data corrects it in Banner by hand, and the fix arrives with the next load.",
   } as Record<string, string>,
   nodes: {
     banner:
