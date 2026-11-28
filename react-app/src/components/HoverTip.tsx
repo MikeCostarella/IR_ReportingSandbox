@@ -5,8 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
  * data-tip attribute shows its text on hover, and on keyboard focus. Rendered
  * position: fixed at the document root, so it is never clipped by a scrolling
  * tab bar, table or card. Text lives in data/hints.ts. An element may also
- * carry data-tip-url: the address is shown under the text (the tip itself
- * cannot be clicked, so the element is expected to open it).
+ * carry data-tip-url: the address is shown under the text as a real link, and
+ * that tip waits a moment before closing so the pointer can reach it.
  */
 interface Tip { text: string; url: string | null; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
 
@@ -18,24 +18,47 @@ export default function HoverTip() {
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const current = useRef<Element | null>(null);
+  // A tip that carries a link stays up long enough for the pointer to travel
+  // into it, so the address can be clicked. Any other tip changes at once.
+  const sticky = useRef(false);
 
   useEffect(() => {
+    let pending: number | undefined;
+    const cancel = () => {
+      if (pending !== undefined) window.clearTimeout(pending);
+      pending = undefined;
+    };
     const find = (t: EventTarget | null) => (t instanceof Element ? t.closest("[data-tip]") : null);
+    const inTip = (t: EventTarget | null) => t instanceof Node && !!box.current && box.current.contains(t);
     const show = (el: Element, x: number | null, y: number | null) => {
+      cancel();
       const text = el.getAttribute("data-tip");
       if (!text) return;
       current.current = el;
+      sticky.current = el.hasAttribute("data-tip-url");
       setTip({ text, url: el.getAttribute("data-tip-url"), rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
     };
     const hide = () => {
+      cancel();
       if (!current.current) return;
       current.current = null;
+      sticky.current = false;
       setTip(null);
     };
     const onOver = (e: MouseEvent) => {
+      // Inside the tip itself, or back on its own element: keep it.
+      if (inTip(e.target)) return cancel();
       const el = find(e.target);
-      if (!el) hide();
-      else if (el !== current.current) show(el, e.clientX, e.clientY);
+      if (el && el === current.current) return cancel();
+      const next = () => (el ? show(el, e.clientX, e.clientY) : hide());
+      if (sticky.current) {
+        cancel();
+        pending = window.setTimeout(next, 350);
+      } else next();
+    };
+    const onDown = (e: MouseEvent) => {
+      // A click on the link inside the tip must reach the link.
+      if (!inTip(e.target)) hide();
     };
     const onFocus = (e: FocusEvent) => {
       const el = find(e.target);
@@ -45,19 +68,23 @@ export default function HoverTip() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") hide();
     };
+    const onBlur = (e: FocusEvent) => {
+      if (!inTip(e.target) && !inTip(e.relatedTarget)) hide();
+    };
     document.addEventListener("mouseover", onOver);
-    document.addEventListener("mousedown", hide);
+    document.addEventListener("mousedown", onDown);
     document.addEventListener("focusin", onFocus);
-    document.addEventListener("focusout", hide);
+    document.addEventListener("focusout", onBlur);
     document.addEventListener("keydown", onKey);
     document.documentElement.addEventListener("mouseleave", hide);
     window.addEventListener("scroll", hide, true);
     window.addEventListener("resize", hide);
     return () => {
+      cancel();
       document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mousedown", hide);
+      document.removeEventListener("mousedown", onDown);
       document.removeEventListener("focusin", onFocus);
-      document.removeEventListener("focusout", hide);
+      document.removeEventListener("focusout", onBlur);
       document.removeEventListener("keydown", onKey);
       document.documentElement.removeEventListener("mouseleave", hide);
       window.removeEventListener("scroll", hide, true);
@@ -94,15 +121,15 @@ export default function HoverTip() {
   return (
     <div
       ref={box}
-      className="hover-tip"
+      className={"hover-tip" + (tip.url ? " has-link" : "")}
       role="tooltip"
       style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: "hidden" }}
     >
       {tip.text}
       {tip.url && (
         <div className="hover-tip-url">
-          <span>{tip.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-          <em>Click to open in a new tab</em>
+          <a href={tip.url} target="_blank" rel="noopener noreferrer">{tip.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+          <em>Opens in a new tab. Move the pointer here to click it.</em>
         </div>
       )}
     </div>

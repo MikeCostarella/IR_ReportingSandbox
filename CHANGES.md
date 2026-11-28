@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-11-28 — the address in a hover tip is clickable
+
+- A hover tip that shows a web address now holds a real link. The tip stays
+  up briefly when the pointer leaves its box or arrow, so the pointer can
+  travel into the tip and click the address. Clicking the box or arrow still
+  opens the same site.
+
 ## 2026-11-28 — web addresses in the Data Flow hover text
 
 - A Data Flow box or arrow that refers to a web site now shows its address

@@ -160,7 +160,7 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
         </div>
         <p className="card-note">
           Hover a box for what happens there, or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
-          A box or arrow that refers to a web site shows its address in the hover text and opens that site in a new tab.
+          A box or arrow that refers to a web site shows its address in the hover text: click the address, or the box or arrow itself, to open the site in a new tab.
           Dashed boxes are outside the sandbox, and nothing is actually submitted: the pipeline stops at the files.
         </p>
         <div className="flow-legend">
