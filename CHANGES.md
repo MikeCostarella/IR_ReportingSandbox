@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-28 — Data Flow tab moved first
+
+- The Data Flow tab is now the first tab and the first entry under
+  Menu > View, since it is the map for the other six. The site still opens
+  on the Enrollment Dashboard.
+
 ## 2026-11-28 — link to the companion course
 
 - Menu → Links: "Course: Intro to HEI & IPEDS", the course that uses this

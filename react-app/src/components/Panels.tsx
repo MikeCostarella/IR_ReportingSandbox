@@ -38,13 +38,13 @@ export function HelpContent() {
         explanation of what it shows and how it is calculated.
       </p>
       <h3>The tabs</h3>
+      <p><b>Data Flow</b> — one diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent. Click a box to open what it stands for.</p>
       <p><b>Dashboard</b> — census headcount, FTE, mix by college, population, residency, distance education, retention.</p>
       <p><b>IPEDS E12</b> — the 12-Month Enrollment survey built from the ODS: each Part's cells, the line definitions, and the key-value upload file exactly as IPEDS takes it.</p>
       <p><b>HEI</b> — the Ohio Student Enrollment (SN) fixed-width file with its header record and 59-column layout, the Student Entrance (SE) file, and the records the edits held back.</p>
       <p><b>Edit Checks</b> — twenty pre-submission rules across the ODS, IPEDS and HEI, with the rows each caught, and the planted defects they were expected to find.</p>
       <p><b>Dictionary</b> — every table and view in the ODS-shaped schema with its columns and row counts.</p>
       <p><b>SQL</b> — the schema, derivation and survey-view scripts themselves.</p>
-      <p><b>Data Flow</b> — one diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent. Click a box to open what it stands for.</p>
       <h3>Reading the files</h3>
       <p>
         IPEDS key-value lines read <code>UNITID=…,SURVSECT=E1D,PART=A,LINE=1,RACE=2,SEX=1,COUNT=26</code>: one cell per line.

@@ -3,14 +3,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql" | "flow";
 
+// Data Flow is first because it is the map for the other six tabs. The site
+// still opens on the Enrollment Dashboard (see viewFromHash in App.tsx).
 export const VIEWS: { id: AppView; label: string; short: string }[] = [
+  { id: "flow", label: "Data Flow", short: "Flow" },
   { id: "dashboard", label: "Enrollment Dashboard", short: "Dashboard" },
   { id: "ipeds", label: "IPEDS 12-Month Enrollment", short: "IPEDS E12" },
   { id: "hei", label: "Ohio HEI Files", short: "HEI" },
   { id: "validation", label: "Edit Checks", short: "Edit Checks" },
   { id: "dictionary", label: "Data Dictionary", short: "Dictionary" },
   { id: "sql", label: "SQL", short: "SQL" },
-  { id: "flow", label: "Data Flow", short: "Flow" },
 ];
 
 const GITHUB_REPO_URL = "https://github.com/MikeCostarella/IR_ReportingSandbox";
