@@ -44,6 +44,7 @@ export function HelpContent() {
       <p><b>Edit Checks</b> — twenty pre-submission rules across the ODS, IPEDS and HEI, with the rows each caught, and the planted defects they were expected to find.</p>
       <p><b>Dictionary</b> — every table and view in the ODS-shaped schema with its columns and row counts.</p>
       <p><b>SQL</b> — the schema, derivation and survey-view scripts themselves.</p>
+      <p><b>Data Flow</b> — one diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent. Click a box to open what it stands for.</p>
       <h3>Reading the files</h3>
       <p>
         IPEDS key-value lines read <code>UNITID=…,SURVSECT=E1D,PART=A,LINE=1,RACE=2,SEX=1,COUNT=26</code>: one cell per line.

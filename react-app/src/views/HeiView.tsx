@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import BarChart from "../components/BarChart";
 import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { dataUrl, useData } from "../hooks/useData";
@@ -51,9 +51,15 @@ function Ruler({ length }: { length: number }) {
   );
 }
 
-export default function HeiView() {
+const asTab = (v: string | undefined): Tab => (v === "se" || v === "codes" ? v : "sn");
+
+export default function HeiView({ tab: tabParam, nav }: { tab?: string; nav?: number }) {
   const { data, error, loading } = useData<Hei>("hei.json");
-  const [tab, setTab] = useState<Tab>("sn");
+  const [tab, setTab] = useState<Tab>(() => asTab(tabParam));
+  // A deep link (#/view/hei?tab=se) or a Data Flow box selects its sub-tab.
+  useEffect(() => {
+    if (tabParam) setTab(asTab(tabParam));
+  }, [tabParam, nav]);
   const [snText, setSnText] = useState<string | null>(null);
   if (loading) return <Loading what="the HEI files" />;
   if (error || !data) return <LoadError what="hei.json" error={error ?? "empty"} />;

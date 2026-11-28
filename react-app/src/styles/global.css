@@ -272,3 +272,31 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .stat-link:hover, .stat-link:focus-visible { color: var(--text-main); text-decoration: underline; text-underline-offset: 3px; }
 .stat-link:hover b, .stat-link:focus-visible b { color: var(--text-accent); }
 .seg-next { margin-left: 10px; }
+
+/* ---- Data Flow diagram (views/FlowView.tsx) ---- */
+.flow { display: block; width: 100%; min-width: 1040px; height: auto; margin: 4px 0 2px; }
+.flow-stage { fill: var(--text-card-label); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.flow-title { fill: var(--text-main); font-size: 13px; font-weight: 600; }
+.flow-sub { fill: var(--text-card); font-size: 11.5px; }
+.flow-note { fill: var(--text-muted); font-size: 11.5px; font-style: italic; }
+.flow-link { fill: none; stroke: var(--text-muted-2); stroke-width: 1.4; }
+.flow-link.dashed { stroke-dasharray: 5 4; }
+.flow-link.return { stroke: #f08a8a; stroke-dasharray: 5 4; }
+.flow-node rect { stroke-width: 1.2; }
+.flow-node.source rect { fill: rgba(138, 180, 204, 0.12); stroke: var(--text-muted); }
+.flow-node.process rect { fill: rgba(91, 196, 245, 0.12); stroke: var(--text-accent); }
+.flow-node.output rect { fill: rgba(143, 209, 143, 0.13); stroke: #8fd18f; }
+.flow-node.dest rect { fill: rgba(255, 179, 0, 0.13); stroke: #ffb300; }
+.flow-node.held rect { fill: rgba(240, 138, 138, 0.13); stroke: #f08a8a; }
+.flow-node.outside rect { fill: transparent; stroke: var(--text-muted-2); stroke-dasharray: 5 4; }
+.flow-node.link { cursor: pointer; outline: none; }
+.flow-node.link:hover rect, .flow-node.link:focus-visible rect { stroke-width: 2.4; filter: brightness(1.25); }
+.flow-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+.flow-legend span:nth-child(even) { margin-right: 14px; }
+.flow-key { width: 14px; height: 14px; border-radius: 3px; border: 1.2px solid var(--text-muted); display: inline-block; }
+.flow-key.source { background: rgba(138, 180, 204, 0.12); }
+.flow-key.process { background: rgba(91, 196, 245, 0.12); border-color: var(--text-accent); }
+.flow-key.output { background: rgba(143, 209, 143, 0.13); border-color: #8fd18f; }
+.flow-key.dest { background: rgba(255, 179, 0, 0.13); border-color: #ffb300; }
+.flow-key.held { background: rgba(240, 138, 138, 0.13); border-color: #f08a8a; }
+.flow-key.outside { border-style: dashed; border-color: var(--text-muted-2); }

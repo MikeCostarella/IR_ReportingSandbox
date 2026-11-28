@@ -36,6 +36,7 @@ export const HINTS = {
     validation: "The rules run before anything is filed, the rows each one caught, and the defects planted to test them.",
     dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts.",
     sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell.",
+    flow: "One diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent.",
   } satisfies Record<AppView, string>,
 
   tiles: {
@@ -377,4 +378,52 @@ export const DICT_HINTS = {
 
 export const SQL_HINTS = {
   scripts: "The numbered SQL files, run in this order by the build. Hover a name for what the script does.",
+};
+
+// ============================================================ Data Flow view
+export const FLOW_HINTS = {
+  card:
+    "The whole reporting cycle on one screen, left to right: where the records start, each process that reshapes them, and where the results are sent. Hover a box for what happens there; click one to open the table, script, file or tab it stands for.",
+  stages: {
+    source: "Where the records are first entered.",
+    store: "A copy reorganised for reporting, so reports do not query the live system.",
+    prepare: "Rules applied once, so every report downstream uses the same values.",
+    shape: "SQL views that turn student records into the rows each output needs.",
+    check: "Rules that must hold before anything leaves the building.",
+    write: "The files, in the exact layout each agency accepts.",
+    submit: "Where each file is sent.",
+    after: "What the receiving agency does with it. Outside the sandbox.",
+  } as Record<string, string>,
+  nodes: {
+    banner:
+      "Banner is the student information system: admissions, registration, grades and awards are entered here by the offices that own them. In this sandbox a Python generator (tools/01_generate_ods.py) stands in for it and writes made-up records.",
+    ods:
+      "The Operational Data Store: Banner's data flattened into reporting tables such as PERSON_DETAIL, GOVERNMENT_STUDENT and STUDENT_COURSE, refreshed from the live system. Click to see every table in the Data Dictionary.",
+    derive:
+      "Run once after the load. Each term's enrollment is frozen on its census date, then three values are derived: the federal race/ethnicity category, cumulative GPA from hours and quality points, and each student's distance-education flags. Click to read 010_derive.sql.",
+    ipedsViews:
+      "Collapses a student's term rows into one row for the 12-month year, then counts students into the survey's Parts A to E. Click to read 020_ipeds_e12_views.sql.",
+    heiViews:
+      "Produces the field values for Ohio's Student Enrollment (SN) and Student Entrance (SE) records, one per student for the term. Click to read 030_hei_views.sql.",
+    dashQueries:
+      "Summary queries over the same frozen data: headcount, FTE, retention, and the mix by college, population and residency. Click to open the dashboard.",
+    dashboards:
+      "The internal audience: enrollment figures for campus decision makers. Built from the same data as the submissions, so the numbers agree. Click to open the dashboard.",
+    checks:
+      "Rules run across the ODS, the IPEDS survey and the HEI files before anything is written. An error stops a row from being sent; a warning needs an explanation. Click to see every rule and what it caught.",
+    kvFile:
+      "The IPEDS upload: a text file with one survey cell per line, written as KEY=VALUE pairs by tools/02_export_ipeds_e12.py. Click to see the file.",
+    heiFiles:
+      "The HEI submission: the SN file as fixed-width text with a header record, and the SE file as CSV, written by tools/03_export_hei.py. Click to see the records and their layout.",
+    held:
+      "Rows that fail an error-level check are left out of the file and listed. They go back to the office that owns the data to be corrected in the source system, then flow through again. They are never patched in the export. Click to see the failing rules.",
+    nces:
+      "The National Center for Education Statistics collects IPEDS through its Data Collection System. The file is imported there, NCES runs its own edits, and the institution's keyholder locks the survey. The sandbox stops at the file; nothing is submitted.",
+    portal:
+      "The Ohio Department of Higher Education receives HEI files through its portal. Student Entrance records must load before the enrollment records that refer to them. The sandbox stops at the files; nothing is submitted.",
+    published:
+      "Outside the sandbox. NCES publishes what institutions report as public IPEDS data, which is where comparison figures for colleges come from.",
+    state:
+      "Outside the sandbox. ODHE uses HEI data for its published statewide reports and for the State Share of Instruction, the formula that distributes state funding to public institutions.",
+  } as Record<string, string>,
 };

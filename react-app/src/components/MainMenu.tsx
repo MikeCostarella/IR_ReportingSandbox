@@ -1,7 +1,7 @@
 import { HINTS } from "../data/hints";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql";
+export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql" | "flow";
 
 export const VIEWS: { id: AppView; label: string; short: string }[] = [
   { id: "dashboard", label: "Enrollment Dashboard", short: "Dashboard" },
@@ -10,6 +10,7 @@ export const VIEWS: { id: AppView; label: string; short: string }[] = [
   { id: "validation", label: "Edit Checks", short: "Edit Checks" },
   { id: "dictionary", label: "Data Dictionary", short: "Dictionary" },
   { id: "sql", label: "SQL", short: "SQL" },
+  { id: "flow", label: "Data Flow", short: "Flow" },
 ];
 
 const GITHUB_REPO_URL = "https://github.com/MikeCostarella/IR_ReportingSandbox";

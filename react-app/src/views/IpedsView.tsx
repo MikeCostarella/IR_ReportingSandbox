@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import BarChart from "../components/BarChart";
 import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { dataUrl, useData } from "../hooks/useData";
@@ -19,10 +19,15 @@ export function useIpedsCsv(): { header: string[]; rows: (string | number)[][] }
 }
 
 type Tab = "cells" | "file" | "rules";
+const asTab = (v: string | undefined): Tab => (v === "file" || v === "rules" ? v : "cells");
 
-export default function IpedsView() {
+export default function IpedsView({ tab: tabParam, nav }: { tab?: string; nav?: number }) {
   const { data, error, loading } = useData<E12>("e12.json");
-  const [tab, setTab] = useState<Tab>("cells");
+  const [tab, setTab] = useState<Tab>(() => asTab(tabParam));
+  // A deep link (#/view/ipeds?tab=file) or a Data Flow box selects its sub-tab.
+  useEffect(() => {
+    if (tabParam) setTab(asTab(tabParam));
+  }, [tabParam, nav]);
   if (loading) return <Loading what="the IPEDS file" />;
   if (error || !data) return <LoadError what="e12.json" error={error ?? "empty"} />;
 

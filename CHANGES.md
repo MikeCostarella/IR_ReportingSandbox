@@ -1,5 +1,17 @@
 # Changes
 
+## 2026-11-28 — Data Flow view
+
+- `react-app/src/views/FlowView.tsx`: a seventh tab with one diagram of the
+  cycle, left to right: Banner, the ODS, derivations, the IPEDS / HEI /
+  dashboard views, edit checks, the files, where each is sent, and what the
+  agencies do next. A dashed return path shows held-back rows going back to
+  the source to be corrected.
+- Each box has a hover explanation; solid boxes link to the table, script,
+  file or tab they stand for. Boxes show live counts from the staged data.
+- Deep links added for the links: `#/view/ipeds?tab=cells|file|rules`,
+  `#/view/hei?tab=sn|se|codes`, `#/view/sql?file=<name>`.
+
 ## 2026-11-28 — hover explanations
 
 - `react-app/src/components/HoverTip.tsx`: one shared tooltip, shown on hover

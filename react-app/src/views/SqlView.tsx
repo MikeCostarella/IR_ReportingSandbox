@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import type { SqlCatalog } from "../types/data";
@@ -11,9 +11,13 @@ const BLURB: Record<string, string> = {
   "030_hei_views.sql": "HEI SN and SE field values per student per term, with the documented column layout in the header comment.",
 };
 
-export default function SqlView() {
+export default function SqlView({ file: fileParam, nav }: { file?: string; nav?: number }) {
   const { data, error, loading } = useData<SqlCatalog>("sql.json");
-  const [sel, setSel] = useState<string>("020_ipeds_e12_views.sql");
+  const [sel, setSel] = useState<string>(fileParam ?? "020_ipeds_e12_views.sql");
+  // A deep link (#/view/sql?file=010_derive.sql) or a Data Flow box selects its script.
+  useEffect(() => {
+    if (fileParam) setSel(fileParam);
+  }, [fileParam, nav]);
   if (loading) return <Loading what="the SQL" />;
   if (error || !data) return <LoadError what="sql.json" error={error ?? "empty"} />;
   const file = data.files.find((f) => f.name === sel) ?? data.files[0];
