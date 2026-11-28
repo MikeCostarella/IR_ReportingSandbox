@@ -16,6 +16,8 @@ export const VIEWS: { id: AppView; label: string; short: string }[] = [
 const GITHUB_REPO_URL = "https://github.com/MikeCostarella/IR_ReportingSandbox";
 const MY_WEBSITE_URL = "https://mikecostarella.github.io/MyWebSite/";
 const STATEHOUSE_HOME_URL = "https://mikecostarella.github.io/StatehouseHome/";
+// The companion course: it teaches the consumer side of the data this sandbox produces.
+const HEI_IPEDS_COURSE_URL = "https://mikecostarella.github.io/CS_IntroToHEI_IPEDS/";
 
 // Statewide "State of Ohio" projects, surfaced as their own menu section.
 const OHIO_PAGES: { label: string; url: string }[] = [
@@ -142,6 +144,7 @@ export default function MainMenu(p: Props) {
           </Section>
 
           <Section title="Links">
+            <Ext label="Course: Intro to HEI & IPEDS" url={HEI_IPEDS_COURSE_URL} />
             <Ext label="GitHub Actions" url={`${GITHUB_REPO_URL}/actions`} />
             <Ext label="GitHub Repository" url={GITHUB_REPO_URL} />
             <Ext label="MyWebSite" url={MY_WEBSITE_URL} />

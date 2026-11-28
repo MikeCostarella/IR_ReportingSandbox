@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-11-28 — link to the companion course
+
+- Menu → Links: "Course: Intro to HEI & IPEDS", the course that uses this
+  sandbox for its producer-side callouts and optional labs.
+
 ## 2026-11-28 — Data Flow view
 
 - `react-app/src/views/FlowView.tsx`: a seventh tab with one diagram of the
