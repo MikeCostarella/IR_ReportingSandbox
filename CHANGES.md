@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — About text: the course companion
+
+- The About box and the README now describe the sandbox as the companion to
+  the self-guided course Intro to HEI & IPEDS: a teaching model on synthetic
+  data that needs no approval to use. Corrections are invited.
+
 ## 2026-11-29 — row detail on the Data Dictionary
 
 - Clicking a row (or focusing it and pressing Enter) opens a dialog with

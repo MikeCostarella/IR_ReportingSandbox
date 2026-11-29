@@ -13,9 +13,11 @@ Created by Mike Costarella, Costarella Innovations, LLC.
 
 > **Every number in this sandbox is synthetic.** "Mahoning Valley State
 > University" does not exist, IPEDS unit id 999999 is the test id, and no real
-> student, employee or institution is represented. It is a sandbox built to
-> talk through the file layouts and the work — not a claim of prior IR
-> experience.
+> student, employee or institution is represented. It is a teaching sandbox,
+> the companion to the self-guided course
+> [Intro to HEI & IPEDS](https://mikecostarella.github.io/CS_IntroToHEI_IPEDS/):
+> a model of the file layouts and the work on data that needs no approval to
+> use, not a production reporting system.
 
 ## What it does
 

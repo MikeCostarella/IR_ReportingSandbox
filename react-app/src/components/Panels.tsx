@@ -99,10 +99,16 @@ export function AboutContent() {
       </div>
       <h3>Why it exists</h3>
       <p>
-        To show, concretely, how I would approach the work of a Research Analyst in an Institutional Research office:
-        querying an ODS-shaped schema, producing the IPEDS and Ohio HEI submission files in their actual formats,
-        writing the edit checks that keep a submission from bouncing, and turning the same data into dashboards.
-        It is a sandbox built to talk through the file layouts, not a claim of prior IR experience.
+        To give students and instructors a safe way to see how institutional reporting works. It is the companion to the
+        self-guided course <a href="https://mikecostarella.github.io/CS_IntroToHEI_IPEDS/" target="_blank" rel="noreferrer">Intro to HEI &amp; IPEDS</a>:
+        the course teaches how to use the data that IPEDS and Ohio's HEI system publish, and this sandbox shows where that
+        data comes from. It queries an ODS-shaped schema, produces the IPEDS and Ohio HEI submission files in their
+        actual formats, runs the edit checks that keep a submission from bouncing, and turns the same data into dashboards.
+      </p>
+      <p>
+        Because every record is synthetic, it can be used for teaching and for AI projects with no approval needed to
+        handle student data. It is a teaching model, not a production reporting system: where a format or a code could
+        not be verified against the published documentation, the app says so. Corrections are welcome.
       </p>
       <h3>What is real</h3>
       <p>
