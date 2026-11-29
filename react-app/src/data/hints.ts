@@ -31,8 +31,8 @@ export const HINTS = {
 
   tabs: {
     dashboard: "Census headcount, FTE, retention and the enrollment mix, drawn from the same data the submission files use.",
-    ipeds: "The federal 12-Month Enrollment survey built from the ODS: every student enrolled during the year, counted once, and the upload file as IPEDS takes it.",
-    hei: "Ohio's state submission: the Student Enrollment (SN) and Student Entrance (SE) files, with their layouts, code tables and the records held back.",
+    ipeds: "IPEDS is the Integrated Postsecondary Education Data System, the federal government's annual survey of colleges. This tab shows its 12-Month Enrollment survey built from the ODS: every student enrolled during the year, counted once, and the upload file as IPEDS takes it.",
+    hei: "HEI stands for Higher Education Information, the Ohio Department of Higher Education's data system for the state's public colleges and universities. This tab shows Ohio's state submission: the Student Enrollment (SN) and Student Entrance (SE) files, with their layouts, code tables and the records held back.",
     validation: "The rules run before anything is filed, the rows each one caught, and the defects planted to test them.",
     dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts.",
     sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell.",

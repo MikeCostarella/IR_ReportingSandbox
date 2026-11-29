@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29 — acronyms spelled out in the tab hovers
+
+- The IPEDS and Ohio HEI tab hovers now say what the acronyms stand for.
+
 ## 2026-11-29 — title spelled out on wide screens
 
 - The masthead reads "Institutional Research Reporting Sandbox" above 760px
