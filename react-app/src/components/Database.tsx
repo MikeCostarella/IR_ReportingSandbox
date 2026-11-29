@@ -24,14 +24,15 @@ export function WithDatabase({ what, children }: { what: string; children: (db: 
   return (
     <div className="db-gate">
       {state.status === "error" && <div className="db-error">Could not load the database: {state.message}.</div>}
-      <p>
-        {what} needs the whole synthetic database. It is not loaded until you ask:
-        {manifest?.dbGzBytes ? ` a ${fmtMb(manifest.dbGzBytes)} download` : " one download"} that opens in this browser tab's memory
-        {manifest?.dbBytes ? ` (${fmtMb(manifest.dbBytes)} unpacked)` : ""}. No server is involved, and every row is made up.
-      </p>
-      <button type="button" className="btn btn-zoom" data-tip={DB_HINTS.load} onClick={loadDatabase}>
-        {state.status === "error" ? "Try again" : "Load the database"}
-      </button>
+      <div className="db-ask">
+        <button type="button" className="btn btn-zoom" data-tip={DB_HINTS.load} onClick={loadDatabase}>
+          {state.status === "error" ? "Try again" : "Load the database"}
+        </button>
+        <p>
+          {what} needs the whole synthetic database: {manifest?.dbGzBytes ? `a ${fmtMb(manifest.dbGzBytes)} download` : "one download"} that
+          opens in this browser tab's memory{manifest?.dbBytes ? ` (${fmtMb(manifest.dbBytes)} unpacked)` : ""}. No server is involved, and every row is made up.
+        </p>
+      </div>
     </div>
   );
 }

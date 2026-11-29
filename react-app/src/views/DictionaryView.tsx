@@ -58,8 +58,9 @@ export function useDictionaryCsv(): { header: string[]; rows: (string | number)[
 export default function DictionaryView({ object, nav }: { object?: string; nav?: number }) {
   const { data, error, loading } = useData<Dictionary>("dictionary.json");
   const [sel, setSel] = useState<string>(object ?? "GOVERNMENT_STUDENT");
-  // The column list is open until the database is loaded, then closes to make
-  // room for the rows. Once the reader toggles it, their choice sticks.
+  // Rows come first on the page, the column list after them. The column list
+  // is open until the database is loaded, then closes so the page stays short.
+  // Once the reader toggles it, their choice sticks.
   const dbReady = useDatabase().status === "ready";
   const [columnsChoice, setColumnsChoice] = useState<boolean | null>(null);
   const columnsOpen = columnsChoice ?? !dbReady;
@@ -85,6 +86,10 @@ export default function DictionaryView({ object, nav }: { object?: string; nav?:
         <div className="eyebrow">{obj.kind === "view" ? "View" : "Table"} · {fmtInt(obj.rows)} rows · {obj.columns.length} columns</div>
         <h2 className="mono">{obj.name}</h2>
         <p className="card-note">{obj.description}</p>
+        <h3 data-tip={DB_HINTS.rows}>Rows</h3>
+        <WithDatabase what="Browsing rows">
+          {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} />}
+        </WithDatabase>
         <button type="button" className={"section-toggle" + (columnsOpen ? " open" : "")} aria-expanded={columnsOpen} data-tip={DICT_HINTS.columnsToggle} onClick={() => setColumnsChoice(!columnsOpen)}>
           <span className="chev" aria-hidden="true">▸</span> Columns · {obj.columns.length}
           {!columnsOpen && <span className="section-peek">{obj.columns.slice(0, 6).map((c) => c.name).join(", ")}{obj.columns.length > 6 ? ", …" : ""}</span>}
@@ -95,10 +100,6 @@ export default function DictionaryView({ object, nav }: { object?: string; nav?:
             <tbody>{obj.columns.map((c) => <tr key={c.name}><td className="mono">{c.name}</td><td>{c.type || "—"}</td><td>{c.pk ? "PK" : ""}{c.notnull && !c.pk ? "not null" : ""}</td></tr>)}</tbody>
           </table>
         </div>}
-        <h3 data-tip={DB_HINTS.rows}>Rows</h3>
-        <WithDatabase what="Browsing rows">
-          {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} />}
-        </WithDatabase>
         <p className="card-note">Column names follow the Ellucian ODS reporting views (GOVERNMENT_STUDENT, PERSON_DETAIL, ENROLLMENT, COURSE_SECTION, STUDENT_COURSE, ACADEMIC_OUTCOME) so a query written against this sandbox reads the same against a Banner ODS.</p>
       </section>
     </div>

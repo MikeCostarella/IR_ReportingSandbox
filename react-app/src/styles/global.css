@@ -315,7 +315,9 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 /* ---- In-memory database: loader, row browser, query box (components/Database.tsx) ---- */
 .dict-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .db-gate { border: 1px dashed var(--border-card); border-radius: 8px; padding: 12px 14px; margin: 6px 0 10px; font-size: 13px; color: var(--text-card); }
-.db-gate p { margin: 0 0 10px; line-height: 1.5; }
+.db-ask { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.db-ask .btn { flex: none; }
+.db-ask p { margin: 0; line-height: 1.5; flex: 1 1 320px; }
 .db-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); margin-top: 8px; overflow: hidden; }
 .db-bar span { display: block; height: 100%; background: var(--text-accent); transition: width 0.15s; }
 .db-error { color: #ffb0a0; font-size: 13px; margin: 6px 0; font-family: var(--font-mono); overflow-wrap: anywhere; }

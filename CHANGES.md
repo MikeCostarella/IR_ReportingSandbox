@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — rows first on the Data Dictionary
+
+- The Rows section, with its "Load the database" button, now sits directly
+  under the table's name and description; the column list follows it.
+- The load prompt is one compact row: the button, then a line of explanation.
+
 ## 2026-11-29 — the site opens on Data Flow
 
 - With no view in the address, the site now opens on the Data Flow tab
