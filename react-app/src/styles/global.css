@@ -19,6 +19,7 @@ button, input, select { font: inherit; }
   border-bottom: 1px solid var(--border-stats); flex-wrap: wrap; position: relative; z-index: 1500;
 }
 .masthead h1 { font-size: 19px; margin: 0; }
+.title-short { display: none; }
 .masthead .sub { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
 .masthead .credit { color: var(--text-muted-2); font-size: 12px; }
 .masthead-left { display: flex; align-items: center; gap: 14px; }
@@ -244,6 +245,7 @@ button, input, select { font: inherit; }
   .stats { padding: 6px 12px; gap: 4px 14px; font-size: 12px; }
   .synthetic-badge { margin-left: 0; }
   .tab-long { display: none; } .tab-short { display: inline; }
+  .title-long { display: none; } .title-short { display: inline; }
   .page { padding: 12px; }
   .grid-2 { grid-template-columns: 1fr; }
   .dict { grid-template-columns: 1fr; }

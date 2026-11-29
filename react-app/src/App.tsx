@@ -89,7 +89,8 @@ export default function App() {
         <div className="masthead-left">
           <MainMenu view={view} onViewChange={go} onExportCsv={exportCsv} onDownloadFiles={downloadFiles} onHelp={() => setHelpOpen(true)} onAbout={() => setAboutOpen(true)} />
           <div>
-            <h1>IR Reporting Sandbox</h1>
+            {/* Spelled out where there is room; the short form on phones (see the 760px rule in global.css). */}
+            <h1><span className="title-long">Institutional Research Reporting Sandbox</span><span className="title-short">IR Reporting Sandbox</span></h1>
             <div className="sub" data-tip={HINTS.masthead.pipeline}>Banner ODS → SQL → IPEDS & Ohio HEI files → edit checks → dashboards, on synthetic data</div>
           </div>
         </div>

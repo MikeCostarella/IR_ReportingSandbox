@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — title spelled out on wide screens
+
+- The masthead reads "Institutional Research Reporting Sandbox" above 760px
+  and keeps "IR Reporting Sandbox" on phones, so the mobile layout is
+  unchanged.
+
 ## 2026-11-28 — the address in a hover tip is clickable
 
 - A hover tip that shows a web address now holds a real link. The tip stays
