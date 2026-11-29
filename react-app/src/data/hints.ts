@@ -34,8 +34,8 @@ export const HINTS = {
     ipeds: "IPEDS is the Integrated Postsecondary Education Data System, the federal government's annual survey of colleges. This tab shows its 12-Month Enrollment survey built from the ODS: every student enrolled during the year, counted once, and the upload file as IPEDS takes it.",
     hei: "HEI stands for Higher Education Information, the Ohio Department of Higher Education's data system for the state's public colleges and universities. This tab shows Ohio's state submission: the Student Enrollment (SN) and Student Entrance (SE) files, with their layouts, code tables and the records held back.",
     validation: "The rules run before anything is filed, the rows each one caught, and the defects planted to test them.",
-    dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts.",
-    sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell.",
+    dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts, and the rows themselves once the database is loaded.",
+    sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell. A query box runs your own SQL against the same data.",
     flow: "One diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent.",
   } satisfies Record<AppView, string>,
 
@@ -479,3 +479,70 @@ export const FLOW_HINTS = {
       "Outside the sandbox. ODHE uses HEI data for its published statewide reports and for the State Share of Instruction, the formula that distributes state funding to public institutions.",
   } as Record<string, string>,
 };
+
+// ============================================================ In-memory database (Data Dictionary rows, SQL query box)
+export const DB_HINTS = {
+  load: "Downloads the compressed database once and opens it in this tab's memory, using SQLite compiled for the browser. After that, rows and queries are instant, and nothing is sent anywhere.",
+  rows: "The actual records in the selected table or view, 25 at a time. For a view, the rows are worked out by its query as you look.",
+  filter: "Shows only rows where any column contains this text. Press Enter to apply; clear the box and press Enter to see everything again.",
+  runCard: "Type any SQL and run it against the same tables and views the submission files are built from. SQLite dialect.",
+  run: "Run the query. Ctrl+Enter does the same from inside the box.",
+  reset: "Queries can change this in-memory copy. This throws the changes away and reopens the original database.",
+  presets: "Ready-made queries. Click one to put it in the box and run it.",
+};
+
+/** Ready-made queries for the SQL tab's query box. */
+export const SQL_PRESETS: { label: string; tip: string; sql: string }[] = [
+  {
+    label: "Fall 2025 headcount",
+    tip: "Census headcount and FTE by level and full/part-time status: the query behind the dashboard's first tiles.",
+    sql: `SELECT STUDENT_LEVEL, CURRENT_TIME_STATUS,
+       COUNT(*) AS STUDENTS,
+       ROUND(SUM(CENSUS_FTE_1), 1) AS FTE
+FROM GOVERNMENT_STUDENT
+WHERE ACADEMIC_PERIOD = '202530'
+  AND PRIMARY_PROGRAM_IND = 'Y'
+  AND ENROLL_CENSUS_DATE1_IND = 'Y'
+GROUP BY STUDENT_LEVEL, CURRENT_TIME_STATUS
+ORDER BY STUDENT_LEVEL, CURRENT_TIME_STATUS;`,
+  },
+  {
+    label: "Why unduplicate?",
+    tip: "How many terms each student enrolled in during the IPEDS 12-month window. Most appear in more than one, which is why the survey counts people, not term rows.",
+    sql: `SELECT TERMS_ENROLLED, COUNT(*) AS STUDENTS
+FROM (SELECT g.PERSON_UID, COUNT(DISTINCT g.ACADEMIC_PERIOD) AS TERMS_ENROLLED
+      FROM GOVERNMENT_STUDENT g
+      JOIN ACADEMIC_PERIOD ap ON ap.ACADEMIC_PERIOD = g.ACADEMIC_PERIOD
+      WHERE ap.IN_E12_PERIOD = 1
+      GROUP BY g.PERSON_UID)
+GROUP BY TERMS_ENROLLED
+ORDER BY TERMS_ENROLLED;`,
+  },
+  {
+    label: "IPEDS Part A by line",
+    tip: "The Part A line totals, read straight from the survey view.",
+    sql: `SELECT LINE, SUM(COUNT) AS STUDENTS
+FROM v_e12_partA
+GROUP BY LINE
+ORDER BY LINE;`,
+  },
+  {
+    label: "Planted defects",
+    tip: "The seven mistakes written into the data on purpose, and the check each should trip.",
+    sql: `SELECT * FROM DATA_DEFECT ORDER BY DEFECT_ID;`,
+  },
+  {
+    label: "Registrations by delivery",
+    tip: "Counted registrations and credit hours per term by how the section is taught. This join is what the distance-education flags are derived from.",
+    sql: `SELECT sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD,
+       COUNT(*) AS REGISTRATIONS,
+       SUM(sc.CREDIT_HOURS) AS CREDIT_HOURS
+FROM STUDENT_COURSE sc
+JOIN COURSE_SECTION cs
+  ON cs.ACADEMIC_PERIOD = sc.ACADEMIC_PERIOD
+ AND cs.COURSE_REFERENCE_NUMBER = sc.COURSE_REFERENCE_NUMBER
+WHERE sc.REGISTRATION_STATUS = 'RE'
+GROUP BY sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD
+ORDER BY sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD;`,
+  },
+];

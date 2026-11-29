@@ -34,8 +34,11 @@ Created by Mike Costarella, Costarella Innovations, LLC.
 - **Edit Checks** — twenty pre-submission rules across the ODS, IPEDS and HEI,
   each with its rule, severity, rows caught and a sample; plus the seven defects
   deliberately planted in the data and whether each was caught (7 of 7).
-- **Data Dictionary** — every table and view with its columns and row counts.
-- **SQL** — the schema, derivation and survey-view scripts, copyable.
+- **Data Dictionary** — every table and view with its columns and row counts,
+  and its rows: the whole database loads into the browser's memory on demand
+  (SQLite compiled to WebAssembly, a 2 MB download, no server).
+- **SQL** — the schema, derivation and survey-view scripts, copyable, plus a
+  query box that runs your own SQL against the same in-memory database.
 - **Data Flow** — one diagram of the whole cycle: where the data comes from,
   each process that reshapes it, the files produced, where they are sent, and
   the return path for rows held back by the edits. Each box links to the tab,

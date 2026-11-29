@@ -7,6 +7,10 @@ export interface Manifest {
   snFile: string;
   seFile: string;
   rejectsFile: string;
+  /** The whole database, gzipped, for the in-browser SQLite engine (see lib/db.ts). */
+  dbFile?: string;
+  dbBytes?: number;
+  dbGzBytes?: number;
 }
 
 export interface TermRow {

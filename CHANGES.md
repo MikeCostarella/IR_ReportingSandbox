@@ -1,5 +1,23 @@
 # Changes
 
+## 2026-11-29 — the database, browsable in the browser
+
+- `tools/build-data.py` stages the whole SQLite database for the site as
+  `react-app/public/data/ods.sqlite.gz` (compacted, gzipped without a
+  timestamp so an unchanged database gives an identical file; about 2 MB) and
+  records its size in `manifest.json`.
+- `react-app/public/vendor/`: sql.js 1.17.0 (SQLite compiled to WebAssembly,
+  MIT licence included), loaded with a script tag, so `package.json` and the
+  bundle are unchanged.
+- `react-app/src/lib/db.ts`: loads the database into memory on demand, with
+  progress; `resetDatabase()` reopens the original.
+- Data Dictionary: a "Rows" panel pages through any table or view, 25 rows at
+  a time, with a contains-anywhere filter.
+- SQL: a "Run a query" box with five ready-made queries, Ctrl+Enter to run,
+  and a result grid.
+- PWA: the database and the engine are fetched on demand and cached at run
+  time, not precached.
+
 ## 2026-11-29 — acronyms spelled out in the tab hovers
 
 - The IPEDS and Ohio HEI tab hovers now say what the acronyms stand for.

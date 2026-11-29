@@ -19,6 +19,7 @@ stays in tools/out (it is 9 MB, above the PWA precache budget).
 """
 from __future__ import annotations
 
+import gzip
 import datetime as dt
 import importlib.util
 import json
@@ -148,6 +149,31 @@ def sql_catalog() -> dict:
     return {"files": files}
 
 
+DB_FILE = "ods.sqlite.gz"
+
+
+def stage_database(db: str, public: str) -> dict:
+    """Stage the whole database for the browser: compacted, then gzipped.
+
+    The site loads it into memory with SQLite compiled to WebAssembly
+    (react-app/public/vendor/sql-wasm.*), so the Data Dictionary can show rows
+    and the SQL tab can run queries with no server. The gzip header carries no
+    timestamp, so an unchanged database produces a byte-identical file.
+    """
+    compact = os.path.join(OUT, "ods.compact.sqlite")
+    if os.path.exists(compact):
+        os.remove(compact)
+    conn = sqlite3.connect(db)
+    conn.execute("VACUUM INTO ?", (compact,))
+    conn.close()
+    with open(compact, "rb") as f:
+        raw = f.read()
+    target = os.path.join(public, DB_FILE)
+    with open(target, "wb") as out, gzip.GzipFile(filename="", fileobj=out, mode="wb", compresslevel=9, mtime=0) as gz:
+        gz.write(raw)
+    return {"dbFile": DB_FILE, "dbBytes": len(raw), "dbGzBytes": os.path.getsize(target)}
+
+
 def main() -> int:
     gen = load("01_generate_ods.py"); e12 = load("02_export_ipeds_e12.py"); hei = load("03_export_hei.py"); val = load("04_validate.py")
     db = os.path.join(OUT, "ods.sqlite")
@@ -175,9 +201,10 @@ def main() -> int:
         shutil.copyfile(os.path.join(OUT, name), os.path.join(PUBLIC, name))
     manifest = {"built": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "files": served,
                 "e12File": e12_info["file"], "snFile": hei_info["sn"]["file"], "seFile": hei_info["se"]["file"], "rejectsFile": hei_info["rejectsFile"]}
+    manifest.update(stage_database(db, PUBLIC))
     with open(os.path.join(PUBLIC, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1)
-    print(f"staged {len(served) + 1} files into {PUBLIC}")
+    print(f"staged {len(served) + 2} files into {PUBLIC}")
     return 0
 
 

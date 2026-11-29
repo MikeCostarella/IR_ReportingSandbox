@@ -2,7 +2,57 @@ import { useEffect, useState } from "react";
 import { CopyButton, Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import type { SqlCatalog } from "../types/data";
-import { SQL_HINTS } from "../data/hints";
+import { DB_HINTS, SQL_HINTS, SQL_PRESETS } from "../data/hints";
+import { RowsTable, WithDatabase } from "../components/Database";
+import { resetDatabase, runQuery, type QueryResult, type SqlDatabase } from "../lib/db";
+import { fmtInt } from "../lib/format";
+
+const SHOWN = 500;
+
+/** A query box over the in-memory database: presets, free SQL, a result grid. */
+function QueryBox({ db }: { db: SqlDatabase }) {
+  const [sql, setSql] = useState(SQL_PRESETS[0].sql);
+  const [out, setOut] = useState<{ result?: QueryResult; error?: string } | null>(null);
+  const run = (text: string) => {
+    try {
+      setOut({ result: runQuery(db, text) });
+    } catch (e) {
+      setOut({ error: e instanceof Error ? e.message : String(e) });
+    }
+  };
+  const r = out?.result;
+  return (
+    <>
+      <div className="btn-row db-presets" data-tip={DB_HINTS.presets}>
+        {SQL_PRESETS.map((p) => (
+          <button key={p.label} type="button" className="copy-btn" data-tip={p.tip} onClick={() => { setSql(p.sql); run(p.sql); }}>{p.label}</button>
+        ))}
+      </div>
+      <textarea
+        className="db-sql"
+        value={sql}
+        spellCheck={false}
+        rows={Math.min(16, Math.max(5, sql.split("\n").length + 1))}
+        aria-label="SQL query"
+        onChange={(e) => setSql(e.target.value)}
+        onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(sql); } }}
+      />
+      <div className="db-tools">
+        <span className="btn-row">
+          <button type="button" className="btn btn-zoom" data-tip={DB_HINTS.run} onClick={() => run(sql)}>Run query</button>
+          <button type="button" className="copy-btn" data-tip={DB_HINTS.reset} onClick={() => { resetDatabase(); setOut(null); }}>Reset database</button>
+        </span>
+        {r && (
+          <span className="db-count">
+            {r.columns.length === 0 ? "Done, no rows returned" : `${fmtInt(r.rows.length)} row${r.rows.length === 1 ? "" : "s"}${r.rows.length > SHOWN ? `, first ${SHOWN} shown` : ""}`} · {r.ms < 10 ? r.ms.toFixed(1) : Math.round(r.ms)} ms
+          </span>
+        )}
+      </div>
+      {out?.error && <div className="db-error">{out.error}</div>}
+      {r && <RowsTable columns={r.columns} rows={r.rows.slice(0, SHOWN)} />}
+    </>
+  );
+}
 
 const BLURB: Record<string, string> = {
   "001_schema.sql": "The ODS-shaped tables, with the ODS view each one stands in for.",
@@ -28,11 +78,19 @@ export default function SqlView({ file: fileParam, nav }: { file?: string; nav?:
         {data.files.map((f) => <button key={f.name} type="button" className={"dict-item" + (f.name === file.name ? " active" : "")} data-tip={BLURB[f.name]} onClick={() => setSel(f.name)}><span className="mono">{f.name}</span></button>)}
         <p className="fineprint">Numbered, rerunnable, run in order by <code>tools/build-data.py</code>. SQLite dialect; the window functions and CTEs are the same on Oracle and SQL Server.</p>
       </aside>
-      <section className="card dict-main">
-        <div className="card-head"><h2 className="mono">{file.name}</h2><CopyButton text={file.text} label="Copy SQL" /></div>
-        <p className="card-note">{BLURB[file.name] ?? ""}</p>
-        <pre className="filebox sql">{file.text}</pre>
-      </section>
+      <div className="dict-col">
+        <section className="card dict-main">
+          <h2 data-tip={DB_HINTS.runCard}>Run a query</h2>
+          <WithDatabase what="Running queries">
+            {(db, version) => <QueryBox key={version} db={db} />}
+          </WithDatabase>
+        </section>
+        <section className="card dict-main">
+          <div className="card-head"><h2 className="mono">{file.name}</h2><CopyButton text={file.text} label="Copy SQL" /></div>
+          <p className="card-note">{BLURB[file.name] ?? ""}</p>
+          <pre className="filebox sql">{file.text}</pre>
+        </section>
+      </div>
     </div>
   );
 }

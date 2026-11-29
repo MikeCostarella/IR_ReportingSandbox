@@ -45,6 +45,12 @@ export function HelpContent() {
       <p><b>Edit Checks</b> — twenty pre-submission rules across the ODS, IPEDS and HEI, with the rows each caught, and the planted defects they were expected to find.</p>
       <p><b>Dictionary</b> — every table and view in the ODS-shaped schema with its columns and row counts.</p>
       <p><b>SQL</b> — the schema, derivation and survey-view scripts themselves.</p>
+      <h3>Browsing the data</h3>
+      <p>
+        The whole synthetic database can be loaded into this browser tab. On <b>Dictionary</b>, pick a table or view and
+        choose "Load the database" to page through its rows. On <b>SQL</b>, the same button opens a query box. It is one
+        2 MB download, nothing is sent anywhere, and a reload restores the original.
+      </p>
       <h3>Reading the files</h3>
       <p>
         IPEDS key-value lines read <code>UNITID=…,SURVSECT=E1D,PART=A,LINE=1,RACE=2,SEX=1,COUNT=26</code>: one cell per line.

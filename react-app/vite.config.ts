@@ -37,14 +37,20 @@ export default defineConfig({
       },
       workbox: {
         // JSON is precached (the app's working data); the generated .txt/.csv
-        // submission files are fetched on demand and cached at runtime.
+        // submission files, the gzipped database and the SQLite engine
+        // (vendor/sql-wasm.wasm) are fetched on demand and cached at runtime.
         globPatterns: ["**/*.{js,css,html,png,svg,json}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: ({ url }: { url: URL }) => url.pathname.includes("/data/") && /\.(txt|csv)$/.test(url.pathname),
+            urlPattern: ({ url }: { url: URL }) => url.pathname.includes("/data/") && /\.(txt|csv|gz)$/.test(url.pathname),
             handler: "StaleWhileRevalidate",
             options: { cacheName: "submission-files", expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 } },
+          },
+          {
+            urlPattern: ({ url }: { url: URL }) => url.pathname.includes("/vendor/") && url.pathname.endsWith(".wasm"),
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "sqlite-engine", expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 30 } },
           },
         ],
       },

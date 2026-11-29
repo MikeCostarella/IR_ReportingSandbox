@@ -16,5 +16,8 @@
  "e12File": "12MonthEnrollment_AllParts_2026-11-27.txt",
  "snFile": "MVSU_SN_2025AU.txt",
  "seFile": "MVSU_SE_2025AU.csv",
- "rejectsFile": "MVSU_SN_2025AU_rejects.csv"
+ "rejectsFile": "MVSU_SN_2025AU_rejects.csv",
+ "dbFile": "ods.sqlite.gz",
+ "dbBytes": 9932800,
+ "dbGzBytes": 1976787
 }

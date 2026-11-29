@@ -3,7 +3,46 @@ import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Dictionary } from "../types/data";
-import { DICT_HINTS } from "../data/hints";
+import { DB_HINTS, DICT_HINTS } from "../data/hints";
+import { RowsTable, WithDatabase } from "../components/Database";
+import { runQuery, type Cell, type SqlDatabase } from "../lib/db";
+
+const PAGE = 25;
+const ident = (name: string) => `"${name.replace(/"/g, '""')}"`;
+
+/** The rows of one table or view, a page at a time, with a contains-anywhere filter. */
+function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; columns: string[] }) {
+  const [page, setPage] = useState(0);
+  const [draft, setDraft] = useState("");
+  const [filter, setFilter] = useState("");
+  const result = useMemo(() => {
+    try {
+      const where = filter ? ` WHERE ${columns.map((c) => `CAST(${ident(c)} AS TEXT) LIKE ?`).join(" OR ")}` : "";
+      const params: Cell[] = filter ? columns.map(() => `%${filter}%`) : [];
+      const total = Number(runQuery(db, `SELECT COUNT(*) FROM ${ident(name)}${where}`, params).rows[0]?.[0] ?? 0);
+      const rows = runQuery(db, `SELECT * FROM ${ident(name)}${where} LIMIT ${PAGE} OFFSET ${page * PAGE}`, params);
+      return { total, rows, error: null as string | null };
+    } catch (e) {
+      return { total: 0, rows: null, error: e instanceof Error ? e.message : String(e) };
+    }
+  }, [db, name, columns, filter, page]);
+  const pages = Math.max(1, Math.ceil(result.total / PAGE));
+  return (
+    <>
+      <form className="db-tools" onSubmit={(e) => { e.preventDefault(); setPage(0); setFilter(draft.trim()); }}>
+        <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter: text in any column, then Enter" aria-label="Filter rows" data-tip={DB_HINTS.filter} />
+        <span className="db-count">
+          {result.total === 0 ? "0 rows" : `${fmtInt(page * PAGE + 1)}–${fmtInt(Math.min(result.total, (page + 1) * PAGE))} of ${fmtInt(result.total)}`}{filter ? " matching" : ""}
+        </span>
+        <span className="btn-row">
+          <button type="button" className="copy-btn" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>‹ Previous</button>
+          <button type="button" className="copy-btn" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)}>Next ›</button>
+        </span>
+      </form>
+      {result.error ? <div className="db-error">{result.error}</div> : result.rows && <RowsTable columns={result.rows.columns} rows={result.rows.rows} />}
+    </>
+  );
+}
 
 export function useDictionaryCsv(): { header: string[]; rows: (string | number)[][] } | null {
   const { data } = useData<Dictionary>("dictionary.json");
@@ -47,6 +86,10 @@ export default function DictionaryView({ object, nav }: { object?: string; nav?:
             <tbody>{obj.columns.map((c) => <tr key={c.name}><td className="mono">{c.name}</td><td>{c.type || "—"}</td><td>{c.pk ? "PK" : ""}{c.notnull && !c.pk ? "not null" : ""}</td></tr>)}</tbody>
           </table>
         </div>
+        <h3 data-tip={DB_HINTS.rows}>Rows</h3>
+        <WithDatabase what="Browsing rows">
+          {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} />}
+        </WithDatabase>
         <p className="card-note">Column names follow the Ellucian ODS reporting views (GOVERNMENT_STUDENT, PERSON_DETAIL, ENROLLMENT, COURSE_SECTION, STUDENT_COURSE, ACADEMIC_OUTCOME) so a query written against this sandbox reads the same against a Banner ODS.</p>
       </section>
     </div>
