@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — the row grid fits the window
+
+- Data Dictionary: the page of rows is sized to the window (5 to 25 rows), so
+  the whole grid and its horizontal scrollbar are visible without scrolling
+  the page. It re-fits when the window is resized.
+
 ## 2026-11-29 — rows first on the Data Dictionary
 
 - The Rows section, with its "Load the database" button, now sits directly

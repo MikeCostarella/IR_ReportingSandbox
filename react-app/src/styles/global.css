@@ -327,6 +327,8 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .db-count { font-size: 12.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .db-tools .copy-btn:disabled { opacity: 0.4; cursor: default; }
 .db-rows { max-height: 62vh; margin-bottom: 8px; }
+/* The Data Dictionary sizes its page of rows to the window, so its grid needs no height cap. */
+.db-fit .db-rows { max-height: none; }
 .db-rows td, .db-rows th { white-space: nowrap; }
 .db-null { color: var(--text-coords); font-style: italic; }
 .db-presets { margin-bottom: 8px; }

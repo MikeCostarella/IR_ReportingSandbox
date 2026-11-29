@@ -484,7 +484,7 @@ export const FLOW_HINTS = {
 // ============================================================ In-memory database (Data Dictionary rows, SQL query box)
 export const DB_HINTS = {
   load: "Downloads the compressed database once and opens it in this tab's memory, using SQLite compiled for the browser. After that, rows and queries are instant, and nothing is sent anywhere.",
-  rows: "The actual records in the selected table or view, 25 at a time. For a view, the rows are worked out by its query as you look.",
+  rows: "The actual records in the selected table or view, a page at a time. The page holds as many rows as fit the window, up to 25. For a view, the rows are worked out by its query as you look.",
   filter: "Shows only rows where any column contains this text. Press Enter to apply; clear the box and press Enter to see everything again.",
   runCard: "Type any SQL and run it against the same tables and views the submission files are built from. SQLite dialect.",
   run: "Run the query. Ctrl+Enter does the same from inside the box.",

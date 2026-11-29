@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
@@ -7,14 +7,23 @@ import { DB_HINTS, DICT_HINTS } from "../data/hints";
 import { RowsTable, WithDatabase } from "../components/Database";
 import { runQuery, useDatabase, type Cell, type SqlDatabase } from "../lib/db";
 
-const PAGE = 25;
+/** Rows per page: as many as fit the window, between these bounds. */
+const PAGE_MAX = 25;
+const PAGE_MIN = 5;
 const ident = (name: string) => `"${name.replace(/"/g, '""')}"`;
 
-/** The rows of one table or view, a page at a time, with a contains-anywhere filter. */
+/**
+ * The rows of one table or view, a page at a time, with a contains-anywhere
+ * filter. The page size follows the window: the grid is measured after it is
+ * drawn and holds as many rows as fit above the footer, so the whole grid and
+ * its horizontal scrollbar can be seen without scrolling the page.
+ */
 function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; columns: string[] }) {
   const [page, setPage] = useState(0);
   const [draft, setDraft] = useState("");
   const [filter, setFilter] = useState("");
+  const [PAGE, setPageSize] = useState(PAGE_MAX);
+  const grid = useRef<HTMLDivElement>(null);
   const result = useMemo(() => {
     try {
       const where = filter ? ` WHERE ${columns.map((c) => `CAST(${ident(c)} AS TEXT) LIKE ?`).join(" OR ")}` : "";
@@ -25,8 +34,32 @@ function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; colu
     } catch (e) {
       return { total: 0, rows: null, error: e instanceof Error ? e.message : String(e) };
     }
-  }, [db, name, columns, filter, page]);
+  }, [db, name, columns, filter, page, PAGE]);
   const pages = Math.max(1, Math.ceil(result.total / PAGE));
+
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = grid.current;
+      const body = el?.closest(".body");
+      const head = el?.querySelector("thead");
+      const row = el?.querySelector("tbody tr");
+      if (!el || !body || !head || !row) return;
+      const rowH = row.getBoundingClientRect().height;
+      if (!rowH) return;
+      // Where the grid starts inside the scrolling page area, whatever the scroll position.
+      const top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
+      // Leave room for the header row, the horizontal scrollbar and a margin.
+      const room = body.clientHeight - top - head.getBoundingClientRect().height - 18 - 20;
+      const next = Math.max(PAGE_MIN, Math.min(PAGE_MAX, Math.floor(room / rowH)));
+      if (next !== PAGE) {
+        setPage((p) => Math.floor((p * PAGE) / next));
+        setPageSize(next);
+      }
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [PAGE, result.rows?.columns.length]);
   return (
     <>
       <form className="db-tools" onSubmit={(e) => { e.preventDefault(); setPage(0); setFilter(draft.trim()); }}>
@@ -39,7 +72,9 @@ function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; colu
           <button type="button" className="copy-btn" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)}>Next ›</button>
         </span>
       </form>
-      {result.error ? <div className="db-error">{result.error}</div> : result.rows && <RowsTable columns={result.rows.columns} rows={result.rows.rows} />}
+      <div ref={grid} className="db-fit">
+        {result.error ? <div className="db-error">{result.error}</div> : result.rows && <RowsTable columns={result.rows.columns} rows={result.rows.rows} />}
+      </div>
     </>
   );
 }
