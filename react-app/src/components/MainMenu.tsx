@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql" | "flow";
 
-// Data Flow is first because it is the map for the other six tabs. The site
-// still opens on the Enrollment Dashboard (see viewFromHash in App.tsx).
+// Data Flow is first because it is the map for the other six tabs, and it is
+// the view the site opens on (HOME_VIEW in App.tsx).
 export const VIEWS: { id: AppView; label: string; short: string }[] = [
   { id: "flow", label: "Data Flow", short: "Flow" },
   { id: "dashboard", label: "Enrollment Dashboard", short: "Dashboard" },

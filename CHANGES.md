@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — the site opens on Data Flow
+
+- With no view in the address, the site now opens on the Data Flow tab
+  instead of the Enrollment Dashboard. `#/view/dashboard` still opens the
+  dashboard directly.
+
 ## 2026-11-29 — collapsible column list on the Data Dictionary
 
 - The column list is a collapsible section. It is open until the database is

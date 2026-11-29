@@ -18,10 +18,13 @@ import type { Dashboard, Manifest, Validation } from "./types/data";
 
 const VIEW_IDS = new Set<string>(VIEWS.map((v) => v.id));
 
+/** The view the site opens on when the address names none: the Data Flow overview. */
+const HOME_VIEW: AppView = "flow";
+
 /** #/view/<id> deep links (fleet convention: every tab callable from the URL). */
 function viewFromHash(): AppView {
   const m = /^#\/view\/([a-z]+)/.exec(window.location.hash);
-  return m && VIEW_IDS.has(m[1]) ? (m[1] as AppView) : "dashboard";
+  return m && VIEW_IDS.has(m[1]) ? (m[1] as AppView) : HOME_VIEW;
 }
 
 /** Optional ?key=value after the view id, e.g. #/view/validation?show=errors. */
