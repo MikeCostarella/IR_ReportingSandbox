@@ -5,7 +5,7 @@ import { fmtInt } from "../lib/format";
 import type { Dictionary } from "../types/data";
 import { DB_HINTS, DICT_HINTS } from "../data/hints";
 import { RowsTable, WithDatabase } from "../components/Database";
-import { runQuery, type Cell, type SqlDatabase } from "../lib/db";
+import { runQuery, useDatabase, type Cell, type SqlDatabase } from "../lib/db";
 
 const PAGE = 25;
 const ident = (name: string) => `"${name.replace(/"/g, '""')}"`;
@@ -58,6 +58,11 @@ export function useDictionaryCsv(): { header: string[]; rows: (string | number)[
 export default function DictionaryView({ object, nav }: { object?: string; nav?: number }) {
   const { data, error, loading } = useData<Dictionary>("dictionary.json");
   const [sel, setSel] = useState<string>(object ?? "GOVERNMENT_STUDENT");
+  // The column list is open until the database is loaded, then closes to make
+  // room for the rows. Once the reader toggles it, their choice sticks.
+  const dbReady = useDatabase().status === "ready";
+  const [columnsChoice, setColumnsChoice] = useState<boolean | null>(null);
+  const columnsOpen = columnsChoice ?? !dbReady;
   // A header link or deep link (#/view/dictionary?object=PERSON_DETAIL) selects its object.
   useEffect(() => {
     if (object) setSel(object);
@@ -80,12 +85,16 @@ export default function DictionaryView({ object, nav }: { object?: string; nav?:
         <div className="eyebrow">{obj.kind === "view" ? "View" : "Table"} · {fmtInt(obj.rows)} rows · {obj.columns.length} columns</div>
         <h2 className="mono">{obj.name}</h2>
         <p className="card-note">{obj.description}</p>
-        <div className="table-scroll">
+        <button type="button" className={"section-toggle" + (columnsOpen ? " open" : "")} aria-expanded={columnsOpen} data-tip={DICT_HINTS.columnsToggle} onClick={() => setColumnsChoice(!columnsOpen)}>
+          <span className="chev" aria-hidden="true">▸</span> Columns · {obj.columns.length}
+          {!columnsOpen && <span className="section-peek">{obj.columns.slice(0, 6).map((c) => c.name).join(", ")}{obj.columns.length > 6 ? ", …" : ""}</span>}
+        </button>
+        {columnsOpen && <div className="table-scroll">
           <table className="site-table county-table">
             <thead><tr><th data-tip={DICT_HINTS.column}><span>Column</span></th><th data-tip={DICT_HINTS.type}><span>Type</span></th><th data-tip={DICT_HINTS.key}><span>Key</span></th></tr></thead>
             <tbody>{obj.columns.map((c) => <tr key={c.name}><td className="mono">{c.name}</td><td>{c.type || "—"}</td><td>{c.pk ? "PK" : ""}{c.notnull && !c.pk ? "not null" : ""}</td></tr>)}</tbody>
           </table>
-        </div>
+        </div>}
         <h3 data-tip={DB_HINTS.rows}>Rows</h3>
         <WithDatabase what="Browsing rows">
           {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} />}

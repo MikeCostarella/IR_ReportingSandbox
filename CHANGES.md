@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 — collapsible column list on the Data Dictionary
+
+- The column list is a collapsible section. It is open until the database is
+  loaded, then closes by itself so the rows are in view; collapsed, it shows
+  the first few column names. A click reopens it, and that choice sticks.
+
 ## 2026-11-29 — the database, browsable in the browser
 
 - `tools/build-data.py` stages the whole SQLite database for the site as

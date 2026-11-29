@@ -371,6 +371,7 @@ export const CHECK_HINTS = {
 export const DICT_HINTS = {
   tables: "Stored data: the ODS-shaped tables the generator fills. The number beside each is its row count.",
   views: "Saved queries that derive the survey values from the tables. Nothing is stored; the rows are worked out when the view is read.",
+  columnsToggle: "Show or hide the column list: each column's name, data type and key. It closes by itself once the database is loaded, to make room for the rows.",
   column: "The column's name, following the Ellucian ODS reporting views.",
   type: "The data type the database stores.",
   key: "PK: part of the primary key, the columns that together identify one row. Not null: a value is required.",
