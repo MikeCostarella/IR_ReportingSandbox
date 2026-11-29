@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-11-29 — row detail on the Data Dictionary
+
+- Clicking a row (or focusing it and pressing Enter) opens a dialog with
+  every field top to bottom: column, stored value, and what a coded value
+  means. Previous / Next step through the page; a record with a PERSON_UID
+  can filter the grid to that person's rows.
+- `react-app/src/lib/decode.ts`: the code meanings, limited to codes the
+  schema documents.
+
 ## 2026-11-29 — the row grid fits the window
 
 - Data Dictionary: the page of rows is sized to the window (5 to 25 rows), so

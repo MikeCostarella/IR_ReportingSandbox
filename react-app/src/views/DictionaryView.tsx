@@ -1,16 +1,53 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Loading, LoadError } from "../components/Panels";
+import { Dialog, Loading, LoadError } from "../components/Panels";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Dictionary } from "../types/data";
 import { DB_HINTS, DICT_HINTS } from "../data/hints";
-import { RowsTable, WithDatabase } from "../components/Database";
+import { RowsTable, WithDatabase, show } from "../components/Database";
+import { decode } from "../lib/decode";
 import { runQuery, useDatabase, type Cell, type SqlDatabase } from "../lib/db";
 
 /** Rows per page: as many as fit the window, between these bounds. */
 const PAGE_MAX = 25;
 const PAGE_MIN = 5;
 const ident = (name: string) => `"${name.replace(/"/g, '""')}"`;
+
+/**
+ * One record, every field top to bottom: the column, its stored value, and
+ * what a coded value means. Previous / Next step through the page of rows;
+ * a record with a PERSON_UID can filter the grid down to that person.
+ */
+function RowDetail({ name, columns, row, position, onClose, onStep, onFind }: {
+  name: string; columns: string[]; row: Cell[]; position: string;
+  onClose: () => void; onStep: (by: number) => void; onFind?: (text: string) => void;
+}) {
+  const uidAt = columns.indexOf("PERSON_UID");
+  const uid = uidAt >= 0 ? row[uidAt] : null;
+  return (
+    <Dialog open onClose={onClose} title={name} eyebrow={`Row ${position}`}>
+      <div className="btn-row db-detail-foot">
+        <button type="button" className="copy-btn" onClick={() => onStep(-1)}>‹ Previous row</button>
+        <button type="button" className="copy-btn" onClick={() => onStep(1)}>Next row ›</button>
+        {onFind && uid != null && (
+          <button type="button" className="copy-btn" data-tip={DB_HINTS.findPerson} onClick={() => { onFind(String(uid)); onClose(); }}>Show rows containing {String(uid)}</button>
+        )}
+      </div>
+      <table className="site-table county-table small db-detail">
+        <thead><tr><th><span>Column</span></th><th><span>Value</span></th><th data-tip={DB_HINTS.meaning}><span>Meaning</span></th></tr></thead>
+        <tbody>
+          {columns.map((c, i) => (
+            <tr key={c}>
+              <td className="mono">{c}</td>
+              {row[i] == null ? <td className="mono db-null">null</td> : <td className="mono">{show(row[i])}</td>}
+              <td>{decode(c, row[i]) ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Dialog>
+  );
+}
 
 /**
  * The rows of one table or view, a page at a time, with a contains-anywhere
@@ -23,6 +60,7 @@ function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; colu
   const [draft, setDraft] = useState("");
   const [filter, setFilter] = useState("");
   const [PAGE, setPageSize] = useState(PAGE_MAX);
+  const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const result = useMemo(() => {
     try {
@@ -68,13 +106,25 @@ function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; colu
           {result.total === 0 ? "0 rows" : `${fmtInt(page * PAGE + 1)}–${fmtInt(Math.min(result.total, (page + 1) * PAGE))} of ${fmtInt(result.total)}`}{filter ? " matching" : ""}
         </span>
         <span className="btn-row">
-          <button type="button" className="copy-btn" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>‹ Previous</button>
-          <button type="button" className="copy-btn" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)}>Next ›</button>
+          <button type="button" className="copy-btn" disabled={page === 0} onClick={() => { setOpen(null); setPage((p) => p - 1); }}>‹ Previous</button>
+          <button type="button" className="copy-btn" disabled={page >= pages - 1} onClick={() => { setOpen(null); setPage((p) => p + 1); }}>Next ›</button>
         </span>
+        <span className="db-count db-hint">Click a row to see every field.</span>
       </form>
       <div ref={grid} className="db-fit">
-        {result.error ? <div className="db-error">{result.error}</div> : result.rows && <RowsTable columns={result.rows.columns} rows={result.rows.rows} />}
+        {result.error ? <div className="db-error">{result.error}</div> : result.rows && <RowsTable columns={result.rows.columns} rows={result.rows.rows} onRowClick={setOpen} />}
       </div>
+      {result.rows && open != null && result.rows.rows[open] && (
+        <RowDetail
+          name={name}
+          columns={result.rows.columns}
+          row={result.rows.rows[open]}
+          position={`${fmtInt(page * PAGE + open + 1)} of ${fmtInt(result.total)}${filter ? " matching" : ""}`}
+          onClose={() => setOpen(null)}
+          onStep={(by) => setOpen((i) => (i == null ? i : Math.max(0, Math.min(result.rows!.rows.length - 1, i + by))))}
+          onFind={(text) => { setDraft(text); setFilter(text); setPage(0); }}
+        />
+      )}
     </>
   );
 }

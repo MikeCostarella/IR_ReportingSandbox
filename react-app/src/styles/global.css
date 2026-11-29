@@ -340,3 +340,12 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .section-toggle .chev { display: inline-block; transition: transform 0.12s; }
 .section-toggle.open .chev { transform: rotate(90deg); }
 .section-peek { font-weight: 400; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* ---- Row detail (Data Dictionary) ---- */
+.db-row-link { cursor: pointer; }
+.db-row-link:hover td, .db-row-link:focus-visible td { background: rgba(46, 125, 190, 0.22); }
+.db-row-link:focus-visible { outline: none; }
+.db-hint { font-style: italic; }
+.db-detail { width: 100%; }
+.db-detail td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.db-detail-foot { margin-bottom: 12px; }

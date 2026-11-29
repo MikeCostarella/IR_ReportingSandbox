@@ -37,10 +37,13 @@ export function WithDatabase({ what, children }: { what: string; children: (db: 
   );
 }
 
-const show = (v: Cell): string => (v instanceof Uint8Array ? `[${v.length} bytes]` : String(v));
+export const show = (v: Cell): string => (v instanceof Uint8Array ? `[${v.length} bytes]` : String(v));
 
-/** A plain result grid: header row, then values. Null is shown as a dim "null". */
-export function RowsTable({ columns, rows }: { columns: string[]; rows: Cell[][] }) {
+/**
+ * A plain result grid: header row, then values. Null is shown as a dim "null".
+ * With onRowClick, each row is a button: click it, or focus it and press Enter.
+ */
+export function RowsTable({ columns, rows, onRowClick }: { columns: string[]; rows: Cell[][]; onRowClick?: (index: number) => void }) {
   if (columns.length === 0) return null;
   return (
     <div className="table-scroll db-rows">
@@ -48,7 +51,13 @@ export function RowsTable({ columns, rows }: { columns: string[]; rows: Cell[][]
         <thead><tr>{columns.map((c, i) => <th key={i}><span>{c}</span></th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i}>
+            <tr
+              key={i}
+              className={onRowClick ? "db-row-link" : undefined}
+              tabIndex={onRowClick ? 0 : undefined}
+              onClick={onRowClick ? () => onRowClick(i) : undefined}
+              onKeyDown={onRowClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRowClick(i); } } : undefined}
+            >
               {r.map((v, j) => (v == null
                 ? <td key={j} className="mono db-null">null</td>
                 : <td key={j} className={"mono" + (typeof v === "number" ? " t-num" : "")}>{show(v)}</td>))}
