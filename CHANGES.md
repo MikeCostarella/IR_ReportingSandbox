@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-11-30 — Term dropdown and multi-word filter on the Data Dictionary
+
+- Tables and views with an ACADEMIC_PERIOD column get a Term dropdown beside
+  the filter box.
+- The filter box takes several words, all of which must match: a plain word
+  is found in any column, and `COLUMN=value` matches one column exactly.
+
 ## 2026-11-30 — investigate a flagged row
 
 - Edit Checks: clicking a sample row, or a planted-defect row, opens an

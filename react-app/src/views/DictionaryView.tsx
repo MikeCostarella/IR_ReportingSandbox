@@ -57,17 +57,47 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
   const [PAGE, setPageSize] = useState(PAGE_MAX);
   const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
+  // Tables that carry ACADEMIC_PERIOD get a Term dropdown, filled from the ACADEMIC_PERIOD table.
+  const hasTerm = columns.includes("ACADEMIC_PERIOD");
+  const [term, setTerm] = useState("");
+  const terms = useMemo(() => {
+    if (!hasTerm) return [];
+    try {
+      return runQuery(db, "SELECT ACADEMIC_PERIOD, ACADEMIC_PERIOD_DESC FROM ACADEMIC_PERIOD ORDER BY START_DATE").rows.map((r) => [String(r[0]), String(r[1])]);
+    } catch {
+      return [];
+    }
+  }, [db, hasTerm]);
+  const filtered = filter !== "" || term !== "";
   const result = useMemo(() => {
     try {
-      const where = filter ? ` WHERE ${columns.map((c) => `CAST(${ident(c)} AS TEXT) LIKE ?`).join(" OR ")}` : "";
-      const params: Cell[] = filter ? columns.map(() => `%${filter}%`) : [];
+      // Every word must match (AND). A word is either text found in any column,
+      // or COLUMN=value for an exact match on one column.
+      const clauses: string[] = [];
+      const params: Cell[] = [];
+      for (const word of filter.split(/\s+/).filter(Boolean)) {
+        const eq = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(word);
+        const col = eq && columns.find((c) => c.toLowerCase() === eq[1].toLowerCase());
+        if (eq && col) {
+          clauses.push(`CAST(${ident(col)} AS TEXT) = ?`);
+          params.push(eq[2]);
+        } else {
+          clauses.push(`(${columns.map((c) => `CAST(${ident(c)} AS TEXT) LIKE ?`).join(" OR ")})`);
+          for (let i = 0; i < columns.length; i++) params.push(`%${word}%`);
+        }
+      }
+      if (term) {
+        clauses.push(`"ACADEMIC_PERIOD" = ?`);
+        params.push(term);
+      }
+      const where = clauses.length ? ` WHERE ${clauses.join(" AND ")}` : "";
       const total = Number(runQuery(db, `SELECT COUNT(*) FROM ${ident(name)}${where}`, params).rows[0]?.[0] ?? 0);
       const rows = runQuery(db, `SELECT * FROM ${ident(name)}${where} LIMIT ${PAGE} OFFSET ${page * PAGE}`, params);
       return { total, rows, error: null as string | null };
     } catch (e) {
       return { total: 0, rows: null, error: e instanceof Error ? e.message : String(e) };
     }
-  }, [db, name, columns, filter, page, PAGE]);
+  }, [db, name, columns, filter, term, page, PAGE]);
   const pages = Math.max(1, Math.ceil(result.total / PAGE));
 
   useLayoutEffect(() => {
@@ -96,9 +126,15 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
   return (
     <>
       <form className="db-tools" onSubmit={(e) => { e.preventDefault(); setPage(0); setFilter(draft.trim()); }}>
-        <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter: text in any column, then Enter" aria-label="Filter rows" data-tip={DB_HINTS.filter} />
+        <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter: words in any column, or COLUMN=value, then Enter" aria-label="Filter rows" data-tip={DB_HINTS.filter} />
+        {hasTerm && terms.length > 0 && (
+          <select value={term} aria-label="Term" data-tip={DB_HINTS.term} onChange={(e) => { setOpen(null); setPage(0); setTerm(e.target.value); }}>
+            <option value="">All terms</option>
+            {terms.map(([code, label]) => <option key={code} value={code}>{label} ({code})</option>)}
+          </select>
+        )}
         <span className="db-count">
-          {result.total === 0 ? "0 rows" : `${fmtInt(page * PAGE + 1)}–${fmtInt(Math.min(result.total, (page + 1) * PAGE))} of ${fmtInt(result.total)}`}{filter ? " matching" : ""}
+          {result.total === 0 ? "0 rows" : `${fmtInt(page * PAGE + 1)}–${fmtInt(Math.min(result.total, (page + 1) * PAGE))} of ${fmtInt(result.total)}`}{filtered ? " matching" : ""}
         </span>
         <span className="btn-row">
           <button type="button" className="copy-btn" disabled={page === 0} onClick={() => { setOpen(null); setPage((p) => p - 1); }}>‹ Previous</button>
@@ -114,7 +150,7 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
           name={name}
           columns={result.rows.columns}
           row={result.rows.rows[open]}
-          position={`${fmtInt(page * PAGE + open + 1)} of ${fmtInt(result.total)}${filter ? " matching" : ""}`}
+          position={`${fmtInt(page * PAGE + open + 1)} of ${fmtInt(result.total)}${filtered ? " matching" : ""}`}
           onClose={() => setOpen(null)}
           onStep={(by) => setOpen((i) => (i == null ? i : Math.max(0, Math.min(result.rows!.rows.length - 1, i + by))))}
           onFind={(text) => { setDraft(text); setFilter(text); setPage(0); }}
