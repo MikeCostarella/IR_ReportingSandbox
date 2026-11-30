@@ -15,3 +15,6 @@ tools/out/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Internal documentation shared by YSU (not ours to publish). Never commit.
+SourceData/
