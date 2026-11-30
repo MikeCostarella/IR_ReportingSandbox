@@ -57,6 +57,18 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
   const [PAGE, setPageSize] = useState(PAGE_MAX);
   const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
+  // The text filter applies by itself a moment after typing stops, so what is
+  // in the box is always what the grid shows. Enter applies it at once.
+  useEffect(() => {
+    const text = draft.trim();
+    if (text === filter) return;
+    const t = window.setTimeout(() => {
+      setOpen(null);
+      setPage(0);
+      setFilter(text);
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, [draft, filter]);
   // Tables that carry ACADEMIC_PERIOD get a Term dropdown, filled from the ACADEMIC_PERIOD table.
   const hasTerm = columns.includes("ACADEMIC_PERIOD");
   const [term, setTerm] = useState("");
@@ -126,7 +138,7 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
   return (
     <>
       <form className="db-tools" onSubmit={(e) => { e.preventDefault(); setPage(0); setFilter(draft.trim()); }}>
-        <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter: words in any column, or COLUMN=value, then Enter" aria-label="Filter rows" data-tip={DB_HINTS.filter} />
+        <input type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Filter: words in any column, or COLUMN=value" aria-label="Filter rows" data-tip={DB_HINTS.filter} />
         {hasTerm && terms.length > 0 && (
           <select value={term} aria-label="Term" data-tip={DB_HINTS.term} onChange={(e) => { setOpen(null); setPage(0); setTerm(e.target.value); }}>
             <option value="">All terms</option>
@@ -140,6 +152,9 @@ function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: s
           <button type="button" className="copy-btn" disabled={page === 0} onClick={() => { setOpen(null); setPage((p) => p - 1); }}>‹ Previous</button>
           <button type="button" className="copy-btn" disabled={page >= pages - 1} onClick={() => { setOpen(null); setPage((p) => p + 1); }}>Next ›</button>
         </span>
+        {(filtered || draft !== "") && (
+          <button type="button" className="copy-btn" data-tip={DB_HINTS.clear} onClick={() => { setOpen(null); setPage(0); setDraft(""); setFilter(""); setTerm(""); }}>Clear filters</button>
+        )}
         <span className="db-count db-hint">Click a row to see every field.</span>
       </form>
       <div ref={grid} className="db-fit">

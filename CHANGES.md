@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-30 — the filter applies as you type
+
+- Data Dictionary: the filter box applies by itself a moment after typing
+  stops (Enter still applies at once), so the box and the grid never
+  disagree. A "Clear filters" button resets the box and the term.
+
 ## 2026-11-30 — Term dropdown and multi-word filter on the Data Dictionary
 
 - Tables and views with an ACADEMIC_PERIOD column get a Term dropdown beside
