@@ -1,0 +1,818 @@
+createOrReplace
+
+	table DimTerm
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column Term
+			dataType: string
+			summarizeBy: none
+			sortByColumn: TermSort
+			sourceColumn: Term
+
+		column TermType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: TermType
+
+		column AcademicYearCode
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AcademicYearCode
+
+		column AcademicYear
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AcademicYear
+
+		column TermSort
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: TermSort
+
+		column StartDate
+			dataType: dateTime
+			summarizeBy: none
+			formatString: yyyy-mm-dd
+			sourceColumn: StartDate
+
+		column EndDate
+			dataType: dateTime
+			summarizeBy: none
+			formatString: yyyy-mm-dd
+			sourceColumn: EndDate
+
+		column CensusDate
+			dataType: dateTime
+			summarizeBy: none
+			formatString: yyyy-mm-dd
+			sourceColumn: CensusDate
+
+		column InE12Window
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: InE12Window
+
+		column PriorYearPeriod
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: PriorYearPeriod
+
+		column NextFallPeriod
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: NextFallPeriod
+
+		partition DimTerm = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DimTerm.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"AcademicPeriod", Int64.Type}, {"Term", type text}, {"TermType", type text}, {"AcademicYearCode", type text}, {"AcademicYear", type text}, {"TermSort", Int64.Type}, {"StartDate", type date}, {"EndDate", type date}, {"CensusDate", type date}, {"InE12Window", Int64.Type}, {"PriorYearPeriod", Int64.Type}, {"NextFallPeriod", Int64.Type}})
+					in
+						Typed
+
+	table DimProgram
+
+		column Program
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Program
+
+		column ProgramName
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ProgramName
+
+		column ProgramLevel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ProgramLevel
+
+		column Degree
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Degree
+
+		column College
+			dataType: string
+			summarizeBy: none
+			sourceColumn: College
+
+		column CollegeName
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CollegeName
+
+		column Department
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Department
+
+		column Major
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Major
+
+		column CIP
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CIP
+
+		column CIPFamily
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CIPFamily
+
+		column DegreeSeeking
+			dataType: string
+			summarizeBy: none
+			sourceColumn: DegreeSeeking
+
+		partition DimProgram = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DimProgram.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"Program", type text}, {"ProgramName", type text}, {"ProgramLevel", type text}, {"Degree", type text}, {"College", type text}, {"CollegeName", type text}, {"Department", type text}, {"Major", type text}, {"CIP", type text}, {"CIPFamily", type text}, {"DegreeSeeking", type text}})
+					in
+						Typed
+
+	table DimRaceEthnicity
+
+		column RaceKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: RaceKey
+
+		column RaceEthnicity
+			dataType: string
+			summarizeBy: none
+			sortByColumn: RaceSort
+			sourceColumn: RaceEthnicity
+
+		column RaceSort
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: RaceSort
+
+		partition DimRaceEthnicity = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DimRaceEthnicity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"RaceKey", Int64.Type}, {"RaceEthnicity", type text}, {"RaceSort", Int64.Type}})
+					in
+						Typed
+
+	table DimStudent
+
+		column StudentKey
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: StudentKey
+
+		column Gender
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Gender
+
+		column Citizenship
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Citizenship
+
+		column HomeState
+			dataType: string
+			summarizeBy: none
+			sourceColumn: HomeState
+
+		column HomeCounty
+			dataType: string
+			summarizeBy: none
+			sourceColumn: HomeCounty
+
+		column FirstGeneration
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FirstGeneration
+
+		column HSGradYear
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: HSGradYear
+
+		partition DimStudent = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DimStudent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"StudentKey", Int64.Type}, {"Gender", type text}, {"Citizenship", type text}, {"HomeState", type text}, {"HomeCounty", type text}, {"FirstGeneration", type text}, {"HSGradYear", Int64.Type}})
+					in
+						Typed
+
+	table DimCourseSection
+
+		column SectionKey
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: SectionKey
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column CRN
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CRN
+
+		column Subject
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Subject
+
+		column Course
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Course
+
+		column CourseLevel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CourseLevel
+
+		column CreditHours
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CreditHours
+
+		column InstructionMethod
+			dataType: string
+			summarizeBy: none
+			sourceColumn: InstructionMethod
+
+		column Campus
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Campus
+
+		column MaxEnrollment
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: MaxEnrollment
+
+		partition DimCourseSection = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DimCourseSection.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"SectionKey", type text}, {"AcademicPeriod", Int64.Type}, {"CRN", type text}, {"Subject", type text}, {"Course", type text}, {"CourseLevel", type text}, {"CreditHours", type number}, {"InstructionMethod", type text}, {"Campus", type text}, {"MaxEnrollment", Int64.Type}})
+					in
+						Typed
+
+	table FactEnrollment
+
+		column StudentKey
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: StudentKey
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column Program
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Program
+
+		column RaceKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: RaceKey
+
+		column StudentLevel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: StudentLevel
+
+		column TimeStatus
+			dataType: string
+			summarizeBy: none
+			sourceColumn: TimeStatus
+
+		column EntryPopulation
+			dataType: string
+			summarizeBy: none
+			sourceColumn: EntryPopulation
+
+		column Classification
+			dataType: string
+			summarizeBy: none
+			sortByColumn: ClassificationSort
+			sourceColumn: Classification
+
+		column ClassificationSort
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: ClassificationSort
+
+		column Residency
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Residency
+
+		column LivingArrangement
+			dataType: string
+			summarizeBy: none
+			sourceColumn: LivingArrangement
+
+		column DistanceEd
+			dataType: string
+			summarizeBy: none
+			sourceColumn: DistanceEd
+
+		column HighSchool
+			dataType: string
+			summarizeBy: none
+			sourceColumn: HighSchool
+
+		column DualEnrolled
+			dataType: string
+			summarizeBy: none
+			sourceColumn: DualEnrolled
+
+		column AgeAtCensus
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AgeAtCensus
+
+		column AgeBand
+			dataType: string
+			summarizeBy: none
+			sortByColumn: AgeBandSort
+			sourceColumn: AgeBand
+
+		column AgeBandSort
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: AgeBandSort
+
+		column TermCredits
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: TermCredits
+
+		column CensusFTE
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CensusFTE
+
+		column CumCreditsEarned
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CumCreditsEarned
+
+		column CumGPACredits
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CumGPACredits
+
+		column CumQualityPoints
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CumQualityPoints
+
+		column CumulativeGPA
+			dataType: double
+			summarizeBy: none
+			sourceColumn: CumulativeGPA
+
+		column IsFTFTCohort
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: IsFTFTCohort
+
+		partition FactEnrollment = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\FactEnrollment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"StudentKey", Int64.Type}, {"AcademicPeriod", Int64.Type}, {"Program", type text}, {"RaceKey", Int64.Type}, {"StudentLevel", type text}, {"TimeStatus", type text}, {"EntryPopulation", type text}, {"Classification", type text}, {"ClassificationSort", Int64.Type}, {"Residency", type text}, {"LivingArrangement", type text}, {"DistanceEd", type text}, {"HighSchool", type text}, {"DualEnrolled", type text}, {"AgeAtCensus", Int64.Type}, {"AgeBand", type text}, {"AgeBandSort", Int64.Type}, {"TermCredits", type number}, {"CensusFTE", type number}, {"CumCreditsEarned", type number}, {"CumGPACredits", type number}, {"CumQualityPoints", type number}, {"CumulativeGPA", type number}, {"IsFTFTCohort", Int64.Type}})
+					in
+						Typed
+
+	table FactRegistration
+
+		column StudentKey
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: StudentKey
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column SectionKey
+			dataType: string
+			summarizeBy: none
+			isHidden
+			sourceColumn: SectionKey
+
+		column RegistrationStatus
+			dataType: string
+			summarizeBy: none
+			sourceColumn: RegistrationStatus
+
+		column CreditHours
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: CreditHours
+
+		column FinalGrade
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FinalGrade
+
+		column QualityPoints
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: QualityPoints
+
+		column IsGraded
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: IsGraded
+
+		column IsDFWBase
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: IsDFWBase
+
+		column IsDFW
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: IsDFW
+
+		partition FactRegistration = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\FactRegistration.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"StudentKey", Int64.Type}, {"AcademicPeriod", Int64.Type}, {"SectionKey", type text}, {"RegistrationStatus", type text}, {"CreditHours", type number}, {"FinalGrade", type text}, {"QualityPoints", type number}, {"IsGraded", Int64.Type}, {"IsDFWBase", Int64.Type}, {"IsDFW", Int64.Type}})
+					in
+						Typed
+
+	table FactAward
+
+		column StudentKey
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: StudentKey
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column Program
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Program
+
+		column Degree
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Degree
+
+		column AwardCategory
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AwardCategory
+
+		column AwardLevel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AwardLevel
+
+		column GraduationDate
+			dataType: dateTime
+			summarizeBy: none
+			formatString: yyyy-mm-dd
+			sourceColumn: GraduationDate
+
+		partition FactAward = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\FactAward.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"StudentKey", Int64.Type}, {"AcademicPeriod", Int64.Type}, {"Program", type text}, {"Degree", type text}, {"AwardCategory", type text}, {"AwardLevel", type text}, {"GraduationDate", type date}})
+					in
+						Typed
+
+	table DataDefect
+
+		column DefectID
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DefectID
+
+		column StudentKey
+			dataType: int64
+			summarizeBy: none
+			isHidden
+			sourceColumn: StudentKey
+
+		column AcademicPeriod
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: AcademicPeriod
+
+		column Kind
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Kind
+
+		column Description
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Description
+
+		column EditThatShouldCatchIt
+			dataType: string
+			summarizeBy: none
+			sourceColumn: EditThatShouldCatchIt
+
+		partition DataDefect = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\projects\IR_ReportingSandbox\powerbi\data\DataDefect.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						Typed = Table.TransformColumnTypes(Promoted, {{"DefectID", Int64.Type}, {"StudentKey", Int64.Type}, {"AcademicPeriod", Int64.Type}, {"Kind", type text}, {"Description", type text}, {"EditThatShouldCatchIt", type text}})
+					in
+						Typed
+
+	table _Measures
+
+		measure Headcount = DISTINCTCOUNT ( FactEnrollment[StudentKey] )
+			formatString: #,0
+			displayFolder: Enrollment
+
+		measure 'Student-Terms' = COUNTROWS ( FactEnrollment )
+			formatString: #,0
+			displayFolder: Enrollment
+
+		measure FTE = SUM ( FactEnrollment[CensusFTE] )
+			formatString: #,0.0
+			displayFolder: Enrollment
+
+		measure 'Credit Hours' = SUM ( FactEnrollment[TermCredits] )
+			formatString: #,0
+			displayFolder: Enrollment
+
+		measure 'Full-time Headcount' = CALCULATE ( [Headcount], FactEnrollment[TimeStatus] = "Full-time" )
+			formatString: #,0
+			displayFolder: Enrollment
+
+		measure 'Full-time %' = DIVIDE ( [Full-time Headcount], [Headcount] )
+			formatString: 0.0%
+			displayFolder: Enrollment
+
+		measure 'Share of Headcount' = ```
+				DIVIDE (
+				    [Headcount],
+				    CALCULATE (
+				        [Headcount],
+				        ALLSELECTED ( DimProgram ),
+				        ALLSELECTED ( DimRaceEthnicity ),
+				        ALLSELECTED ( DimStudent )
+				    )
+				)
+				```
+			formatString: 0.0%
+			displayFolder: Enrollment
+
+		measure 'Headcount (Suppressed)' = ```
+				VAR n = [Headcount]
+				RETURN IF ( n >= 10, n )
+				```
+			formatString: #,0
+			displayFolder: Enrollment
+
+		measure 'Headcount PY' = ```
+				VAR PriorPeriod = SELECTEDVALUE ( DimTerm[PriorYearPeriod] )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( PriorPeriod ),
+				        CALCULATE (
+				            [Headcount],
+				            REMOVEFILTERS ( DimTerm ),
+				            DimTerm[AcademicPeriod] = PriorPeriod
+				        )
+				    )
+				```
+			formatString: #,0
+			displayFolder: Trend
+
+		measure 'Headcount YoY Change' = ```
+				VAR PY = [Headcount PY]
+				RETURN IF ( NOT ISBLANK ( PY ), [Headcount] - PY )
+				```
+			formatString: +#,0;-#,0;0
+			displayFolder: Trend
+
+		measure 'Headcount YoY %' = DIVIDE ( [Headcount YoY Change], [Headcount PY] )
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: Trend
+
+		measure 'FTFT Cohort' = ```
+				CALCULATE (
+				    [Headcount],
+				    FactEnrollment[IsFTFTCohort] = 1,
+				    DimTerm[TermType] = "Fall"
+				)
+				```
+			formatString: #,0
+			displayFolder: Retention
+
+		measure 'Retained Next Fall' = ```
+				VAR NextFall = SELECTEDVALUE ( DimTerm[NextFallPeriod] )
+				VAR Cohort =
+				    CALCULATETABLE (
+				        VALUES ( FactEnrollment[StudentKey] ),
+				        FactEnrollment[IsFTFTCohort] = 1,
+				        DimTerm[TermType] = "Fall"
+				    )
+				RETURN
+				    IF (
+				        NOT ISBLANK ( NextFall ),
+				        CALCULATE (
+				            DISTINCTCOUNT ( FactEnrollment[StudentKey] ),
+				            REMOVEFILTERS ( FactEnrollment ),
+				            REMOVEFILTERS ( DimTerm ),
+				            REMOVEFILTERS ( DimProgram ),
+				            REMOVEFILTERS ( DimRaceEthnicity ),
+				            DimTerm[AcademicPeriod] = NextFall,
+				            Cohort
+				        )
+				    )
+				```
+			formatString: #,0
+			displayFolder: Retention
+
+		measure 'Retention Rate' = DIVIDE ( [Retained Next Fall], [FTFT Cohort] )
+			formatString: 0.0%
+			displayFolder: Retention
+
+		measure Registrations = ```
+				CALCULATE (
+				    COUNTROWS ( FactRegistration ),
+				    FactRegistration[RegistrationStatus] = "Registered"
+				)
+				```
+			formatString: #,0
+			displayFolder: Courses
+
+		measure 'Graded Registrations' = CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsGraded] = 1 )
+			formatString: #,0
+			displayFolder: Courses
+
+		measure 'Term GPA' = ```
+				DIVIDE (
+				    CALCULATE ( SUM ( FactRegistration[QualityPoints] ), FactRegistration[IsGraded] = 1 ),
+				    CALCULATE ( SUM ( FactRegistration[CreditHours] ), FactRegistration[IsGraded] = 1 )
+				)
+				```
+			formatString: 0.00
+			displayFolder: Courses
+
+		measure 'DFW Rate' = ```
+				VAR GradedTerms =
+				    FILTER (
+				        VALUES ( DimTerm[AcademicPeriod] ),
+				        CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsGraded] = 1 ) > 0
+				    )
+				RETURN
+				    IF (
+				        [Graded Registrations] > 0,
+				        DIVIDE (
+				            CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsDFW] = 1, GradedTerms ),
+				            CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsDFWBase] = 1, GradedTerms )
+				        )
+				    )
+				```
+			formatString: 0.0%
+			displayFolder: Courses
+
+		measure 'Seats Offered' = SUM ( DimCourseSection[MaxEnrollment] )
+			formatString: #,0
+			displayFolder: Courses
+
+		measure 'Fill Rate' = DIVIDE ( [Registrations], [Seats Offered] )
+			formatString: 0.0%
+			displayFolder: Courses
+
+		measure Awards = COUNTROWS ( FactAward )
+			formatString: #,0
+			displayFolder: Awards
+
+		measure 'Invalid Race Records' = CALCULATE ( [Student-Terms], DimRaceEthnicity[RaceKey] = 0 )
+			formatString: #,0
+			displayFolder: Data Quality
+
+		measure 'Planted Defects' = COUNTROWS ( DataDefect )
+			formatString: #,0
+			displayFolder: Data Quality
+
+		measure 'Page Title' = "Census Enrollment — " & SELECTEDVALUE ( DimTerm[Term], "All terms (unduplicated)" )
+			displayFolder: Labels
+
+		column Placeholder
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: Placeholder
+
+		partition _Measures = m
+			mode: import
+			source =
+					let
+						Source = #table(type table [Placeholder = text], {})
+					in
+						Source
+
+	relationship rel_FactEnrollment_DimTerm_AcademicPeriod
+		fromColumn: FactEnrollment.AcademicPeriod
+		toColumn: DimTerm.AcademicPeriod
+
+	relationship rel_FactAward_DimTerm_AcademicPeriod
+		fromColumn: FactAward.AcademicPeriod
+		toColumn: DimTerm.AcademicPeriod
+
+	relationship rel_DimCourseSection_DimTerm_AcademicPeriod
+		fromColumn: DimCourseSection.AcademicPeriod
+		toColumn: DimTerm.AcademicPeriod
+
+	relationship rel_FactRegistration_DimCourseSection_SectionKey
+		fromColumn: FactRegistration.SectionKey
+		toColumn: DimCourseSection.SectionKey
+
+	relationship rel_FactEnrollment_DimProgram_Program
+		fromColumn: FactEnrollment.Program
+		toColumn: DimProgram.Program
+
+	relationship rel_FactAward_DimProgram_Program
+		fromColumn: FactAward.Program
+		toColumn: DimProgram.Program
+
+	relationship rel_FactEnrollment_DimRaceEthnicity_RaceKey
+		fromColumn: FactEnrollment.RaceKey
+		toColumn: DimRaceEthnicity.RaceKey
+
+	relationship rel_FactEnrollment_DimStudent_StudentKey
+		fromColumn: FactEnrollment.StudentKey
+		toColumn: DimStudent.StudentKey
+
+	relationship rel_FactRegistration_DimStudent_StudentKey
+		fromColumn: FactRegistration.StudentKey
+		toColumn: DimStudent.StudentKey
+
+	relationship rel_FactAward_DimStudent_StudentKey
+		fromColumn: FactAward.StudentKey
+		toColumn: DimStudent.StudentKey
+
+	role 'STEM Dean'
+		modelPermission: read
+
+		tablePermission DimProgram = [College] = "ST"

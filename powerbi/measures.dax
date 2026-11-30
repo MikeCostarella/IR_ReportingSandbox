@@ -1,0 +1,180 @@
+// ============================================================================
+// MVSU Enrollment model — DAX measures
+// Create an empty table first: Home > Enter data > name it _Measures > Load.
+// Then, with _Measures selected: Table tools > New measure, and paste each
+// measure below (one at a time, everything from the name to the blank line).
+// Set the Display folder (Model view > Properties) to the folder named in the
+// comment above each group. Expected results: powerbi/expected-values.md
+// ============================================================================
+
+
+// ---- Folder: Enrollment -----------------------------------------------------
+
+Headcount =
+DISTINCTCOUNT ( FactEnrollment[StudentKey] )
+// Unduplicated: a student enrolled in three terms counts once when several
+// terms are in the filter (5,636 across all terms; 4,647 in the E12 window).
+
+Student-Terms =
+COUNTROWS ( FactEnrollment )
+// Duplicated count — one row per student per term. Compare with Headcount.
+
+FTE =
+SUM ( FactEnrollment[CensusFTE] )
+
+Credit Hours =
+SUM ( FactEnrollment[TermCredits] )
+
+Full-time Headcount =
+CALCULATE ( [Headcount], FactEnrollment[TimeStatus] = "Full-time" )
+
+Full-time % =
+DIVIDE ( [Full-time Headcount], [Headcount] )
+
+Share of Headcount =
+DIVIDE (
+    [Headcount],
+    CALCULATE (
+        [Headcount],
+        ALLSELECTED ( DimProgram ),
+        ALLSELECTED ( DimRaceEthnicity ),
+        ALLSELECTED ( DimStudent )
+    )
+)
+// Percent of the term's total in a matrix of college / race / gender rows.
+// ALLSELECTED keeps the slicers but removes the row grouping.
+
+Headcount (Suppressed) =
+VAR n = [Headcount]
+RETURN IF ( n >= 10, n )
+// Small-cell suppression for anything shared outside IR: cells under 10
+// return BLANK so no student can be singled out (FERPA practice).
+
+
+// ---- Folder: Trend ----------------------------------------------------------
+
+Headcount PY =
+VAR PriorPeriod = SELECTEDVALUE ( DimTerm[PriorYearPeriod] )
+RETURN
+    IF (
+        NOT ISBLANK ( PriorPeriod ),
+        CALCULATE (
+            [Headcount],
+            REMOVEFILTERS ( DimTerm ),
+            DimTerm[AcademicPeriod] = PriorPeriod
+        )
+    )
+// Same term one year earlier (Fall 2025 -> Fall 2024). Terms are not dates,
+// so this uses a PriorYearPeriod column instead of SAMEPERIODLASTYEAR.
+
+Headcount YoY Change =
+VAR PY = [Headcount PY]
+RETURN IF ( NOT ISBLANK ( PY ), [Headcount] - PY )
+
+Headcount YoY % =
+DIVIDE ( [Headcount YoY Change], [Headcount PY] )
+
+
+// ---- Folder: Retention ------------------------------------------------------
+
+FTFT Cohort =
+CALCULATE (
+    [Headcount],
+    FactEnrollment[IsFTFTCohort] = 1,
+    DimTerm[TermType] = "Fall"
+)
+// First-time, full-time, degree-seeking undergraduates entering in a fall
+// term — the IPEDS retention cohort.
+
+Retained Next Fall =
+VAR NextFall = SELECTEDVALUE ( DimTerm[NextFallPeriod] )
+VAR Cohort =
+    CALCULATETABLE (
+        VALUES ( FactEnrollment[StudentKey] ),
+        FactEnrollment[IsFTFTCohort] = 1,
+        DimTerm[TermType] = "Fall"
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( NextFall ),
+        CALCULATE (
+            DISTINCTCOUNT ( FactEnrollment[StudentKey] ),
+            REMOVEFILTERS ( FactEnrollment ),
+            REMOVEFILTERS ( DimTerm ),
+            REMOVEFILTERS ( DimProgram ),
+            REMOVEFILTERS ( DimRaceEthnicity ),
+            DimTerm[AcademicPeriod] = NextFall,
+            Cohort
+        )
+    )
+// Cohort is fixed at entry (term, college, race as of the cohort fall);
+// "retained" = enrolled anywhere at MVSU the next fall, even if the student
+// changed college or time status. Blank when there is no next fall yet.
+
+Retention Rate =
+DIVIDE ( [Retained Next Fall], [FTFT Cohort] )
+
+
+// ---- Folder: Courses --------------------------------------------------------
+
+Registrations =
+CALCULATE (
+    COUNTROWS ( FactRegistration ),
+    FactRegistration[RegistrationStatus] = "Registered"
+)
+
+Graded Registrations =
+CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsGraded] = 1 )
+
+Term GPA =
+DIVIDE (
+    CALCULATE ( SUM ( FactRegistration[QualityPoints] ), FactRegistration[IsGraded] = 1 ),
+    CALCULATE ( SUM ( FactRegistration[CreditHours] ), FactRegistration[IsGraded] = 1 )
+)
+// Credit-weighted (quality points / GPA hours), not an average of grades.
+
+DFW Rate =
+VAR GradedTerms =
+    FILTER (
+        VALUES ( DimTerm[AcademicPeriod] ),
+        CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsGraded] = 1 ) > 0
+    )
+RETURN
+    IF (
+        [Graded Registrations] > 0,
+        DIVIDE (
+            CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsDFW] = 1, GradedTerms ),
+            CALCULATE ( COUNTROWS ( FactRegistration ), FactRegistration[IsDFWBase] = 1, GradedTerms )
+        )
+    )
+// D, F or withdrawal over graded + withdrawn, counting only terms whose grades
+// are posted. Spring 2026 (in progress) is blank, not a false 100%, and its
+// withdrawals don't leak into the all-terms total (7.6%, not 8.7%).
+
+Seats Offered =
+SUM ( DimCourseSection[MaxEnrollment] )
+
+Fill Rate =
+DIVIDE ( [Registrations], [Seats Offered] )
+
+
+// ---- Folder: Awards ---------------------------------------------------------
+
+Awards =
+COUNTROWS ( FactAward )
+
+
+// ---- Folder: Data Quality ---------------------------------------------------
+
+Invalid Race Records =
+CALCULATE ( [Student-Terms], DimRaceEthnicity[RaceKey] = 0 )
+
+Planted Defects =
+COUNTROWS ( DataDefect )
+
+
+// ---- Folder: Labels ---------------------------------------------------------
+
+Page Title =
+"Census Enrollment — " & SELECTEDVALUE ( DimTerm[Term], "All terms (unduplicated)" )
+// Use as a card or as a visual's title (Format > Title > fx > Field value).

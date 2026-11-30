@@ -67,6 +67,12 @@ Created by Mike Costarella, Costarella Innovations, LLC.
 Specification sources are linked under **Data Sources** in the app's menu and
 summarised in [`docs/specs.md`](docs/specs.md).
 
+## Power BI
+
+`powerbi/` holds the same data exported as a Power BI star schema, the DAX
+measures, the expected values to reconcile against and a build guide — see
+[powerbi/README.md](powerbi/README.md).
+
 ## Repository layout
 
 ```

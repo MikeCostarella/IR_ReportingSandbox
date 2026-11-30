@@ -1,0 +1,11 @@
+RaceKey,RaceEthnicity,RaceSort
+0,Invalid (0) - data defect,99
+1,U.S. Nonresident,1
+2,Hispanic/Latino,2
+3,American Indian or Alaska Native,3
+4,Asian,4
+5,Black or African American,5
+6,Native Hawaiian or Other Pacific Islander,6
+7,White,7
+8,Two or more races,8
+9,Race and ethnicity unknown,9

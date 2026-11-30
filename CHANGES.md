@@ -1,5 +1,20 @@
 # Changes
 
+## 2026-11-30 — Power BI star-schema export
+
+- `tools/05_export_powerbi.py` exports the ODS as a de-identified star schema
+  (`powerbi/data/*.csv`: three facts, five dimensions, the planted defects)
+  and writes `powerbi/expected-values.md`, the SQL-computed numbers a report
+  must reconcile to.
+- `powerbi/measures.dax` holds the DAX (headcount, FTE, year-over-year,
+  fall-to-fall retention, term GPA, DFW, fill rate, small-cell suppression);
+  `powerbi/README.md` is the build guide: relationships, pages, a role-based
+  security example and the reconciliation step.
+- `tools/06_build_tmdl.py` writes `powerbi/model.tmdl`, the whole semantic
+  model as a TMDL script (paste into TMDL view, Apply, Refresh), and
+  `powerbi/MVSU_Enrollment.pbix` is the report built from it, reconciled to
+  `expected-values.md`.
+
 ## 2026-11-30 — what each edit check means and how to deal with it
 
 - Edit Checks: hovering a rule explains what it protects and the proper way

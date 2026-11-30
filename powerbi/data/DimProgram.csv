@@ -1,0 +1,24 @@
+Program,ProgramName,ProgramLevel,Degree,College,CollegeName,Department,Major,CIP,CIPFamily,DegreeSeeking
+BSBA-ACCT,BSBA Accounting,Undergraduate,BSBA,BU,College of Business,ACFN,Accounting,52.0301,52,Yes
+BSBA-MGMT,BSBA Management,Undergraduate,BSBA,BU,College of Business,MGMT,Business Administration & Management,52.0201,52,Yes
+MBA,Master of Business Administration,Graduate,MBA,BU,College of Business,MGMT,Business Administration & Management,52.0201,52,Yes
+BFA-ART,BFA Studio Art,Undergraduate,BFA,CA,College of Creative Arts,ART,Art/Art Studies,50.0701,50,Yes
+BSED-ECE,BSEd Early Childhood Education,Undergraduate,BSED,ED,College of Education,TELS,Early Childhood Education,13.1210,13,Yes
+MSED,MSEd Curriculum & Instruction,Graduate,MSED,ED,College of Education,TELS,Curriculum and Instruction,13.0301,13,Yes
+AAS-RESP,AAS Respiratory Care,Undergraduate,AAS,HH,College of Health & Human Services,HPRO,Respiratory Care Therapy,51.0908,51,Yes
+BSN-NURS,BSN Nursing,Undergraduate,BSN,HH,College of Health & Human Services,NURS,Registered Nursing,51.3801,51,Yes
+MSN-NURS,MSN Nursing,Graduate,MSN,HH,College of Health & Human Services,NURS,Nursing Practice,51.3808,51,Yes
+BA-HIST,BA History,Undergraduate,BA,LA,College of Liberal Arts,HIST,History,54.0101,54,Yes
+BA-PSYC,BA Psychology,Undergraduate,BA,LA,College of Liberal Arts,PSYC,Psychology,42.0101,42,Yes
+BS-CRIM,BS Criminal Justice,Undergraduate,BS,LA,College of Liberal Arts,CRJS,Criminal Justice/Safety Studies,43.0104,43,Yes
+BS-BIOL,BS Biology,Undergraduate,BS,ST,College of STEM,BIOL,Biology,26.0101,26,Yes
+BS-CSIS,BS Computer Science & Info Systems,Undergraduate,BS,ST,College of STEM,CSIS,Computer Science & Information Systems,11.0101,11,Yes
+BS-MATH,BS Mathematics,Undergraduate,BS,ST,College of STEM,MATH,Mathematics,27.0101,27,Yes
+BS-MECH,BS Mechanical Engineering,Undergraduate,BS,ST,College of STEM,MECH,Mechanical Engineering,14.1901,14,Yes
+MS-CSIS,MS Computing & Information Systems,Graduate,MS,ST,College of STEM,CSIS,Computer Science & Information Systems,11.0101,11,Yes
+MS-MATE,MS Materials Science,Graduate,MS,ST,College of STEM,MATE,Materials Science,40.1001,40,Yes
+PHD-MATE,PhD Materials Science & Engineering,Graduate,PHD,ST,College of STEM,MATE,Materials Engineering,14.1801,14,Yes
+HS-CCP,College Credit Plus (high school),Undergraduate,ND,UC,University College,UCOL,College Credit Plus,24.0102,24,No
+ND-GR,Non-degree graduate,Graduate,ND,UC,University College,UCOL,Non-degree,24.0102,24,No
+ND-UG,Non-degree undergraduate,Undergraduate,ND,UC,University College,UCOL,Non-degree,24.0102,24,No
+UND-UND,Undeclared (degree-seeking),Undergraduate,UND,UC,University College,UCOL,Undeclared,24.0102,24,Yes
