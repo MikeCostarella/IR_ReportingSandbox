@@ -354,7 +354,6 @@ export const CHECK_HINTS = {
     scope: "The stage of the pipeline the check looks at.",
     check: "The rule's name, with the condition that must hold written underneath.",
     result: "Pass, or the severity and the number of rows that broke the rule. Click the row for a sample.",
-    guide: "What the rule protects, and the proper way to deal with a failure: who fixes it, where, and what not to do.",
     defectNo: "Defect number.",
     person: "PERSON_UID of the synthetic student the defect was written into.",
     defect: "What was changed in the data.",

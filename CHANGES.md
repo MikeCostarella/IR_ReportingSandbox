@@ -21,6 +21,8 @@
   to deal with a failure: who fixes it, where, and what not to do. The same
   text is written out under an opened check and at the top of the
   investigation dialog. The text lives in `CHECK_GUIDE` in `data/hints.ts`.
+- An opened check no longer shows the hover, which repeated and covered the
+  text written out beneath it.
 
 ## 2026-11-30 — the filter applies as you type
 

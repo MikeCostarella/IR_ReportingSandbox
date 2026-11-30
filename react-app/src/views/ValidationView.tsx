@@ -40,7 +40,7 @@ function Guide({ id }: { id?: string }) {
   const g = id ? CHECK_GUIDE[id] : undefined;
   if (!g) return null;
   return (
-    <div className="check-guide" data-tip={CHECK_HINTS.columns.guide}>
+    <div className="check-guide">
       <p><strong>What it means.</strong> {g.means}</p>
       <p><strong>How to deal with it.</strong> {g.handle}</p>
     </div>
@@ -219,7 +219,7 @@ export default function ValidationView({ show: showParam, nav, onGo }: { show?: 
               {checks.length === 0 && <tr><td colSpan={4} className="card-note">No checks match this filter.</td></tr>}
               {checks.map((c) => (
                 <>
-                  <tr key={c.id} className={"check-row" + (open === c.id ? " is-open" : "")} data-tip={checkTip(c.id)} data-tip-at="pointer" onClick={() => setOpen(open === c.id ? null : c.id)}>
+                  <tr key={c.id} className={"check-row" + (open === c.id ? " is-open" : "")} data-tip={open === c.id ? undefined : checkTip(c.id)} data-tip-at="pointer" onClick={() => setOpen(open === c.id ? null : c.id)}>
                     <td className="mono">{c.id}</td><td>{SCOPE_LABEL[c.scope]}</td>
                     <td className="t-name"><div>{c.title}</div><div className="rule">{c.rule}</div></td>
                     <td><Status c={c} /></td>
