@@ -1,19 +1,22 @@
 -- 001_schema.sql — ODS-shaped reporting tables for the IR Reporting Sandbox.
 --
--- These tables mirror the Ellucian Banner Operational Data Store (ODS)
--- reporting views that an institutional-research office actually queries:
+-- These tables are modelled on the Ellucian Banner Operational Data Store
+-- (ODS) reporting views that an institutional-research office queries. Five
+-- carry real view names (PERSON_DETAIL, GOVERNMENT_STUDENT, ENROLLMENT,
+-- STUDENT_COURSE, ACADEMIC_OUTCOME) with a few of the real columns each; the
+-- rest are sandbox stand-ins. See Known simplifications in the README.
 --   PERSON_DETAIL        one row per person (demographics, address)
 --   GOVERNMENT_STUDENT   one row per person per academic period per primary
 --                        program — the ODS view built for IPEDS reporting
 --   ENROLLMENT           one row per person per academic period enrolled
---   COURSE_SECTION       one row per CRN per academic period
+--   COURSE_SECTION       one row per CRN per academic period (stand-in)
 --   STUDENT_COURSE       one row per registration (person x CRN)
 --   ACADEMIC_OUTCOME     one row per award conferred
---   CENSUS_SNAPSHOT      the institution's frozen census points per term
+--   CENSUS_SNAPSHOT      the institution's frozen census points per term (stand-in)
 --
--- Column names follow the ODS data dictionary (e.g. PRIM_ETHNICITY_CATEGORY,
--- CURRENT_TIME_STATUS, PROGRAM_CLASSIFICATION) so a query written here would
--- read the same against a real ODS. Everything in these tables is synthetic.
+-- Most column names on the five real views follow the ODS data dictionary
+-- (e.g. PRIM_ETHNICITY_CATEGORY, CURRENT_TIME_STATUS, PROGRAM_CLASSIFICATION).
+-- Everything in these tables is synthetic.
 --
 -- Rerunnable: drops and recreates.
 
@@ -176,7 +179,7 @@ CREATE TABLE STUDENT_COURSE (
   ACADEMIC_PERIOD          TEXT NOT NULL,
   COURSE_REFERENCE_NUMBER  TEXT NOT NULL,
   REGISTRATION_STATUS      TEXT NOT NULL,       -- RE registered, RW withdrawn, DD dropped
-  CREDIT_HOURS             REAL NOT NULL,
+  COURSE_CREDITS           REAL NOT NULL,       -- the name the ODS STUDENT_COURSE view uses
   FINAL_GRADE              TEXT,
   QUALITY_POINTS           REAL,
   PRIMARY KEY (PERSON_UID, ACADEMIC_PERIOD, COURSE_REFERENCE_NUMBER),

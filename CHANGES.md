@@ -1,5 +1,17 @@
 # Changes
 
+## 2026-11-30 — first corrections from a real ODS catalog
+
+- `STUDENT_COURSE.CREDIT_HOURS` is now `COURSE_CREDITS`, the name the ODS view
+  uses. Schema, the IPEDS Part B view, check ODS-04, the Power BI export and
+  the SQL preset follow. The database was rebuilt; every published count,
+  file and check result is unchanged.
+- About and README: a Known simplifications section lists where the model
+  departs from a real reporting environment, and the What is real text no
+  longer claims `COURSE_SECTION` as an Ellucian view name.
+- The Data Dictionary footnote and the schema script's header make the same
+  correction: five real view names, a few real columns each, the rest stand-ins.
+
 ## 2026-11-30 — Power BI star-schema export
 
 - `tools/05_export_powerbi.py` exports the ODS as a de-identified star schema

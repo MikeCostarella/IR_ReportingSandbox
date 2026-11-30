@@ -648,7 +648,7 @@ ORDER BY LINE;`,
     tip: "Counted registrations and credit hours per term by how the section is taught. This join is what the distance-education flags are derived from.",
     sql: `SELECT sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD,
        COUNT(*) AS REGISTRATIONS,
-       SUM(sc.CREDIT_HOURS) AS CREDIT_HOURS
+       SUM(sc.COURSE_CREDITS) AS COURSE_CREDITS
 FROM STUDENT_COURSE sc
 JOIN COURSE_SECTION cs
   ON cs.ACADEMIC_PERIOD = sc.ACADEMIC_PERIOD

@@ -231,7 +231,7 @@ export default function DictionaryView({ object, filter, nav }: { object?: strin
             <tbody>{obj.columns.map((c) => <tr key={c.name}><td className="mono">{c.name}</td><td>{c.type || "—"}</td><td>{c.pk ? "PK" : ""}{c.notnull && !c.pk ? "not null" : ""}</td></tr>)}</tbody>
           </table>
         </div>}
-        <p className="card-note">Column names follow the Ellucian ODS reporting views (GOVERNMENT_STUDENT, PERSON_DETAIL, ENROLLMENT, COURSE_SECTION, STUDENT_COURSE, ACADEMIC_OUTCOME) so a query written against this sandbox reads the same against a Banner ODS.</p>
+        <p className="card-note">GOVERNMENT_STUDENT, PERSON_DETAIL, ENROLLMENT, STUDENT_COURSE and ACADEMIC_OUTCOME carry the names of the Ellucian ODS reporting views, and most of their columns do too. Each keeps only a few of the real columns, and the other tables are sandbox stand-ins: see Known simplifications in About.</p>
       </section>
     </div>
   );

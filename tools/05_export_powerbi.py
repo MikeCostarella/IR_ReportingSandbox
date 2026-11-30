@@ -179,7 +179,7 @@ def main() -> None:
         withdrawn = r["REGISTRATION_STATUS"] == "RW"
         graded = int(not withdrawn and grade in ("A", "B", "C", "D", "F"))
         rows.append([r["PERSON_UID"], r["ACADEMIC_PERIOD"], f'{r["ACADEMIC_PERIOD"]}-{r["COURSE_REFERENCE_NUMBER"]}',
-                     "Withdrawn" if withdrawn else "Registered", r["CREDIT_HOURS"], grade,
+                     "Withdrawn" if withdrawn else "Registered", r["COURSE_CREDITS"], grade,
                      r["QUALITY_POINTS"] if r["QUALITY_POINTS"] is not None else "",
                      graded, int(graded or withdrawn), int(grade in ("D", "F") or withdrawn)])
     counts["FactRegistration"] = write("FactRegistration", ["StudentKey", "AcademicPeriod", "SectionKey",
@@ -254,7 +254,7 @@ def write_expected(c: sqlite3.Connection, counts: dict[str, int]) -> None:
     for d, g, gpa, dfw in q("""SELECT ap.ACADEMIC_PERIOD_DESC,
                                  SUM(sc.REGISTRATION_STATUS='RE' AND sc.FINAL_GRADE IN ('A','B','C','D','F')),
                                  SUM(CASE WHEN sc.REGISTRATION_STATUS='RE' AND sc.FINAL_GRADE IN ('A','B','C','D','F') THEN sc.QUALITY_POINTS END)
-                                   / SUM(CASE WHEN sc.REGISTRATION_STATUS='RE' AND sc.FINAL_GRADE IN ('A','B','C','D','F') THEN sc.CREDIT_HOURS END),
+                                   / SUM(CASE WHEN sc.REGISTRATION_STATUS='RE' AND sc.FINAL_GRADE IN ('A','B','C','D','F') THEN sc.COURSE_CREDITS END),
                                  1.0 * SUM(sc.FINAL_GRADE IN ('D','F') OR sc.REGISTRATION_STATUS='RW')
                                    / NULLIF(SUM((sc.REGISTRATION_STATUS='RE' AND sc.FINAL_GRADE IN ('A','B','C','D','F'))
                                                 OR sc.REGISTRATION_STATUS='RW'), 0)

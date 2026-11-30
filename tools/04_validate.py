@@ -69,10 +69,10 @@ def run(db: str, out_dir: str, year: int, term: str) -> dict:
     checks.append(c)
 
     c = Check("ODS-04", "ods", "error", "Registered credit hours agree with the student-term total",
-              "Sum of STUDENT_COURSE.CREDIT_HOURS (status RE) must equal GOVERNMENT_STUDENT.TOTAL_CREDITS for the term.")
+              "Sum of STUDENT_COURSE.COURSE_CREDITS (status RE) must equal GOVERNMENT_STUDENT.TOTAL_CREDITS for the term.")
     c.items = q(conn, """SELECT g.PERSON_UID, g.ACADEMIC_PERIOD, g.TOTAL_CREDITS, COALESCE(x.hrs,0) AS REGISTERED
                          FROM GOVERNMENT_STUDENT g LEFT JOIN (
-                           SELECT PERSON_UID, ACADEMIC_PERIOD, SUM(CREDIT_HOURS) hrs FROM STUDENT_COURSE
+                           SELECT PERSON_UID, ACADEMIC_PERIOD, SUM(COURSE_CREDITS) hrs FROM STUDENT_COURSE
                            WHERE REGISTRATION_STATUS IN ('RE','RW') GROUP BY 1,2) x USING (PERSON_UID, ACADEMIC_PERIOD)
                          WHERE ABS(g.TOTAL_CREDITS - COALESCE(x.hrs,0)) > 0.01""")
     checks.append(c)

@@ -57,7 +57,7 @@
    "scope": "ods",
    "severity": "error",
    "title": "Registered credit hours agree with the student-term total",
-   "rule": "Sum of STUDENT_COURSE.CREDIT_HOURS (status RE) must equal GOVERNMENT_STUDENT.TOTAL_CREDITS for the term.",
+   "rule": "Sum of STUDENT_COURSE.COURSE_CREDITS (status RE) must equal GOVERNMENT_STUDENT.TOTAL_CREDITS for the term.",
    "status": "pass",
    "count": 0,
    "sample": [],

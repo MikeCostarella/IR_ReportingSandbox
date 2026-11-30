@@ -113,10 +113,24 @@ export function AboutContent() {
       <h3>What is real</h3>
       <p>
         The IPEDS key-value format and the 12-Month Enrollment Part/line/key structure; the ODHE HEI header record and
-        the Student Enrollment (SN) 59-column layout; the Ellucian ODS view and column names; the IPEDS race/ethnicity
-        rollup rules. Where ODHE's code tables could not be verified from the published documentation the sandbox says so
-        in the HEI tab's code notes.
+        the Student Enrollment (SN) 59-column layout; the names of the main Ellucian ODS views (GOVERNMENT_STUDENT,
+        PERSON_DETAIL, ENROLLMENT, STUDENT_COURSE, ACADEMIC_OUTCOME) and of most columns kept from them; the IPEDS
+        race/ethnicity rollup rules. Where ODHE's code tables could not be verified from the published documentation the
+        sandbox says so in the HEI tab's code notes.
       </p>
+      <h3>Known simplifications</h3>
+      <p>
+        The model is deliberately small. Checked against the column catalog of a production ODS, these are the places
+        where it departs from a real reporting environment:
+      </p>
+      <ul>
+        <li><b>Few columns.</b> Each view keeps a handful of columns; the real views carry from about 50 to more than 200.</li>
+        <li><b>Stand-in reference tables.</b> ACADEMIC_PERIOD, PROGRAM, COURSE_SECTION and CENSUS_SNAPSHOT are sandbox names. A real ODS holds terms, programs of study and scheduled sections in other, much wider views.</li>
+        <li><b>Census.</b> The sandbox freezes a term in one table. A real ODS marks the census population with indicators on the views themselves and keeps point-in-time copies.</li>
+        <li><b>Convenience flags.</b> High school, dual enrollment, distance education, living arrangement, HEI admission area, subsidy eligibility, the five race flags and first generation sit directly on the student and person tables here. In a real warehouse they come from other views or from fields an institution defines for itself.</li>
+        <li><b>Two HEI files.</b> Only Student Enrollment (SN) and Student Entrance (SE) are modelled, and SE carries a subset of its fields. An institution submits several more file types.</li>
+      </ul>
+      <p>These are being narrowed as the model is compared with real documentation; the change log records each step.</p>
       <h3>How it is built</h3>
       <p>
         Python (standard library only) generates a SQLite database from numbered, rerunnable scripts; the survey cells are

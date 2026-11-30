@@ -62,7 +62,31 @@ Created by Mike Costarella, Costarella Innovations, LLC.
 | ODHE HEI header record (institution · file type · year · term · record count) and text-file rules (fixed length, left-justified, CRLF, no trailing line break) | — |
 | HEI SN record layout, all 59 columns | Rank, residency and special-status **code values** (ODHE's verification tables could not be fetched; the HEI tab says which codes are documented and which are labelled assumptions) |
 | HEI SE field list and positions through column 34 | SE is written in HEI's CSV form rather than guessing the remaining fixed positions |
-| Ellucian ODS view and column names (`GOVERNMENT_STUDENT`, `PERSON_DETAIL`, `ENROLLMENT`, `COURSE_SECTION`, `STUDENT_COURSE`, `ACADEMIC_OUTCOME`) | The sandbox keeps a subset of each view's columns |
+| Ellucian ODS view names `GOVERNMENT_STUDENT`, `PERSON_DETAIL`, `ENROLLMENT`, `STUDENT_COURSE`, `ACADEMIC_OUTCOME`, and most of the column names kept from them | The sandbox keeps a subset of each view's columns; see Known simplifications below |
+
+### Known simplifications
+
+The model is deliberately small. Checked against the column catalog of a
+production ODS (November 2026), these are the places where it departs from a
+real reporting environment:
+
+- **Few columns.** Each view keeps a handful of columns; the real views carry
+  from about 50 to more than 200.
+- **Stand-in reference tables.** `ACADEMIC_PERIOD`, `PROGRAM`, `COURSE_SECTION`
+  and `CENSUS_SNAPSHOT` are sandbox names. A real ODS holds terms, programs of
+  study and scheduled sections in other, much wider views.
+- **Census.** The sandbox freezes a term in one table. A real ODS marks the
+  census population with indicators on the views themselves and keeps
+  point-in-time copies.
+- **Convenience flags.** High school, dual enrollment, distance education,
+  living arrangement, HEI admission area, subsidy eligibility, the five race
+  flags and first generation sit directly on `GOVERNMENT_STUDENT` and
+  `PERSON_DETAIL`. In a real warehouse they come from other views or from
+  fields an institution defines for itself.
+- **Two HEI files.** Only SN and SE are modelled, and SE carries a subset of
+  its fields. An institution submits several more file types.
+
+Already corrected: `STUDENT_COURSE.COURSE_CREDITS` (was `CREDIT_HOURS`).
 
 Specification sources are linked under **Data Sources** in the app's menu and
 summarised in [`docs/specs.md`](docs/specs.md).

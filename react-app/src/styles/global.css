@@ -183,6 +183,8 @@ button, input, select { font: inherit; }
 .fineprint { font-size: 11.5px; color: var(--text-card-label); margin: 10px 0 0; line-height: 1.5; }
 .prose { font-size: 13.5px; line-height: 1.55; color: var(--text-card); }
 .prose p { margin: 0 0 8px; }
+.prose ul { margin: 0 0 8px; padding-left: 20px; }
+.prose li { margin: 0 0 5px; }
 .prose a:not(.btn) { color: var(--text-accent); text-underline-offset: 3px; }
 .prose code { font-family: var(--font-mono); font-size: 12px; color: var(--text-main); background: rgba(255,255,255,0.06); padding: 1px 4px; border-radius: 3px; }
 

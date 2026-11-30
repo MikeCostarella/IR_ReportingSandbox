@@ -160,7 +160,7 @@
    "name": "COURSE_SECTION",
    "kind": "table",
    "rows": 707,
-   "description": "One row per CRN per term: subject, number, level, credits, instruction method (ODS COURSE_SECTION).",
+   "description": "One row per CRN per term: subject, number, level, credits, instruction method. A sandbox stand-in for the ODS schedule views.",
    "columns": [
     {
      "name": "ACADEMIC_PERIOD",
@@ -819,7 +819,7 @@
      "notnull": true
     },
     {
-     "name": "CREDIT_HOURS",
+     "name": "COURSE_CREDITS",
      "type": "REAL",
      "pk": false,
      "notnull": true
