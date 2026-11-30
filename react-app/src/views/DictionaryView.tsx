@@ -4,8 +4,7 @@ import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import type { Dictionary } from "../types/data";
 import { DB_HINTS, DICT_HINTS } from "../data/hints";
-import { RowsTable, WithDatabase, show } from "../components/Database";
-import { decode } from "../lib/decode";
+import { FieldsTable, RowsTable, WithDatabase } from "../components/Database";
 import { runQuery, useDatabase, type Cell, type SqlDatabase } from "../lib/db";
 
 /** Rows per page: as many as fit the window, between these bounds. */
@@ -33,18 +32,7 @@ function RowDetail({ name, columns, row, position, onClose, onStep, onFind }: {
           <button type="button" className="copy-btn" data-tip={DB_HINTS.findPerson} onClick={() => { onFind(String(uid)); onClose(); }}>Show rows containing {String(uid)}</button>
         )}
       </div>
-      <table className="site-table county-table small db-detail">
-        <thead><tr><th><span>Column</span></th><th><span>Value</span></th><th data-tip={DB_HINTS.meaning}><span>Meaning</span></th></tr></thead>
-        <tbody>
-          {columns.map((c, i) => (
-            <tr key={c}>
-              <td className="mono">{c}</td>
-              {row[i] == null ? <td className="mono db-null">null</td> : <td className="mono">{show(row[i])}</td>}
-              <td>{decode(c, row[i]) ?? ""}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <FieldsTable columns={columns} row={row} />
     </Dialog>
   );
 }
@@ -55,10 +43,17 @@ function RowDetail({ name, columns, row, position, onClose, onStep, onFind }: {
  * drawn and holds as many rows as fit above the footer, so the whole grid and
  * its horizontal scrollbar can be seen without scrolling the page.
  */
-function BrowseRows({ db, name, columns }: { db: SqlDatabase; name: string; columns: string[] }) {
+function BrowseRows({ db, name, columns, find, nav }: { db: SqlDatabase; name: string; columns: string[]; find?: string; nav?: number }) {
   const [page, setPage] = useState(0);
-  const [draft, setDraft] = useState("");
-  const [filter, setFilter] = useState("");
+  const [draft, setDraft] = useState(find ?? "");
+  const [filter, setFilter] = useState(find ?? "");
+  // A link that names a filter (#/view/dictionary?object=X&filter=102954) applies it, each time it is followed.
+  useEffect(() => {
+    if (find == null) return;
+    setDraft(find);
+    setFilter(find);
+    setPage(0);
+  }, [find, nav]);
   const [PAGE, setPageSize] = useState(PAGE_MAX);
   const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -140,7 +135,7 @@ export function useDictionaryCsv(): { header: string[]; rows: (string | number)[
   }, [data]);
 }
 
-export default function DictionaryView({ object, nav }: { object?: string; nav?: number }) {
+export default function DictionaryView({ object, filter, nav }: { object?: string; filter?: string; nav?: number }) {
   const { data, error, loading } = useData<Dictionary>("dictionary.json");
   const [sel, setSel] = useState<string>(object ?? "GOVERNMENT_STUDENT");
   // Rows come first on the page, the column list after them. The column list
@@ -173,7 +168,7 @@ export default function DictionaryView({ object, nav }: { object?: string; nav?:
         <p className="card-note">{obj.description}</p>
         <h3 data-tip={DB_HINTS.rows}>Rows</h3>
         <WithDatabase what="Browsing rows">
-          {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} />}
+          {(db, version) => <BrowseRows key={`${obj.name}:${version}`} db={db} name={obj.name} columns={obj.columns.map((c) => c.name)} find={obj.name === object ? filter : undefined} nav={nav} />}
         </WithDatabase>
         <button type="button" className={"section-toggle" + (columnsOpen ? " open" : "")} aria-expanded={columnsOpen} data-tip={DICT_HINTS.columnsToggle} onClick={() => setColumnsChoice(!columnsOpen)}>
           <span className="chev" aria-hidden="true">▸</span> Columns · {obj.columns.length}

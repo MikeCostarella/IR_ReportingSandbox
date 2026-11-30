@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-11-30 — investigate a flagged row
+
+- Edit Checks: clicking a sample row, or a planted-defect row, opens an
+  investigation dialog. It shows what the check saw, the student's whole
+  term and person records from the in-memory database with the offending
+  fields highlighted, and buttons that open the Data Dictionary on a table
+  already filtered to that id.
+- Every field list (here and in the Data Dictionary's row detail) has a Copy
+  button per value, to carry an id to another page.
+- Deep link: `#/view/dictionary?object=<NAME>&filter=<text>`.
+
 ## 2026-11-29 — About text: the course companion
 
 - The About box and the README now describe the sandbox as the companion to

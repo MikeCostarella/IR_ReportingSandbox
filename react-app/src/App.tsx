@@ -127,8 +127,8 @@ export default function App() {
         {view === "dashboard" && <DashboardView />}
         {view === "ipeds" && <IpedsView tab={paramFromHash("tab")} nav={nav} />}
         {view === "hei" && <HeiView tab={paramFromHash("tab")} nav={nav} />}
-        {view === "validation" && <ValidationView show={paramFromHash("show")} nav={nav} />}
-        {view === "dictionary" && <DictionaryView object={paramFromHash("object")} nav={nav} />}
+        {view === "validation" && <ValidationView show={paramFromHash("show")} nav={nav} onGo={go} />}
+        {view === "dictionary" && <DictionaryView object={paramFromHash("object")} filter={paramFromHash("filter")} nav={nav} />}
         {view === "sql" && <SqlView file={paramFromHash("file")} nav={nav} />}
         {view === "flow" && <FlowView onGo={go} />}
       </main>

@@ -350,3 +350,13 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .db-detail { width: 100%; }
 .db-detail td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
 .db-detail-foot { margin-bottom: 12px; }
+
+/* ---- Investigation dialog (Edit Checks) and copy buttons in field lists ---- */
+.db-detail td.db-copy { width: 64px; white-space: nowrap; overflow-wrap: normal; text-align: right; vertical-align: middle; }
+.db-copy .copy-btn { padding: 1px 8px; font-size: 11px; opacity: 0.55; white-space: nowrap; }
+.db-detail tr:hover .db-copy .copy-btn, .db-copy .copy-btn:focus-visible { opacity: 1; }
+.db-flag td { background: rgba(255, 179, 0, 0.13); }
+.db-rule { margin: 0 0 10px; }
+.db-sub { margin: 12px 0 4px; }
+.detail-body h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-accent); width: fit-content; }
+.detail-body .note { margin-bottom: 8px; }

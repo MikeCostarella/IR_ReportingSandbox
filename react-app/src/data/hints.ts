@@ -360,6 +360,13 @@ export const CHECK_HINTS = {
     expected: "The check that should catch it.",
     caught: "Whether a check flagged this exact row.",
   },
+  investigate: {
+    row: "Click to investigate this row: copy its ids, see the whole record, and jump to the tables it comes from.",
+    flagged: "The values the check reported for this row. Use the Copy buttons to take an id to another page.",
+    lookup: "Each button opens that table or view in the Data Dictionary, already filtered to this id. The database loads first if it is not loaded yet.",
+    record: "The full student record behind the flagged row, read from the in-memory database. The fields the check complained about are highlighted.",
+    planted: "This row is one of the mistakes written into the synthetic data on purpose. In real data there is no such note: the rest of the record is the evidence.",
+  },
   status: {
     pass: "No row broke this rule.",
     warn: "Warning: the rule found something unusual. It does not block a submission, but it needs an explanation.",

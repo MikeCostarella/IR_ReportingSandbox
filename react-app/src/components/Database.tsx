@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { fmtMb, loadDatabase, useDatabase, type Cell, type SqlDatabase } from "../lib/db";
 import { useData } from "../hooks/useData";
 import { DB_HINTS } from "../data/hints";
+import { decode } from "../lib/decode";
+import { CopyButton } from "./Panels";
 import type { Manifest } from "../types/data";
 
 /**
@@ -67,5 +69,29 @@ export function RowsTable({ columns, rows, onRowClick }: { columns: string[]; ro
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * One record as a list of fields: column, stored value, what a coded value
+ * means, and a button that copies the value (an id, usually) to the clipboard
+ * so it can be pasted into a filter elsewhere. `flag` highlights the columns
+ * an edit check complained about.
+ */
+export function FieldsTable({ columns, row, flag }: { columns: string[]; row: Cell[]; flag?: string[] }) {
+  return (
+    <table className="site-table county-table small db-detail">
+      <thead><tr><th><span>Column</span></th><th><span>Value</span></th><th data-tip={DB_HINTS.meaning}><span>Meaning</span></th><th aria-label="Copy" /></tr></thead>
+      <tbody>
+        {columns.map((c, i) => (
+          <tr key={c} className={flag?.includes(c) ? "db-flag" : undefined}>
+            <td className="mono">{c}</td>
+            {row[i] == null ? <td className="mono db-null">null</td> : <td className="mono">{show(row[i])}</td>}
+            <td>{decode(c, row[i]) ?? ""}</td>
+            <td className="db-copy">{row[i] != null && <CopyButton text={show(row[i])} />}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
