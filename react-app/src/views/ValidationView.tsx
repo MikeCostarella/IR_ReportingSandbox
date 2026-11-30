@@ -6,7 +6,7 @@ import { loadDatabase, runQuery, useDatabase, type Cell } from "../lib/db";
 import { useData } from "../hooks/useData";
 import { fmtInt, TERM_LABEL } from "../lib/format";
 import type { Check, Dashboard, Validation } from "../types/data";
-import { CHECK_HINTS } from "../data/hints";
+import { CHECK_GUIDE, CHECK_HINTS, DEFECT_CHECK, checkTip } from "../data/hints";
 
 export function useValidationCsv(): { header: string[]; rows: (string | number)[][] } | null {
   const { data } = useData<Validation>("validation.json");
@@ -33,7 +33,19 @@ function Status({ c }: { c: Check }) {
 }
 
 /** What the investigation dialog is looking at: a row an edit check flagged, or a planted defect. */
-interface Subject { eyebrow: string; title: string; rule: string; record: Record<string, unknown> }
+interface Subject { eyebrow: string; title: string; rule: string; record: Record<string, unknown>; checkId?: string }
+
+/** What a check means and how to deal with a failure, written out (the hover text, made visible). */
+function Guide({ id }: { id?: string }) {
+  const g = id ? CHECK_GUIDE[id] : undefined;
+  if (!g) return null;
+  return (
+    <div className="check-guide" data-tip={CHECK_HINTS.columns.guide}>
+      <p><strong>What it means.</strong> {g.means}</p>
+      <p><strong>How to deal with it.</strong> {g.handle}</p>
+    </div>
+  );
+}
 
 const toCell = (v: unknown): Cell => (v == null ? null : typeof v === "number" || typeof v === "string" ? v : String(v));
 
@@ -105,6 +117,7 @@ function Investigate({ subject, defects, onClose, onGo }: {
   return (
     <Dialog open onClose={onClose} title={subject.title} eyebrow={subject.eyebrow}>
       <p className="card-note db-rule">{subject.rule}</p>
+      <Guide id={subject.checkId} />
       {planted.map((d) => (
         <div key={d.DEFECT_ID} className="note" data-tip={CHECK_HINTS.investigate.planted}>Planted defect {d.DEFECT_ID}: {d.DESCRIPTION}.</div>
       ))}
@@ -198,7 +211,7 @@ export default function ValidationView({ show: showParam, nav, onGo }: { show?: 
 
       <section className="card wide">
         <h2 data-tip={CHECK_HINTS.cards.edits}>Pre-submission edits</h2>
-        <p className="card-note">Each rule is written the way IPEDS and HEI report theirs: what must be true, how many rows break it, and a sample. Errors stop a submission; warnings need an explanation. Click a row for the sample, then click a sample row to investigate it.</p>
+        <p className="card-note">Each rule is written the way IPEDS and HEI report theirs: what must be true, how many rows break it, and a sample. Errors stop a submission; warnings need an explanation. Hover a rule for what it means and how to deal with a failure. Click a row for the sample, then click a sample row to investigate it.</p>
         <div className="table-scroll">
           <table className="site-table county-table checks">
             <thead><tr><th data-tip={CHECK_HINTS.columns.id}><span>ID</span></th><th data-tip={CHECK_HINTS.columns.scope}><span>Scope</span></th><th data-tip={CHECK_HINTS.columns.check}><span>Check</span></th><th data-tip={CHECK_HINTS.columns.result}><span>Result</span></th></tr></thead>
@@ -206,20 +219,21 @@ export default function ValidationView({ show: showParam, nav, onGo }: { show?: 
               {checks.length === 0 && <tr><td colSpan={4} className="card-note">No checks match this filter.</td></tr>}
               {checks.map((c) => (
                 <>
-                  <tr key={c.id} className={"check-row" + (open === c.id ? " is-open" : "")} onClick={() => setOpen(open === c.id ? null : c.id)}>
+                  <tr key={c.id} className={"check-row" + (open === c.id ? " is-open" : "")} data-tip={checkTip(c.id)} data-tip-at="pointer" onClick={() => setOpen(open === c.id ? null : c.id)}>
                     <td className="mono">{c.id}</td><td>{SCOPE_LABEL[c.scope]}</td>
                     <td className="t-name"><div>{c.title}</div><div className="rule">{c.rule}</div></td>
                     <td><Status c={c} /></td>
                   </tr>
                   {open === c.id && (
                     <tr key={c.id + "-d"} className="check-detail"><td colSpan={4}>
+                      <Guide id={c.id} />
                       {Object.keys(c.measured).length > 0 && (
                         <div className="kv-grid">{Object.entries(c.measured).map(([k, v]) => <div key={k} className="kv"><span className="kv-label">{k}</span><span className="kv-val mono">{String(v)}</span></div>)}</div>
                       )}
                       {c.sample.length > 0 ? (
                         <table className="site-table county-table small"><thead><tr>{Object.keys(c.sample[0]).map((k) => <th key={k}><span>{k}</span></th>)}</tr></thead>
                           <tbody>{c.sample.map((row, i) => {
-                            const look = () => setSubject({ eyebrow: `${c.id} · ${SCOPE_LABEL[c.scope]} · ${c.severity}`, title: c.title, rule: c.rule, record: row });
+                            const look = () => setSubject({ eyebrow: `${c.id} · ${SCOPE_LABEL[c.scope]} · ${c.severity}`, title: c.title, rule: c.rule, record: row, checkId: c.id });
                             return (
                               <tr key={i} className="db-row-link" tabIndex={0} data-tip={CHECK_HINTS.investigate.row} onClick={look} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); look(); } }}>
                                 {Object.values(row).map((v, j) => <td key={j} className="mono">{v == null ? "" : String(v)}</td>)}
@@ -245,8 +259,8 @@ export default function ValidationView({ show: showParam, nav, onGo }: { show?: 
             <thead><tr><th data-tip={CHECK_HINTS.columns.defectNo}><span>#</span></th><th data-tip={CHECK_HINTS.columns.person}><span>Person</span></th><th data-tip={CHECK_HINTS.columns.defect}><span>Defect</span></th><th data-tip={CHECK_HINTS.columns.expected}><span>Expected catch</span></th><th data-tip={CHECK_HINTS.columns.caught}><span>Caught</span></th></tr></thead>
             <tbody>{data.plantedDefects.map((d) => (
               <tr key={d.DEFECT_ID} className="db-row-link" tabIndex={0} data-tip={CHECK_HINTS.investigate.row}
-                onClick={() => setSubject({ eyebrow: `Planted defect ${d.DEFECT_ID} · ${d.KIND}`, title: d.DESCRIPTION, rule: `Expected catch: ${d.EXPECTED_CATCH}.`, record: { PERSON_UID: d.PERSON_UID, ACADEMIC_PERIOD: d.ACADEMIC_PERIOD } })}
-                onKeyDown={(e) => { if (e.key === "Enter") setSubject({ eyebrow: `Planted defect ${d.DEFECT_ID} · ${d.KIND}`, title: d.DESCRIPTION, rule: `Expected catch: ${d.EXPECTED_CATCH}.`, record: { PERSON_UID: d.PERSON_UID, ACADEMIC_PERIOD: d.ACADEMIC_PERIOD } }); }}
+                onClick={() => setSubject({ eyebrow: `Planted defect ${d.DEFECT_ID} · ${d.KIND}`, title: d.DESCRIPTION, rule: `Expected catch: ${d.EXPECTED_CATCH}.`, record: { PERSON_UID: d.PERSON_UID, ACADEMIC_PERIOD: d.ACADEMIC_PERIOD }, checkId: DEFECT_CHECK[d.KIND] })}
+                onKeyDown={(e) => { if (e.key === "Enter") setSubject({ eyebrow: `Planted defect ${d.DEFECT_ID} · ${d.KIND}`, title: d.DESCRIPTION, rule: `Expected catch: ${d.EXPECTED_CATCH}.`, record: { PERSON_UID: d.PERSON_UID, ACADEMIC_PERIOD: d.ACADEMIC_PERIOD }, checkId: DEFECT_CHECK[d.KIND] }); }}
               ><td className="mono">{d.DEFECT_ID}</td><td className="mono">{d.PERSON_UID}</td><td>{d.DESCRIPTION}</td><td>{d.EXPECTED_CATCH}</td><td><span className={"status " + (d.caught ? "ok" : "fail")}>{d.caught ? "Yes" : "Missed"}</span></td></tr>
             ))}</tbody>
           </table>

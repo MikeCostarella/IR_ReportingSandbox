@@ -125,6 +125,11 @@ button, input, select { font: inherit; }
 .check-row .rule { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .check-row.is-open td { background: rgba(46, 125, 190, 0.12); }
 .check-detail td { background: rgba(0, 0, 0, 0.18); padding: 12px 16px; }
+/* What a check means and how to deal with it, under an opened check and in the investigation dialog. */
+.check-guide { border-left: 3px solid var(--border-accent-bright); padding: 2px 0 2px 12px; margin: 0 0 12px; max-width: 900px; cursor: default; }
+.check-guide p { margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--text-card); }
+.check-guide p:last-child { margin-bottom: 0; }
+.check-guide strong { color: var(--text-main); }
 
 /* ---- Key/value blocks (dialogs, parts) ---- */
 .kv-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
@@ -261,7 +266,7 @@ button, input, select { font: inherit; }
   position: fixed; z-index: 2100; max-width: 340px; pointer-events: none;
   background: #0a1928; color: var(--text-main); border: 1px solid var(--border-accent);
   border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); white-space: pre-line;
 }
 [data-tip] { cursor: help; }
 button[data-tip], a[data-tip] { cursor: pointer; }

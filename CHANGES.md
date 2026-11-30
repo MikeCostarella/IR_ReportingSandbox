@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-11-30 — what each edit check means and how to deal with it
+
+- Edit Checks: hovering a rule explains what it protects and the proper way
+  to deal with a failure: who fixes it, where, and what not to do. The same
+  text is written out under an opened check and at the top of the
+  investigation dialog. The text lives in `CHECK_GUIDE` in `data/hints.ts`.
+
 ## 2026-11-30 — the filter applies as you type
 
 - Data Dictionary: the filter box applies by itself a moment after typing

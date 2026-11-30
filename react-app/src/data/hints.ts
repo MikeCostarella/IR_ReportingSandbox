@@ -354,6 +354,7 @@ export const CHECK_HINTS = {
     scope: "The stage of the pipeline the check looks at.",
     check: "The rule's name, with the condition that must hold written underneath.",
     result: "Pass, or the severity and the number of rows that broke the rule. Click the row for a sample.",
+    guide: "What the rule protects, and the proper way to deal with a failure: who fixes it, where, and what not to do.",
     defectNo: "Defect number.",
     person: "PERSON_UID of the synthetic student the defect was written into.",
     defect: "What was changed in the data.",
@@ -373,6 +374,106 @@ export const CHECK_HINTS = {
     fail: "Error: at least one row broke a rule that would stop the submission. The rows are held back until fixed at the source.",
   },
 };
+
+/**
+ * What each edit check protects, and the proper way to deal with a failure.
+ * Shown on hover over a check, under an opened check, and in the
+ * investigation dialog. The owning offices named here are the usual ones;
+ * every institution assigns them a little differently.
+ */
+export const CHECK_GUIDE: Record<string, { means: string; handle: string }> = {
+  "ODS-01": {
+    means: "Reported counts come from the census freeze: a copy of enrollment taken on the census date, so the same question gets the same answer a year later. A term with no freeze can only be read from live data, which keeps moving as students add, drop and withdraw.",
+    handle: "Find out why there is no snapshot: the census date has not arrived yet, or the freeze job did not run. Ask whoever runs the freeze (usually IT or the Registrar) to take it, then rerun. Never report the term from live data without saying so. It is a warning, not an error, because a term still in progress is legitimately unfrozen; write down the reason and when it clears.",
+  },
+  "ODS-02": {
+    means: "Every survey line is split by sex, and age and the HEI SE record need a birth date. A student with no person record, or with those fields blank, cannot be placed on any line.",
+    handle: "Send the student to the office that owns the person record (usually Admissions or the Registrar) to complete it in Banner, then rerun. Do not guess a sex or a birth date. Unknown is a real answer with its own place in each report, but only when the source confirms it is unknown.",
+  },
+  "ODS-03": {
+    means: "The CIP code is the federal classification of a program by field of study. A program without one cannot be reported by field, and every student in it inherits the gap.",
+    handle: "This is a setup problem, fixed once in the program table by whoever maintains the catalog (usually the Registrar or the curriculum office), not student by student. Do not hard-code a CIP in the extract; the next report would miss it.",
+  },
+  "ODS-04": {
+    means: "The same fact is stored twice: the course registrations and the term total. Full-time status, FTE and instructional activity all rest on credits, so if the two disagree, one of them is stale or counts a status the other leaves out.",
+    handle: "Open the student's registrations and work out which side is right. A stale total is a refresh or derivation problem for IT; a wrong registration belongs to the Registrar. Fix that side and rerun; do not pick the number that makes the report balance.",
+  },
+  "ODS-05": {
+    means: "Full-time is a rule on credits: 12 or more for an undergraduate, 9 or more for a graduate student. A mismatch means the stored full-time flag and the credits tell different stories.",
+    handle: "For the surveys, derive full-time from credits the same way every time, and raise the stored flag with the Registrar. It is a warning because an institution can have its own reasons for treating a student as full-time; confirm the reason and note it.",
+  },
+  "E12-01": {
+    means: "IPEDS puts every student in exactly one of nine race/ethnicity categories, and unknown is one of the nine. A code outside the range lands in no column, so the parts stop adding up to the total.",
+    handle: "Look at what the student reported and at the rule that rolls it up into the IPEDS category. If the rule missed a combination, that is our logic: fix the SQL. If the source value is bad, send it to the office that collects it (usually Admissions). Report unknown only when the source really is blank. Never assign a category to make the edit pass. Here the two students are held out of Part A until it is settled.",
+  },
+  "E12-02": {
+    means: "A balance check: Part A plus the students of unknown sex must equal the unduplicated headcount. If it does not, someone was counted twice or dropped, usually a student who changed level or status during the year and landed on two lines.",
+    handle: "This is an error in our own queries, not in the source data, so nothing goes back to another office. List the students who fall on more than one line or on none, correct the rule that assigns the line so each student is placed once, as the survey instructions define it, and rerun.",
+  },
+  "E12-03": {
+    means: "Distance-education students are a subset of the students on the same line. More distance students than students means the two parts were built from different populations.",
+    handle: "Our logic again. Build Part C from the same student list as Part A, so it can only ever be a part of it, then rerun. Do not trim the Part C number to fit.",
+  },
+  "E12-04": {
+    means: "Dual enrolled means a high school student taking college courses. A student flagged dual enrolled but not high school contradicts itself, and the high school counts on the survey depend on which flag is right.",
+    handle: "Read the rest of the record: class level, program, admission type and age show which flag is wrong. Send it to the office that owns the flag (usually Admissions or the Registrar) to correct in Banner, keep the student out of the affected counts until then, rerun, and note what was done. Do not flip the flag in the extract or drop the student.",
+  },
+  "E12-05": {
+    means: "Unknown is a valid answer, but a large share points to a collection problem and makes every race/ethnicity breakdown less useful.",
+    handle: "There is nothing to fix in the file. Compare with earlier years; if the share jumped, find out why (a changed application form, a load that dropped the field) and work with Admissions on collection. Be ready to explain it when the survey asks. Never reassign unknowns to other categories.",
+  },
+  "E12-06": {
+    means: "A reasonableness check. Credit hours and headcount describe the same students over the same year, so the average should be plausible. An odd average usually means one side counts a different population: a missing term, or hours at the wrong level.",
+    handle: "Check that every term is in both figures and compare with last year. If the number is real, for example a large part-time or high school population, say so in the explanation. Change the data only if you find an actual mistake.",
+  },
+  "E12-07": {
+    means: "High school students are non-degree undergraduates, so their count cannot exceed the non-degree lines they sit on.",
+    handle: "Our logic. Either the high school count includes students who were placed on degree-seeking lines, or the flags disagree with the line assignment. Find those students, settle which is right at the source if a flag is wrong, and rerun.",
+  },
+  "HEI-01": {
+    means: "The SN file is fixed width: every field sits in exact columns. An identifier one character too long pushes every later field one column to the right, so the whole record is misread.",
+    handle: "Find out why it is long: usually a stray character typed into the source. The office that owns the ID (usually the Registrar) corrects it in Banner. Never truncate it in the extract; a shortened ID can become another student's ID. The record stays out of the file until it is fixed.",
+  },
+  "HEI-02": {
+    means: "Student Rank must be one of HEI's codes and must agree with the admission area. A class code with no HEI equivalent is either an invalid code in Banner or a valid one the mapping table does not know yet.",
+    handle: "Decide which. If the code is valid at the institution but unmapped, add the mapping (our fix: document it and check it against the HEI code table). If the code itself is wrong, the Registrar corrects it. Do not default the student to a rank.",
+  },
+  "HEI-03": {
+    means: "GPA is quality points divided by GPA hours, so the three fields must agree. Points with zero hours cannot happen; it usually comes from converted or partly loaded academic history.",
+    handle: "Look at the student's course history. If we compute these fields, fix the derivation; if the stored history is wrong, it goes to the Registrar. Do not zero out the points to make the edit pass.",
+  },
+  "HEI-04": {
+    means: "Passing a course earns hours, so hours earned cannot be negative and should not sit far below the GPA hours.",
+    handle: "Check for repeated courses and transfer credit, which legitimately move these numbers. What is left is an academic history problem for the Registrar.",
+  },
+  "HEI-05": {
+    means: "The state funds instruction for eligible students, so this edit has money and an audit behind it. A non-resident marked subsidy eligible would claim support for a student the state does not fund.",
+    handle: "Residency is decided by the residency officer or the Registrar, not by the analyst. Find which field is wrong, have it corrected at the source, and rerun. Exceptions exist; confirm them in the HEI documentation and never set eligibility in the extract.",
+  },
+  "HEI-06": {
+    means: "A reasonableness warning from the state: a file where half or more of the students are non-residents is unusual for a public university.",
+    handle: "If it is true, explain it. If not, look for a coding default, such as a blank residency loading as non-resident, and have the source corrected.",
+  },
+  "HEI-07": {
+    means: "SE says who the student is; SN says what the student did this term. HEI loads SE first and rejects an SN record for a student it has not met.",
+    handle: "A process problem on our side. Build both files from the same list of students and submit SE first. If a student is missing from SE because the demographics are incomplete, that part is fixed at the source.",
+  },
+  "HEI-08": {
+    means: "Catches typing errors: a wrong century, month and day swapped, a placeholder date. Ages outside 12 to 90 are possible but rare.",
+    handle: "Have Admissions or the Registrar check the date against the application. A real 13-year-old or 88-year-old stays as it is: verify, do not change. If the date is truly unknown, HEI has an unknown value for it.",
+  },
+};
+
+/** The check a kind of planted defect belongs to. */
+export const DEFECT_CHECK: Record<string, string> = {
+  "ipeds-race": "E12-01", "ipeds-dual": "E12-04", "hei-gpa": "HEI-03", "hei-rank": "HEI-02", "hei-width": "HEI-01",
+};
+
+/** Hover text for one check: what it means, then how to deal with it. */
+export function checkTip(id: string): string | undefined {
+  const g = CHECK_GUIDE[id];
+  return g ? `${g.means}\n\nHow to deal with it: ${g.handle}` : undefined;
+}
 
 // ============================================================ Data Dictionary and SQL views
 export const DICT_HINTS = {
