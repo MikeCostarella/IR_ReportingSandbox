@@ -115,7 +115,7 @@ def dictionary(conn: sqlite3.Connection) -> dict:
         "CENSUS_SNAPSHOT": "Census date per term and whether the term's reporting data is frozen.",
         "PROGRAM": "Curriculum reference: degree, college, major, CIP code, HEI program/subject codes, degree-seeking flag.",
         "PERSON_DETAIL": "One row per person: name, birth date, sex, race/ethnicity indicators, citizenship, address (ODS PERSON_DETAIL / GOVERNMENT_STUDENT demographics).",
-        "ENROLLMENT": "One row per person per term enrolled: status, time status, total credits (ODS ENROLLMENT).",
+        "ENROLLMENT": "One row per person per term enrolled: status, time status, total credits, census indicator (ODS ENROLLMENT).",
         "GOVERNMENT_STUDENT": "One row per person per term per program: the IPEDS-oriented view — level, classification, population, time status, CIP, race rollup, residency, census FTE, cumulative GPA fields, distance-ed and high-school flags, HEI admission area and subsidy status (ODS GOVERNMENT_STUDENT).",
         "COURSE_SECTION": "One row per CRN per term: subject, number, level, credits, instruction method. A sandbox stand-in for the ODS schedule views.",
         "STUDENT_COURSE": "One row per registration: status, credits, final grade, quality points (ODS STUDENT_COURSE).",

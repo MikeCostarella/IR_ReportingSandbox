@@ -75,9 +75,11 @@ real reporting environment:
 - **Stand-in reference tables.** `ACADEMIC_PERIOD`, `PROGRAM`, `COURSE_SECTION`
   and `CENSUS_SNAPSHOT` are sandbox names. A real ODS holds terms, programs of
   study and scheduled sections in other, much wider views.
-- **Census.** The sandbox freezes a term in one table. A real ODS marks the
-  census population with indicators on the views themselves and keeps
-  point-in-time copies.
+- **Census.** As in the ODS, the census population is marked by
+  `ENROLL_CENSUS_DATE1_IND` on `ENROLLMENT` and `GOVERNMENT_STUDENT`. The
+  census date and whether a term is frozen sit in `CENSUS_SNAPSHOT`, which
+  stands in for the point-in-time copies an IR office reports from. A real ODS
+  also carries a second census indicator and more than one FTE calculation.
 - **Convenience flags.** High school, dual enrollment, distance education,
   living arrangement, HEI admission area, subsidy eligibility, the five race
   flags and first generation sit directly on `GOVERNMENT_STUDENT` and

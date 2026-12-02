@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-02 — census indicator on ENROLLMENT
+
+- `ENROLLMENT` gains `ENROLL_CENSUS_DATE1_IND`, which the ODS view carries
+  alongside `GOVERNMENT_STUDENT`'s: Y when the student was enrolled in at least
+  one course on the first census date. The database was rebuilt; every
+  published count, file and check result is unchanged.
+- Known simplifications (About and README): the Census item now says what
+  matches the ODS and what `CENSUS_SNAPSHOT` stands in for.
+
 ## 2026-11-30 — first corrections from a real ODS catalog
 
 - `STUDENT_COURSE.CREDIT_HOURS` is now `COURSE_CREDITS`, the name the ODS view

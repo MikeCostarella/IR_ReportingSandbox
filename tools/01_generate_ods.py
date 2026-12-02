@@ -449,7 +449,7 @@ def generate(out_path: str, n_students: int, seed: int) -> None:
                              time_status, c["prog"], prog[3], prog[4], prog[7], prog[9], None, None, residency, "MAIN",
                              term_credits, term_credits, round(earned, 2), round(gpa_hours, 2), round(qpts, 2), None, fte,
                              "Y", "N", "N", "Y" if c["is_hs"] else "N", "Y" if c["is_hs"] else "N", c["living"], adm_area, subsidy))
-            enr_rows.append((p["PERSON_UID"], tcode, "EL", "Y", time_status, term_credits, TERMS[idx][5]))
+            enr_rows.append((p["PERSON_UID"], tcode, "EL", "Y", time_status, term_credits, TERMS[idx][5], "Y"))
             student_rows += 1
             first_term = False
             terms_done += 1
@@ -466,7 +466,7 @@ def generate(out_path: str, n_students: int, seed: int) -> None:
                                      prog_by_code[c["prog"]][9], award))
 
     conn.executemany("INSERT INTO GOVERNMENT_STUDENT VALUES (" + ",".join("?" * 34) + ")", gov_rows)
-    conn.executemany("INSERT INTO ENROLLMENT VALUES (?,?,?,?,?,?,?)", enr_rows)
+    conn.executemany("INSERT INTO ENROLLMENT VALUES (?,?,?,?,?,?,?,?)", enr_rows)
     conn.executemany("INSERT INTO STUDENT_COURSE VALUES (?,?,?,?,?,?,?)", sc_rows)
     conn.executemany("INSERT INTO ACADEMIC_OUTCOME VALUES (?,?,?,?,?,?,?,?,?)", outcome_rows)
 
