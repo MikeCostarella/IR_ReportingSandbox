@@ -8,6 +8,10 @@
   published count, file and check result is unchanged.
 - Known simplifications (About and README): the Census item now says what
   matches the ODS and what `CENSUS_SNAPSHOT` stands in for.
+- PWA: the database and the submission files are now fetched network-first,
+  so a returning visitor gets a rebuilt database on the first load instead of
+  the cached one; the cached copy is used only offline (or after 10 seconds
+  with no answer).
 
 ## 2026-11-30 — first corrections from a real ODS catalog
 
