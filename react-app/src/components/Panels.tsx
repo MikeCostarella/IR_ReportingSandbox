@@ -127,7 +127,7 @@ export function AboutContent() {
         <li><b>Few columns.</b> Each view keeps a handful of columns; the real views carry from about 50 to more than 200.</li>
         <li><b>Stand-in reference tables.</b> ACADEMIC_PERIOD, PROGRAM, COURSE_SECTION and CENSUS_SNAPSHOT are sandbox names. A real ODS holds terms, programs of study and scheduled sections in other, much wider views.</li>
         <li><b>Census.</b> As in the ODS, the census population is marked by ENROLL_CENSUS_DATE1_IND on ENROLLMENT and GOVERNMENT_STUDENT. The census date and whether a term is frozen sit in CENSUS_SNAPSHOT, which stands in for the point-in-time copies an IR office reports from. A real ODS also carries a second census indicator and more than one FTE calculation.</li>
-        <li><b>Convenience flags.</b> High school, dual enrollment, distance education, living arrangement, HEI admission area, subsidy eligibility, the five race flags and first generation sit directly on the student and person tables here. In a real warehouse they come from other views or from fields an institution defines for itself.</li>
+        <li><b>Convenience flags.</b> College Credit Plus, distance education, living arrangement, HEI admission area, subsidy eligibility, the five race flags and first generation sit directly on the student and person tables here. In a real warehouse they come from other views or from fields an institution defines for itself.</li>
         <li><b>Two HEI files.</b> Only Student Enrollment (SN) and Student Entrance (SE) are modelled, and SE carries a subset of its fields. An institution submits several more file types.</li>
       </ul>
       <p>These are being narrowed as the model is compared with real documentation; the change log records each step.</p>

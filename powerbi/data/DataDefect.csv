@@ -1,7 +1,7 @@
 DefectID,StudentKey,AcademicPeriod,Kind,Description,EditThatShouldCatchIt
 1,103024,202530,ipeds-race,PRIM_ETHNICITY_CATEGORY = 0 (outside 1..9),IPEDS E12 edit: race/ethnicity category invalid
 2,105484,202530,ipeds-race,PRIM_ETHNICITY_CATEGORY = 0 (outside 1..9),IPEDS E12 edit: race/ethnicity category invalid
-3,102954,202530,ipeds-dual,DUAL_ENROLL_IND = Y while HIGH_SCHOOL_IND = N,IPEDS E12 Part F edit: dual-enrolled students must be high-school students
+3,102954,202530,ipeds-dual,CCP_IND = Y while STUDENT_CLASSIFICATION is not HS,IPEDS E12 Part F edit: College Credit Plus students must be high-school students
 4,100187,202530,hei-gpa,Cumulative GPA quality points > 0 with 0 GPA credit hours,HEI SN edit: quality points / GPA hours inconsistent
 5,102202,202530,hei-gpa,Cumulative GPA quality points > 0 with 0 GPA credit hours,HEI SN edit: quality points / GPA hours inconsistent
 6,102031,202530,hei-rank,STUDENT_CLASSIFICATION = XX (no HEI rank mapping),HEI SN edit: Student Rank not a valid code

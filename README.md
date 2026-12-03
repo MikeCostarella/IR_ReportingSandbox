@@ -80,7 +80,7 @@ real reporting environment:
   census date and whether a term is frozen sit in `CENSUS_SNAPSHOT`, which
   stands in for the point-in-time copies an IR office reports from. A real ODS
   also carries a second census indicator and more than one FTE calculation.
-- **Convenience flags.** High school, dual enrollment, distance education,
+- **Convenience flags.** College Credit Plus, distance education,
   living arrangement, HEI admission area, subsidy eligibility, the five race
   flags and first generation sit directly on `GOVERNMENT_STUDENT` and
   `PERSON_DETAIL`. In a real warehouse they come from other views or from

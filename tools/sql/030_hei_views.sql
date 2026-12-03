@@ -39,7 +39,7 @@ SELECT ap.HEI_YEAR,
          WHEN 'HS' THEN 'HS' WHEN 'ND' THEN 'ND'
          ELSE '??' END                                            AS STUDENT_RANK,
        CASE g.RESIDENCY WHEN 'I' THEN 'R' WHEN 'O' THEN 'N' ELSE 'N' END AS RESIDENCY_STATUS,
-       CASE WHEN g.DUAL_ENROLL_IND = 'Y' THEN 'C'                 -- College Credit Plus
+       CASE WHEN g.CCP_IND = 'Y' THEN 'C'                         -- College Credit Plus
             ELSE 'N' END                                          AS SPECIAL_STATUS,
        g.HEI_SUBSIDY_ELIGIBILITY                                  AS SUBSIDY_ELIGIBILITY,
        CAST(ROUND(g.TOTAL_GPA_CREDITS    * 100) AS INTEGER)       AS CUM_GPA_CREDIT_HOURS_H,

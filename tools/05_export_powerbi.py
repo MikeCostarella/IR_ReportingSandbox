@@ -153,8 +153,8 @@ def main() -> None:
                      "Full-time" if g["CURRENT_TIME_STATUS"] == "FT" else "Part-time",
                      POPULATION.get(g["STUDENT_POPULATION"], g["STUDENT_POPULATION"]),
                      cls, cls_sort, RESIDENCY[g["RESIDENCY"]], LIVING[g["LIVING_ARRANGEMENT"]], dist,
-                     "Yes" if g["HIGH_SCHOOL_IND"] == "Y" else "No",
-                     "Yes" if g["DUAL_ENROLL_IND"] == "Y" else "No",
+                     "Yes" if g["STUDENT_CLASSIFICATION"] == "HS" else "No",
+                     "Yes" if g["CCP_IND"] == "Y" else "No",  # DualEnrolled: College Credit Plus
                      age, band, band_sort, g["TOTAL_CREDITS"], g["CENSUS_FTE_1"],
                      g["TOTAL_CREDITS_EARNED"], g["TOTAL_GPA_CREDITS"], g["TOTAL_QUALITY_POINTS"],
                      g["CUMULATIVE_GPA"] if g["CUMULATIVE_GPA"] is not None else "", ftft])

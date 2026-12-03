@@ -21,6 +21,6 @@ for the HEI scripts). The database is deterministic for a seed
 (`01_generate_ods.py --seed 20261201 --students 4200`).
 
 Seven defects are planted on purpose (`DATA_DEFECT` table) so the validation
-step has real catches: two invalid race categories, one dual-enrolled student
-not flagged high school, two GPA quality-point/hour mismatches, one invalid
+step has real catches: two invalid race categories, one College Credit Plus
+student not classified high school, two GPA quality-point/hour mismatches, one invalid
 rank code, one over-long student identifier.

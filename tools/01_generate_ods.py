@@ -448,7 +448,7 @@ def generate(out_path: str, n_students: int, seed: int) -> None:
             gov_rows.append((p["PERSON_UID"], tcode, "1", "Y", level, classification, classification, population, c["entry"] if c["entry"] in ("F", "T", "N", "H") else "F",
                              time_status, c["prog"], prog[3], prog[4], prog[7], prog[9], None, None, residency, "MAIN",
                              term_credits, term_credits, round(earned, 2), round(gpa_hours, 2), round(qpts, 2), None, fte,
-                             "Y", "N", "N", "Y" if c["is_hs"] else "N", "Y" if c["is_hs"] else "N", c["living"], adm_area, subsidy))
+                             "Y", "N", "N", "Y" if c["is_hs"] else "N", c["living"], adm_area, subsidy))
             enr_rows.append((p["PERSON_UID"], tcode, "EL", "Y", time_status, term_credits, TERMS[idx][5], "Y"))
             student_rows += 1
             first_term = False
@@ -465,7 +465,7 @@ def generate(out_path: str, n_students: int, seed: int) -> None:
                 outcome_rows.append((p["PERSON_UID"], 1, tcode, TERMS[last_idx][6], "AW", c["prog"], prog_by_code[c["prog"]][3],
                                      prog_by_code[c["prog"]][9], award))
 
-    conn.executemany("INSERT INTO GOVERNMENT_STUDENT VALUES (" + ",".join("?" * 34) + ")", gov_rows)
+    conn.executemany("INSERT INTO GOVERNMENT_STUDENT VALUES (" + ",".join("?" * 33) + ")", gov_rows)
     conn.executemany("INSERT INTO ENROLLMENT VALUES (?,?,?,?,?,?,?,?)", enr_rows)
     conn.executemany("INSERT INTO STUDENT_COURSE VALUES (?,?,?,?,?,?,?)", sc_rows)
     conn.executemany("INSERT INTO ACADEMIC_OUTCOME VALUES (?,?,?,?,?,?,?,?,?)", outcome_rows)
@@ -475,18 +475,18 @@ def generate(out_path: str, n_students: int, seed: int) -> None:
         DEFECT_ID INTEGER PRIMARY KEY, PERSON_UID INTEGER, ACADEMIC_PERIOD TEXT,
         KIND TEXT NOT NULL, DESCRIPTION TEXT NOT NULL, EXPECTED_CATCH TEXT NOT NULL)""")
     fall_uids = [r[0] for r in conn.execute(
-        "SELECT PERSON_UID FROM GOVERNMENT_STUDENT WHERE ACADEMIC_PERIOD='202530' AND HIGH_SCHOOL_IND='N' ORDER BY PERSON_UID")]
+        "SELECT PERSON_UID FROM GOVERNMENT_STUDENT WHERE ACADEMIC_PERIOD='202530' AND STUDENT_CLASSIFICATION<>'HS' ORDER BY PERSON_UID")]
     pick = rng.sample(fall_uids, 7)
     # 1-2: race category out of range (an upstream feed wrote 0)
     for uid in pick[0:2]:
         conn.execute("UPDATE GOVERNMENT_STUDENT SET PRIM_ETHNICITY_CATEGORY=0 WHERE PERSON_UID=?", (uid,))
         conn.execute("INSERT INTO DATA_DEFECT VALUES (NULL,?,?,?,?,?)", (uid, "202530", "ipeds-race",
                      "PRIM_ETHNICITY_CATEGORY = 0 (outside 1..9)", "IPEDS E12 edit: race/ethnicity category invalid"))
-    # 3: dual-enrolled but not flagged high school
+    # 3: College Credit Plus flag on a student not classified high school
     uid = pick[2]
-    conn.execute("UPDATE GOVERNMENT_STUDENT SET DUAL_ENROLL_IND='Y' WHERE PERSON_UID=? AND ACADEMIC_PERIOD='202530'", (uid,))
+    conn.execute("UPDATE GOVERNMENT_STUDENT SET CCP_IND='Y' WHERE PERSON_UID=? AND ACADEMIC_PERIOD='202530'", (uid,))
     conn.execute("INSERT INTO DATA_DEFECT VALUES (NULL,?,?,?,?,?)", (uid, "202530", "ipeds-dual",
-                 "DUAL_ENROLL_IND = Y while HIGH_SCHOOL_IND = N", "IPEDS E12 Part F edit: dual-enrolled students must be high-school students"))
+                 "CCP_IND = Y while STUDENT_CLASSIFICATION is not HS", "IPEDS E12 Part F edit: College Credit Plus students must be high-school students"))
     # 4-5: quality points without GPA hours (HEI GPA edit)
     for uid in pick[3:5]:
         conn.execute("UPDATE GOVERNMENT_STUDENT SET TOTAL_GPA_CREDITS=0, TOTAL_QUALITY_POINTS=27.5, CUMULATIVE_GPA=NULL WHERE PERSON_UID=? AND ACADEMIC_PERIOD='202530'", (uid,))

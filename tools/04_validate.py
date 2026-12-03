@@ -115,10 +115,10 @@ def run(db: str, out_dir: str, year: int, term: str) -> dict:
             c.items.append({"line": r["LINE"], "exclusive": r["ENROLL_EXCLUSIVE"], "some": r["ENROLL_SOME"], "groupTotal": total})
     checks.append(c)
 
-    c = Check("E12-04", "ipeds", "error", "Dual-enrolled students are high-school students (Part F)",
-              "DUAL_ENROLL_IND = Y requires HIGH_SCHOOL_IND = Y.")
-    c.items = q(conn, """SELECT PERSON_UID, ACADEMIC_PERIOD, HIGH_SCHOOL_IND, DUAL_ENROLL_IND FROM GOVERNMENT_STUDENT g
-                         JOIN ACADEMIC_PERIOD USING (ACADEMIC_PERIOD) WHERE IN_E12_PERIOD=1 AND DUAL_ENROLL_IND='Y' AND HIGH_SCHOOL_IND='N'""")
+    c = Check("E12-04", "ipeds", "error", "College Credit Plus students are high-school students (Part F)",
+              "CCP_IND = Y requires STUDENT_CLASSIFICATION = HS.")
+    c.items = q(conn, """SELECT PERSON_UID, ACADEMIC_PERIOD, STUDENT_CLASSIFICATION, CCP_IND FROM GOVERNMENT_STUDENT g
+                         JOIN ACADEMIC_PERIOD USING (ACADEMIC_PERIOD) WHERE IN_E12_PERIOD=1 AND CCP_IND='Y' AND STUDENT_CLASSIFICATION<>'HS'""")
     checks.append(c)
 
     c = Check("E12-05", "ipeds", "warning", "Race/ethnicity unknown share under 5%",

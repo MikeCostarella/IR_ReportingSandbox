@@ -328,7 +328,7 @@
    "name": "GOVERNMENT_STUDENT",
    "kind": "table",
    "rows": 16528,
-   "description": "One row per person per term per program: the IPEDS-oriented view — level, classification, population, time status, CIP, race rollup, residency, census FTE, cumulative GPA fields, distance-ed and high-school flags, HEI admission area and subsidy status (ODS GOVERNMENT_STUDENT).",
+   "description": "One row per person per term per program: the IPEDS-oriented view — level, classification, population, time status, CIP, race rollup, residency, census FTE, cumulative GPA fields, distance-ed and College Credit Plus flags, HEI admission area and subsidy status (ODS GOVERNMENT_STUDENT).",
    "columns": [
     {
      "name": "PERSON_UID",
@@ -505,13 +505,7 @@
      "notnull": true
     },
     {
-     "name": "HIGH_SCHOOL_IND",
-     "type": "TEXT",
-     "pk": false,
-     "notnull": true
-    },
-    {
-     "name": "DUAL_ENROLL_IND",
+     "name": "CCP_IND",
      "type": "TEXT",
      "pk": false,
      "notnull": true

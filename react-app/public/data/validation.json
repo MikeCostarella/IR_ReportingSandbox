@@ -127,16 +127,16 @@
    "id": "E12-04",
    "scope": "ipeds",
    "severity": "error",
-   "title": "Dual-enrolled students are high-school students (Part F)",
-   "rule": "DUAL_ENROLL_IND = Y requires HIGH_SCHOOL_IND = Y.",
+   "title": "College Credit Plus students are high-school students (Part F)",
+   "rule": "CCP_IND = Y requires STUDENT_CLASSIFICATION = HS.",
    "status": "fail",
    "count": 1,
    "sample": [
     {
      "PERSON_UID": 102954,
      "ACADEMIC_PERIOD": "202530",
-     "HIGH_SCHOOL_IND": "N",
-     "DUAL_ENROLL_IND": "Y"
+     "STUDENT_CLASSIFICATION": "SR",
+     "CCP_IND": "Y"
     }
    ],
    "measured": {}
@@ -327,8 +327,8 @@
    "PERSON_UID": 102954,
    "ACADEMIC_PERIOD": "202530",
    "KIND": "ipeds-dual",
-   "DESCRIPTION": "DUAL_ENROLL_IND = Y while HIGH_SCHOOL_IND = N",
-   "EXPECTED_CATCH": "IPEDS E12 Part F edit: dual-enrolled students must be high-school students",
+   "DESCRIPTION": "CCP_IND = Y while STUDENT_CLASSIFICATION is not HS",
+   "EXPECTED_CATCH": "IPEDS E12 Part F edit: College Credit Plus students must be high-school students",
    "caught": true
   },
   {

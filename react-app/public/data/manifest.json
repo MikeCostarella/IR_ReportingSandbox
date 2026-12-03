@@ -18,6 +18,6 @@
  "seFile": "MVSU_SE_2025AU.csv",
  "rejectsFile": "MVSU_SN_2025AU_rejects.csv",
  "dbFile": "ods.sqlite.gz",
- "dbBytes": 9965568,
- "dbGzBytes": 1975476
+ "dbBytes": 9928704,
+ "dbGzBytes": 1974733
 }

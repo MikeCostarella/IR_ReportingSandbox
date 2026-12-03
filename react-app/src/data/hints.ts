@@ -414,8 +414,8 @@ export const CHECK_GUIDE: Record<string, { means: string; handle: string }> = {
     handle: "Our logic again. Build Part C from the same student list as Part A, so it can only ever be a part of it, then rerun. Do not trim the Part C number to fit.",
   },
   "E12-04": {
-    means: "Dual enrolled means a high school student taking college courses. A student flagged dual enrolled but not high school contradicts itself, and the high school counts on the survey depend on which flag is right.",
-    handle: "Read the rest of the record: class level, program, admission type and age show which flag is wrong. Send it to the office that owns the flag (usually Admissions or the Registrar) to correct in Banner, keep the student out of the affected counts until then, rerun, and note what was done. Do not flip the flag in the extract or drop the student.",
+    means: "College Credit Plus is Ohio's dual-enrollment program: high school students taking college courses. A student flagged CCP but not classified as high school contradicts itself, and the high school counts on the survey depend on which one is right.",
+    handle: "Read the rest of the record: class level, program, admission type and age show which value is wrong. Send it to the office that owns the flag (usually Admissions or the Registrar) to correct in Banner, keep the student out of the affected counts until then, rerun, and note what was done. Do not flip the flag in the extract or drop the student.",
   },
   "E12-05": {
     means: "Unknown is a valid answer, but a large share points to a collection problem and makes every race/ethnicity breakdown less useful.",

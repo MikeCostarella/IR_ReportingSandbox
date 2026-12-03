@@ -1,5 +1,21 @@
 # Changes
 
+## 2026-12-02 — one College Credit Plus flag
+
+- `GOVERNMENT_STUDENT.HIGH_SCHOOL_IND` and `DUAL_ENROLL_IND` are replaced by
+  one `CCP_IND` (College Credit Plus, Ohio's dual-enrollment program). A
+  production warehouse keeps such a flag in an institution-defined table;
+  high-school status already comes from `STUDENT_CLASSIFICATION = 'HS'`.
+- IPEDS Part F reads high school from the classification and "within a
+  dual-enrollment program" from `CCP_IND`; the HEI SN special status `C`
+  comes from `CCP_IND`.
+- Check E12-04 is now "College Credit Plus students are high-school
+  students", and planted defect 3 is a CCP flag on a student not classified
+  high school. The Power BI export keeps its HighSchool and DualEnrolled
+  columns, now built from the classification and `CCP_IND`.
+- The database was rebuilt; every published count, file and check result is
+  unchanged.
+
 ## 2026-12-02 — census indicator on ENROLLMENT
 
 - `ENROLLMENT` gains `ENROLL_CENSUS_DATE1_IND`, which the ODS view carries
