@@ -18,3 +18,7 @@ Thumbs.db
 
 # Internal documentation shared by YSU (not ours to publish). Never commit.
 SourceData/
+
+# Build leftovers (fleet standard gitignore)
+*.tsbuildinfo
+vite.config.*.timestamp-*
