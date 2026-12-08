@@ -42,6 +42,8 @@ export default defineConfig({
         // The data files are network-first, so a rebuilt database reaches a
         // returning visitor on the first load; the cache is the offline copy.
         globPatterns: ["**/*.{js,css,html,png,svg,json}"],
+        // og-image.png is only for link previews (Facebook, LinkedIn); the app never shows it, so it is not precached.
+        globIgnores: ["**/og-image.png"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {

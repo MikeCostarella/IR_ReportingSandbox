@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-08 - link preview
+
+- `index.html` carries the link-preview tags (og:title, og:description, og:url, og:image, twitter:card),
+  so a link shared on Facebook, LinkedIn or a messaging app shows a title, a sentence and a picture.
+- `react-app/public/og-image.png` (1200x630) is drawn from the app's own data by
+  `tools/make-og-image.py`: headcount by term, undergraduate and graduate, with the table counts; the picture says the university is fictional. Re-run it when the data changes (needs Pillow).
+
 ## 2026-12-02 — one College Credit Plus flag
 
 - `GOVERNMENT_STUDENT.HIGH_SCHOOL_IND` and `DUAL_ENROLL_IND` are replaced by
