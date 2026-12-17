@@ -45,6 +45,8 @@ Created by Mike Costarella, Costarella Innovations, LLC.
   each process that reshapes it, the files produced, where they are sent, and
   the return path for rows held back by the edits. Each box links to the tab,
   table or script it stands for.
+- **Object Model** — what one row stands for in each table and view, and how
+  they join: counts, the key test, and each join written out and runnable.
 - **Hover explanations** — on every view, rest the pointer on a tab, tile, chart
   title, bar, table heading, survey variable or file field for a plain-English
   account of what it shows and how it is calculated. All of the text is in `react-app/src/data/hints.ts`.

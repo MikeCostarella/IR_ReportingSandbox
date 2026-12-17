@@ -10,6 +10,7 @@ import ValidationView, { useValidationCsv } from "./views/ValidationView";
 import DictionaryView, { useDictionaryCsv } from "./views/DictionaryView";
 import SqlView from "./views/SqlView";
 import FlowView from "./views/FlowView";
+import ObjectModelView from "./views/ObjectModelView";
 import { dataUrl, useData } from "./hooks/useData";
 import { downloadCsv, toCsv } from "./lib/csv";
 import { fmtInt } from "./lib/format";
@@ -67,7 +68,7 @@ export default function App() {
   const dictCsv = useDictionaryCsv();
 
   const exportCsv = useCallback(() => {
-    const pick = { dashboard: dashCsv, ipeds: ipedsCsv, hei: heiCsv, validation: valCsv, dictionary: dictCsv, sql: null, flow: null }[view];
+    const pick = { dashboard: dashCsv, ipeds: ipedsCsv, hei: heiCsv, validation: valCsv, dictionary: dictCsv, sql: null, flow: null, model: null }[view];
     if (!pick) return;
     downloadCsv(`IR_Sandbox_${view}.csv`, toCsv(pick.header, pick.rows));
   }, [view, dashCsv, ipedsCsv, heiCsv, valCsv, dictCsv]);
@@ -129,8 +130,9 @@ export default function App() {
         {view === "hei" && <HeiView tab={paramFromHash("tab")} nav={nav} />}
         {view === "validation" && <ValidationView show={paramFromHash("show")} nav={nav} onGo={go} />}
         {view === "dictionary" && <DictionaryView object={paramFromHash("object")} filter={paramFromHash("filter")} nav={nav} />}
-        {view === "sql" && <SqlView file={paramFromHash("file")} nav={nav} />}
+        {view === "sql" && <SqlView file={paramFromHash("file")} table={paramFromHash("table")} q={paramFromHash("q")} nav={nav} />}
         {view === "flow" && <FlowView onGo={go} />}
+        {view === "model" && <ObjectModelView onGo={go} />}
       </main>
 
       <HelpPane open={helpOpen} onClose={() => setHelpOpen(false)}><HelpContent /></HelpPane>

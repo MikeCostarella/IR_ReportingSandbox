@@ -9,9 +9,17 @@ import { fmtInt } from "../lib/format";
 
 const SHOWN = 500;
 
+/** The starter query named in the address: a table (#/view/sql?table=...) or a whole query (#/view/sql?q=...). */
+function starterFor(table?: string, q?: string): string | undefined {
+  // A whole query handed over by the Object Model tab. Read-only statements only.
+  if (q && /^\s*(select|with)\b/i.test(q)) return q;
+  // Only plain table and view names: the value comes from the URL.
+  return table && /^[A-Za-z0-9_]+$/.test(table) ? `SELECT *\nFROM ${table}\nLIMIT 100;` : undefined;
+}
+
 /** A query box over the in-memory database: presets, free SQL, a result grid. */
-function QueryBox({ db }: { db: SqlDatabase }) {
-  const [sql, setSql] = useState(SQL_PRESETS[0].sql);
+function QueryBox({ db, start, nav }: { db: SqlDatabase; start?: string; nav?: number }) {
+  const [sql, setSql] = useState(start ?? SQL_PRESETS[0].sql);
   const [out, setOut] = useState<{ result?: QueryResult; error?: string } | null>(null);
   const run = (text: string) => {
     try {
@@ -20,6 +28,15 @@ function QueryBox({ db }: { db: SqlDatabase }) {
       setOut({ error: e instanceof Error ? e.message : String(e) });
     }
   };
+  // Arriving with a query named in the address: put it in the box and run it,
+  // each time the link is followed.
+  useEffect(() => {
+    if (start) {
+      setSql(start);
+      run(start);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [start, nav]);
   const r = out?.result;
   return (
     <>
@@ -61,7 +78,7 @@ const BLURB: Record<string, string> = {
   "030_hei_views.sql": "HEI SN and SE field values per student per term, with the documented column layout in the header comment.",
 };
 
-export default function SqlView({ file: fileParam, nav }: { file?: string; nav?: number }) {
+export default function SqlView({ file: fileParam, table, q, nav }: { file?: string; table?: string; q?: string; nav?: number }) {
   const { data, error, loading } = useData<SqlCatalog>("sql.json");
   const [sel, setSel] = useState<string>(fileParam ?? "020_ipeds_e12_views.sql");
   // A deep link (#/view/sql?file=010_derive.sql) or a Data Flow box selects its script.
@@ -82,7 +99,7 @@ export default function SqlView({ file: fileParam, nav }: { file?: string; nav?:
         <section className="card dict-main">
           <h2 data-tip={DB_HINTS.runCard}>Run a query</h2>
           <WithDatabase what="Running queries">
-            {(db, version) => <QueryBox key={version} db={db} />}
+            {(db, version) => <QueryBox key={version} db={db} start={starterFor(table, q)} nav={nav} />}
           </WithDatabase>
         </section>
         <section className="card dict-main">

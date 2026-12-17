@@ -37,6 +37,7 @@ export const HINTS = {
     dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts, and the rows themselves once the database is loaded.",
     sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell. A query box runs your own SQL against the same data.",
     flow: "One diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent.",
+    model: "Object model: what one row stands for in each table and view (its grain), and which columns join one to another. Hover a box, a line or a table for the counts, the key test and the join, then browse or query it.",
   } satisfies Record<AppView, string>,
 
   tiles: {
@@ -718,3 +719,15 @@ GROUP BY sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD
 ORDER BY sc.ACADEMIC_PERIOD, cs.INSTRUCTION_METHOD;`,
   },
 ];
+
+export const MODEL_HINTS = {
+  model:
+    "The seven objects the database describes, and how one leads to the next. Each box shows the key column it adds, and how many there are in the sandbox. Hover a box or a line for more. \"1\" and \"many\" say how many rows on each side: one person has many student-terms. Three columns carry nearly every join: PERSON_UID (the person), ACADEMIC_PERIOD (the term code, such as 202530 for Fall 2025) and COURSE_REFERENCE_NUMBER (CRN, the section).",
+  grid:
+    "A grid of tables and views. Each column is one object at one grain, where grain means what a single row stands for. The top row is the tables the generator writes; the bottom row is the views the SQL scripts build on them. Anything in the same column joins on that column's key.",
+  notes: "Grain is what one row stands for. Most wrong numbers in reporting come from counting at the wrong grain, or from a join that quietly repeats rows.",
+  layers: {
+    tables: "Tables: stored rows, written by the generator in the shape of an ODS (Operational Data Store, the reporting copy of a student system). Each declares a primary key, the columns that identify one row.",
+    views: "Views: saved queries over the tables, written in the numbered SQL scripts. A view stores nothing and declares no key, so its grain has to be tested.",
+  } as Record<string, string>,
+};

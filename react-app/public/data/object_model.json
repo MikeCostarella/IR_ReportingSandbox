@@ -1,0 +1,1628 @@
+{
+ "built": "2026-12-17",
+ "shown": 19,
+ "inDatabase": 19,
+ "objects": [
+  {
+   "id": "person",
+   "name": "Person",
+   "key": "PERSON_UID",
+   "desc": "One row per person."
+  },
+  {
+   "id": "term",
+   "name": "Student in a term",
+   "key": "PERSON_UID + ACADEMIC_PERIOD",
+   "desc": "One row per student per term enrolled."
+  },
+  {
+   "id": "reg",
+   "name": "Registration",
+   "key": "PERSON_UID + ACADEMIC_PERIOD + COURSE_REFERENCE_NUMBER",
+   "desc": "One student in one section."
+  },
+  {
+   "id": "section",
+   "name": "Section",
+   "key": "ACADEMIC_PERIOD + COURSE_REFERENCE_NUMBER",
+   "desc": "One offering of a course in a term."
+  },
+  {
+   "id": "degree",
+   "name": "Degree awarded",
+   "key": "PERSON_UID + OUTCOME_NUMBER",
+   "desc": "One degree or certificate conferred on a person."
+  },
+  {
+   "id": "ref",
+   "name": "Reference",
+   "key": "one code",
+   "desc": "Lookup tables: one row per term, program or institution."
+  },
+  {
+   "id": "cells",
+   "name": "Survey cells",
+   "key": "the survey's own lines",
+   "desc": "Totals, not records: one row per cell of the IPEDS survey."
+  }
+ ],
+ "layers": [
+  {
+   "id": "tables",
+   "name": "Tables",
+   "desc": "The ODS-shaped tables the generator writes"
+  },
+  {
+   "id": "views",
+   "name": "Views",
+   "desc": "Built on the tables by the SQL scripts"
+  }
+ ],
+ "tables": [
+  {
+   "layer": "tables",
+   "object": "person",
+   "table": "PERSON_DETAIL",
+   "name": "PERSON_DETAIL",
+   "columns": 20,
+   "keys": [
+    "PERSON_UID"
+   ],
+   "note": "name, birth date, sex, race indicators, citizenship",
+   "preview": {
+    "state": "rows",
+    "total": 5636,
+    "ncols": 20,
+    "cols": [
+     "PERSON_UID",
+     "ID",
+     "LAST_NAME",
+     "FIRST_NAME",
+     "BIRTH_DATE",
+     "GENDER"
+    ],
+    "rows": [
+     [
+      "100001",
+      "M00100001",
+      "Thompson",
+      "Sophia",
+      "1998-05-10",
+      "F"
+     ],
+     [
+      "100002",
+      "M00100002",
+      "Thomas",
+      "Tyler",
+      "1999-09-13",
+      "M"
+     ],
+     [
+      "100003",
+      "M00100003",
+      "Lopez",
+      "Sophia",
+      "2001-06-20",
+      "F"
+     ],
+     [
+      "100004",
+      "M00100004",
+      "Wang",
+      "Samantha",
+      "2006-02-17",
+      "F"
+     ],
+     [
+      "100005",
+      "M00100005",
+      "Carter",
+      "Isabella",
+      "1999-03-23",
+      "F"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 5636,
+    "distinct": 5636,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "term",
+   "table": "ENROLLMENT",
+   "name": "ENROLLMENT",
+   "columns": 8,
+   "keys": [
+    "PERSON_UID",
+    "ACADEMIC_PERIOD"
+   ],
+   "note": "status, time status, credits, census indicator",
+   "preview": {
+    "state": "rows",
+    "total": 16528,
+    "ncols": 8,
+    "cols": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "ENROLLMENT_STATUS",
+     "ENROLLED_IND",
+     "CURRENT_TIME_STATUS",
+     "TOTAL_CREDITS"
+    ],
+    "rows": [
+     [
+      "100001",
+      "202430",
+      "EL",
+      "Y",
+      "PT",
+      "9.0"
+     ],
+     [
+      "100001",
+      "202510",
+      "EL",
+      "Y",
+      "PT",
+      "3.0"
+     ],
+     [
+      "100001",
+      "202520",
+      "EL",
+      "Y",
+      "PT",
+      "9.0"
+     ],
+     [
+      "100001",
+      "202530",
+      "EL",
+      "Y",
+      "FT",
+      "15.0"
+     ],
+     [
+      "100002",
+      "202530",
+      "EL",
+      "Y",
+      "FT",
+      "13.0"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 16528,
+    "distinct": 16528,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "term",
+   "table": "GOVERNMENT_STUDENT",
+   "name": "GOVERNMENT_STUDENT",
+   "columns": 33,
+   "keys": [
+    "PERSON_UID",
+    "ACADEMIC_PERIOD",
+    "PROGRAM_NUMBER"
+   ],
+   "note": "the reporting view: level, program, residency, GPA; one row per program",
+   "preview": {
+    "state": "rows",
+    "total": 16528,
+    "ncols": 33,
+    "cols": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "PROGRAM_NUMBER",
+     "PRIMARY_PROGRAM_IND",
+     "STUDENT_LEVEL",
+     "STUDENT_CLASSIFICATION"
+    ],
+    "rows": [
+     [
+      "100001",
+      "202430",
+      "1",
+      "Y",
+      "UG",
+      "SR"
+     ],
+     [
+      "100001",
+      "202510",
+      "1",
+      "Y",
+      "UG",
+      "SR"
+     ],
+     [
+      "100001",
+      "202520",
+      "1",
+      "Y",
+      "UG",
+      "SR"
+     ],
+     [
+      "100001",
+      "202530",
+      "1",
+      "Y",
+      "UG",
+      "SR"
+     ],
+     [
+      "100002",
+      "202530",
+      "1",
+      "Y",
+      "UG",
+      "FR"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 16528,
+    "distinct": 16528,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "reg",
+   "table": "STUDENT_COURSE",
+   "name": "STUDENT_COURSE",
+   "columns": 7,
+   "keys": [
+    "PERSON_UID",
+    "ACADEMIC_PERIOD",
+    "COURSE_REFERENCE_NUMBER"
+   ],
+   "note": "registration status, credits, final grade",
+   "preview": {
+    "state": "rows",
+    "total": 67053,
+    "ncols": 7,
+    "cols": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "COURSE_REFERENCE_NUMBER",
+     "REGISTRATION_STATUS",
+     "COURSE_CREDITS",
+     "FINAL_GRADE"
+    ],
+    "rows": [
+     [
+      "100001",
+      "202430",
+      "10065",
+      "RE",
+      "3.0",
+      "B"
+     ],
+     [
+      "100001",
+      "202430",
+      "10060",
+      "RE",
+      "3.0",
+      "C"
+     ],
+     [
+      "100001",
+      "202430",
+      "10062",
+      "RE",
+      "3.0",
+      "C"
+     ],
+     [
+      "100001",
+      "202510",
+      "10217",
+      "RE",
+      "3.0",
+      "C"
+     ],
+     [
+      "100001",
+      "202520",
+      "10345",
+      "RE",
+      "3.0",
+      "D"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 67053,
+    "distinct": 67053,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "section",
+   "table": "COURSE_SECTION",
+   "name": "COURSE_SECTION",
+   "columns": 10,
+   "keys": [
+    "ACADEMIC_PERIOD",
+    "COURSE_REFERENCE_NUMBER"
+   ],
+   "note": "subject, number, level, credits, instruction method",
+   "preview": {
+    "state": "rows",
+    "total": 707,
+    "ncols": 10,
+    "cols": [
+     "ACADEMIC_PERIOD",
+     "COURSE_REFERENCE_NUMBER",
+     "SUBJECT",
+     "COURSE_NUMBER",
+     "COURSE_TITLE",
+     "COURSE_LEVEL"
+    ],
+    "rows": [
+     [
+      "202430",
+      "10001",
+      "CSIS",
+      "1510",
+      "CSIS 1510",
+      "UG"
+     ],
+     [
+      "202430",
+      "10002",
+      "CSIS",
+      "1510",
+      "CSIS 1510",
+      "UG"
+     ],
+     [
+      "202430",
+      "10003",
+      "CSIS",
+      "1510",
+      "CSIS 1510",
+      "UG"
+     ],
+     [
+      "202430",
+      "10004",
+      "CSIS",
+      "1520",
+      "CSIS 1520",
+      "UG"
+     ],
+     [
+      "202430",
+      "10005",
+      "CSIS",
+      "1520",
+      "CSIS 1520",
+      "UG"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 707,
+    "distinct": 707,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "degree",
+   "table": "ACADEMIC_OUTCOME",
+   "name": "ACADEMIC_OUTCOME",
+   "columns": 9,
+   "keys": [
+    "PERSON_UID",
+    "OUTCOME_NUMBER"
+   ],
+   "note": "program, degree, award category, graduation date",
+   "preview": {
+    "state": "rows",
+    "total": 594,
+    "ncols": 9,
+    "cols": [
+     "PERSON_UID",
+     "OUTCOME_NUMBER",
+     "ACADEMIC_PERIOD",
+     "OUTCOME_GRADUATION_DATE",
+     "STATUS",
+     "PROGRAM"
+    ],
+    "rows": [
+     [
+      "100001",
+      "1",
+      "202530",
+      "2025-12-12",
+      "AW",
+      "BSBA-ACCT"
+     ],
+     [
+      "100004",
+      "1",
+      "202510",
+      "2025-05-09",
+      "AW",
+      "BS-CSIS"
+     ],
+     [
+      "100021",
+      "1",
+      "202610",
+      "2026-05-08",
+      "AW",
+      "AAS-RESP"
+     ],
+     [
+      "100023",
+      "1",
+      "202610",
+      "2026-05-08",
+      "AW",
+      "BSBA-MGMT"
+     ],
+     [
+      "100035",
+      "1",
+      "202610",
+      "2026-05-08",
+      "AW",
+      "BS-BIOL"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 594,
+    "distinct": 594,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "ref",
+   "table": "ACADEMIC_PERIOD",
+   "name": "ACADEMIC_PERIOD",
+   "columns": 8,
+   "keys": [
+    "ACADEMIC_PERIOD"
+   ],
+   "note": "term codes, dates, the 12-month window flag",
+   "preview": {
+    "state": "rows",
+    "total": 5,
+    "ncols": 8,
+    "cols": [
+     "ACADEMIC_PERIOD",
+     "ACADEMIC_PERIOD_DESC",
+     "ACADEMIC_YEAR",
+     "HEI_YEAR",
+     "HEI_TERM",
+     "START_DATE"
+    ],
+    "rows": [
+     [
+      "202430",
+      "Fall 2024",
+      "2425",
+      "2024",
+      "AU",
+      "2024-08-26"
+     ],
+     [
+      "202510",
+      "Spring 2025",
+      "2425",
+      "2025",
+      "SP",
+      "2025-01-13"
+     ],
+     [
+      "202520",
+      "Summer 2025",
+      "2526",
+      "2025",
+      "SM",
+      "2025-06-02"
+     ],
+     [
+      "202530",
+      "Fall 2025",
+      "2526",
+      "2025",
+      "AU",
+      "2025-08-25"
+     ],
+     [
+      "202610",
+      "Spring 2026",
+      "2526",
+      "2026",
+      "SP",
+      "2026-01-12"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 5,
+    "distinct": 5,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "ref",
+   "table": "CENSUS_SNAPSHOT",
+   "name": "CENSUS_SNAPSHOT",
+   "columns": 5,
+   "keys": [
+    "ACADEMIC_PERIOD"
+   ],
+   "note": "census date per term, and whether it is frozen",
+   "preview": {
+    "state": "rows",
+    "total": 5,
+    "ncols": 5,
+    "cols": [
+     "ACADEMIC_PERIOD",
+     "CENSUS_DATE",
+     "FROZEN_IND",
+     "FROZEN_AT",
+     "FROZEN_BY"
+    ],
+    "rows": [
+     [
+      "202430",
+      "2024-09-09",
+      "Y",
+      "2024-09-09T17:00:00",
+      "ir_batch"
+     ],
+     [
+      "202510",
+      "2025-01-27",
+      "Y",
+      "2025-01-27T17:00:00",
+      "ir_batch"
+     ],
+     [
+      "202520",
+      "2025-06-09",
+      "Y",
+      "2025-06-09T17:00:00",
+      "ir_batch"
+     ],
+     [
+      "202530",
+      "2025-09-08",
+      "Y",
+      "2025-09-08T17:00:00",
+      "ir_batch"
+     ],
+     [
+      "202610",
+      "2026-01-26",
+      "N",
+      null,
+      null
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 5,
+    "distinct": 5,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "ref",
+   "table": "PROGRAM",
+   "name": "PROGRAM",
+   "columns": 13,
+   "keys": [
+    "PROGRAM"
+   ],
+   "note": "degree, college, major, CIP and HEI codes",
+   "preview": {
+    "state": "rows",
+    "total": 23,
+    "ncols": 13,
+    "cols": [
+     "PROGRAM",
+     "PROGRAM_DESC",
+     "STUDENT_LEVEL",
+     "DEGREE",
+     "COLLEGE",
+     "COLLEGE_DESC"
+    ],
+    "rows": [
+     [
+      "BS-CSIS",
+      "BS Computer Science & I...",
+      "UG",
+      "BS",
+      "ST",
+      "College of STEM"
+     ],
+     [
+      "BS-MECH",
+      "BS Mechanical Engineeri...",
+      "UG",
+      "BS",
+      "ST",
+      "College of STEM"
+     ],
+     [
+      "BS-BIOL",
+      "BS Biology",
+      "UG",
+      "BS",
+      "ST",
+      "College of STEM"
+     ],
+     [
+      "BS-MATH",
+      "BS Mathematics",
+      "UG",
+      "BS",
+      "ST",
+      "College of STEM"
+     ],
+     [
+      "BSBA-ACCT",
+      "BSBA Accounting",
+      "UG",
+      "BSBA",
+      "BU",
+      "College of Business"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 23,
+    "distinct": 23,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "ref",
+   "table": "INSTITUTION",
+   "name": "INSTITUTION",
+   "columns": 6,
+   "keys": [
+    "UNITID"
+   ],
+   "note": "the reporting institution's identifiers",
+   "preview": {
+    "state": "rows",
+    "total": 1,
+    "ncols": 6,
+    "cols": [
+     "UNITID",
+     "HEI_INSTITUTION",
+     "HEI_CAMPUS",
+     "NAME",
+     "CITY",
+     "STATE_PROVINCE"
+    ],
+    "rows": [
+     [
+      "999999",
+      "MVSU",
+      "MVSU",
+      "Mahoning Valley State U...",
+      "Youngstown",
+      "OH"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 1,
+    "distinct": 1,
+    "declared": true
+   }
+  },
+  {
+   "layer": "tables",
+   "object": "ref",
+   "table": "DATA_DEFECT",
+   "name": "DATA_DEFECT",
+   "columns": 6,
+   "keys": [
+    "DEFECT_ID"
+   ],
+   "note": "sandbox only: the defects planted to test the edit checks",
+   "preview": {
+    "state": "rows",
+    "total": 7,
+    "ncols": 6,
+    "cols": [
+     "DEFECT_ID",
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "KIND",
+     "DESCRIPTION",
+     "EXPECTED_CATCH"
+    ],
+    "rows": [
+     [
+      "1",
+      "103024",
+      "202530",
+      "ipeds-race",
+      "PRIM_ETHNICITY_CATEGORY...",
+      "IPEDS E12 edit: race/et..."
+     ],
+     [
+      "2",
+      "105484",
+      "202530",
+      "ipeds-race",
+      "PRIM_ETHNICITY_CATEGORY...",
+      "IPEDS E12 edit: race/et..."
+     ],
+     [
+      "3",
+      "102954",
+      "202530",
+      "ipeds-dual",
+      "CCP_IND = Y while STUDE...",
+      "IPEDS E12 Part F edit: ..."
+     ],
+     [
+      "4",
+      "100187",
+      "202530",
+      "hei-gpa",
+      "Cumulative GPA quality ...",
+      "HEI SN edit: quality po..."
+     ],
+     [
+      "5",
+      "102202",
+      "202530",
+      "hei-gpa",
+      "Cumulative GPA quality ...",
+      "HEI SN edit: quality po..."
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 7,
+    "distinct": 7,
+    "declared": true
+   }
+  },
+  {
+   "layer": "views",
+   "object": "person",
+   "table": "v_e12_student",
+   "name": "v_e12_student",
+   "columns": 19,
+   "keys": [
+    "PERSON_UID"
+   ],
+   "note": "one row per unduplicated student for the 12-month year",
+   "preview": {
+    "state": "rows",
+    "total": 4647,
+    "ncols": 19,
+    "cols": [
+     "PERSON_UID",
+     "STUDENT_ID",
+     "UNITID",
+     "STUDENT_LEVEL",
+     "IS_FULL_TIME",
+     "IS_FIRST_TIME"
+    ],
+    "rows": [
+     [
+      "100001",
+      "M00100001",
+      "999999",
+      "Undergraduate",
+      "0",
+      "0"
+     ],
+     [
+      "100002",
+      "M00100002",
+      "999999",
+      "Undergraduate",
+      "1",
+      "1"
+     ],
+     [
+      "100003",
+      "M00100003",
+      "999999",
+      "Undergraduate",
+      "0",
+      "0"
+     ],
+     [
+      "100008",
+      "M00100008",
+      "999999",
+      "Undergraduate",
+      "1",
+      "0"
+     ],
+     [
+      "100009",
+      "M00100009",
+      "999999",
+      "Undergraduate",
+      "1",
+      "0"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 4647,
+    "distinct": 4647,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "term",
+   "table": "v_hei_sn",
+   "name": "v_hei_sn",
+   "columns": 18,
+   "keys": [
+    "PERSON_UID",
+    "ACADEMIC_PERIOD"
+   ],
+   "note": "Ohio Student Enrollment (SN) fields",
+   "preview": {
+    "state": "rows",
+    "total": 16528,
+    "ncols": 18,
+    "cols": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "HEI_YEAR",
+     "HEI_TERM",
+     "CAMPUS",
+     "STUDENT_IDENTIFIER"
+    ],
+    "rows": [
+     [
+      "100001",
+      "202430",
+      "2024",
+      "AU",
+      "MVSU",
+      "M00100001"
+     ],
+     [
+      "100001",
+      "202510",
+      "2025",
+      "SP",
+      "MVSU",
+      "M00100001"
+     ],
+     [
+      "100001",
+      "202520",
+      "2025",
+      "SM",
+      "MVSU",
+      "M00100001"
+     ],
+     [
+      "100001",
+      "202530",
+      "2025",
+      "AU",
+      "MVSU",
+      "M00100001"
+     ],
+     [
+      "100002",
+      "202530",
+      "2025",
+      "AU",
+      "MVSU",
+      "M00100002"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 16528,
+    "distinct": 16528,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "term",
+   "table": "v_hei_se",
+   "name": "v_hei_se",
+   "columns": 23,
+   "keys": [
+    "PERSON_UID",
+    "ACADEMIC_PERIOD"
+   ],
+   "note": "Ohio Student Entrance (SE) fields",
+   "preview": {
+    "state": "rows",
+    "total": 16528,
+    "ncols": 23,
+    "cols": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD",
+     "HEI_YEAR",
+     "HEI_TERM",
+     "STUDENT_IDENTIFIER",
+     "INSTITUTION_ASSIGNED_ID_SWITCH"
+    ],
+    "rows": [
+     [
+      "100001",
+      "202430",
+      "2024",
+      "AU",
+      "M00100001",
+      "Y"
+     ],
+     [
+      "100001",
+      "202510",
+      "2025",
+      "SP",
+      "M00100001",
+      "Y"
+     ],
+     [
+      "100001",
+      "202520",
+      "2025",
+      "SM",
+      "M00100001",
+      "Y"
+     ],
+     [
+      "100001",
+      "202530",
+      "2025",
+      "AU",
+      "M00100001",
+      "Y"
+     ],
+     [
+      "100002",
+      "202530",
+      "2025",
+      "AU",
+      "M00100002",
+      "Y"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 16528,
+    "distinct": 16528,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "cells",
+   "table": "v_e12_partA",
+   "name": "v_e12_partA",
+   "columns": 7,
+   "keys": [
+    "LINE",
+    "RACE",
+    "SEX"
+   ],
+   "note": "headcount by line, race/ethnicity and sex",
+   "preview": {
+    "state": "rows",
+    "total": 141,
+    "ncols": 7,
+    "cols": [
+     "LINE",
+     "RACE",
+     "SEX",
+     "UNITID",
+     "SURVSECT",
+     "PART"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "1",
+      "999999",
+      "E1D",
+      "A"
+     ],
+     [
+      "1",
+      "1",
+      "2",
+      "999999",
+      "E1D",
+      "A"
+     ],
+     [
+      "1",
+      "2",
+      "1",
+      "999999",
+      "E1D",
+      "A"
+     ],
+     [
+      "1",
+      "2",
+      "2",
+      "999999",
+      "E1D",
+      "A"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "999999",
+      "E1D",
+      "A"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 141,
+    "distinct": 141,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "cells",
+   "table": "v_e12_partB",
+   "name": "v_e12_partB",
+   "columns": 7,
+   "keys": [
+    "UNITID"
+   ],
+   "note": "instructional activity: credit hours, doctoral FTE",
+   "preview": {
+    "state": "rows",
+    "total": 1,
+    "ncols": 7,
+    "cols": [
+     "UNITID",
+     "SURVSECT",
+     "PART",
+     "CREDHRSU",
+     "CONTHRS",
+     "CREDHRSG"
+    ],
+    "rows": [
+     [
+      "999999",
+      "E1D",
+      "B",
+      "95017",
+      "0",
+      "7958"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 1,
+    "distinct": 1,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "cells",
+   "table": "v_e12_partC",
+   "name": "v_e12_partC",
+   "columns": 6,
+   "keys": [
+    "LINE"
+   ],
+   "note": "distance-education counts",
+   "preview": {
+    "state": "rows",
+    "total": 3,
+    "ncols": 6,
+    "cols": [
+     "LINE",
+     "UNITID",
+     "SURVSECT",
+     "PART",
+     "ENROLL_EXCLUSIVE",
+     "ENROLL_SOME"
+    ],
+    "rows": [
+     [
+      "1",
+      "999999",
+      "E1D",
+      "C",
+      "37",
+      "2923"
+     ],
+     [
+      "2",
+      "999999",
+      "E1D",
+      "C",
+      "32",
+      "210"
+     ],
+     [
+      "3",
+      "999999",
+      "E1D",
+      "C",
+      "39",
+      "479"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 3,
+    "distinct": 3,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "cells",
+   "table": "v_e12_partD",
+   "name": "v_e12_partD",
+   "columns": 5,
+   "keys": [
+    "UNITID"
+   ],
+   "note": "students of unknown sex",
+   "preview": {
+    "state": "rows",
+    "total": 1,
+    "ncols": 5,
+    "cols": [
+     "UNITID",
+     "SURVSECT",
+     "PART",
+     "FYSEXUG",
+     "FYSEXG"
+    ],
+    "rows": [
+     [
+      "999999",
+      "E1D",
+      "D",
+      "54",
+      "7"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 1,
+    "distinct": 1,
+    "declared": false
+   }
+  },
+  {
+   "layer": "views",
+   "object": "cells",
+   "table": "v_e12_partE",
+   "name": "v_e12_partE",
+   "columns": 6,
+   "keys": [
+    "RACE",
+    "SEX"
+   ],
+   "note": "high-school students by race/ethnicity and sex",
+   "preview": {
+    "state": "rows",
+    "total": 15,
+    "ncols": 6,
+    "cols": [
+     "RACE",
+     "SEX",
+     "UNITID",
+     "SURVSECT",
+     "PART",
+     "COUNT"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "999999",
+      "E1D",
+      "E",
+      "1"
+     ],
+     [
+      "1",
+      "2",
+      "999999",
+      "E1D",
+      "E",
+      "6"
+     ],
+     [
+      "2",
+      "1",
+      "999999",
+      "E1D",
+      "E",
+      "12"
+     ],
+     [
+      "2",
+      "2",
+      "999999",
+      "E1D",
+      "E",
+      "9"
+     ],
+     [
+      "3",
+      "2",
+      "999999",
+      "E1D",
+      "E",
+      "2"
+     ]
+    ]
+   },
+   "key": {
+    "state": "unique",
+    "rows": 15,
+    "distinct": 15,
+    "declared": false
+   }
+  }
+ ],
+ "diagram": {
+  "viewBox": "0 0 1310 222",
+  "boxes": [
+   {
+    "id": "person",
+    "title": "Person",
+    "sub": "PERSON_UID",
+    "x": 20,
+    "y": 20,
+    "w": 190,
+    "h": 54,
+    "gridObject": "person",
+    "noun": "person",
+    "nouns": "people",
+    "countedIn": "PERSON_DETAIL",
+    "key": "PERSON_UID",
+    "desc": "One row per person.",
+    "count": 5636,
+    "tables": [
+     "PERSON_DETAIL",
+     "v_e12_student"
+    ]
+   },
+   {
+    "id": "term",
+    "title": "Student in a term",
+    "sub": "+ ACADEMIC_PERIOD",
+    "x": 295,
+    "y": 20,
+    "w": 190,
+    "h": 54,
+    "gridObject": "term",
+    "noun": "student-term",
+    "nouns": "student-terms",
+    "countedIn": "ENROLLMENT",
+    "key": "PERSON_UID + ACADEMIC_PERIOD",
+    "desc": "One row per student per term enrolled.",
+    "count": 16528,
+    "tables": [
+     "ENROLLMENT",
+     "GOVERNMENT_STUDENT",
+     "v_hei_sn",
+     "v_hei_se"
+    ]
+   },
+   {
+    "id": "reg",
+    "title": "Registration",
+    "sub": "+ CRN",
+    "x": 570,
+    "y": 20,
+    "w": 190,
+    "h": 54,
+    "gridObject": "reg",
+    "noun": "registration",
+    "nouns": "registrations",
+    "countedIn": "STUDENT_COURSE",
+    "key": "PERSON_UID + ACADEMIC_PERIOD + COURSE_REFERENCE_NUMBER",
+    "desc": "One student in one section.",
+    "count": 67053,
+    "tables": [
+     "STUDENT_COURSE"
+    ]
+   },
+   {
+    "id": "section",
+    "title": "Section",
+    "sub": "ACADEMIC_PERIOD + CRN",
+    "x": 845,
+    "y": 20,
+    "w": 190,
+    "h": 54,
+    "gridObject": "section",
+    "noun": "section",
+    "nouns": "sections",
+    "countedIn": "COURSE_SECTION",
+    "key": "ACADEMIC_PERIOD + COURSE_REFERENCE_NUMBER",
+    "desc": "One offering of a course in a term.",
+    "count": 707,
+    "tables": [
+     "COURSE_SECTION"
+    ]
+   },
+   {
+    "id": "period",
+    "title": "Term",
+    "sub": "ACADEMIC_PERIOD",
+    "x": 1120,
+    "y": 20,
+    "w": 190,
+    "h": 54,
+    "gridObject": "period",
+    "noun": "term",
+    "nouns": "terms",
+    "countedIn": "ACADEMIC_PERIOD",
+    "key": "ACADEMIC_PERIOD",
+    "desc": "One row per term, with its dates and census date.",
+    "count": 5,
+    "tables": [
+     "ACADEMIC_PERIOD",
+     "CENSUS_SNAPSHOT"
+    ]
+   },
+   {
+    "id": "degree",
+    "title": "Degree awarded",
+    "sub": "+ OUTCOME_NUMBER",
+    "x": 20,
+    "y": 140,
+    "w": 190,
+    "h": 54,
+    "gridObject": "degree",
+    "noun": "degree",
+    "nouns": "degrees",
+    "countedIn": "ACADEMIC_OUTCOME",
+    "key": "PERSON_UID + OUTCOME_NUMBER",
+    "desc": "One degree or certificate conferred on a person.",
+    "count": 594,
+    "tables": [
+     "ACADEMIC_OUTCOME"
+    ]
+   },
+   {
+    "id": "program",
+    "title": "Program",
+    "sub": "PROGRAM",
+    "x": 295,
+    "y": 140,
+    "w": 190,
+    "h": 54,
+    "gridObject": "program",
+    "noun": "program",
+    "nouns": "programs",
+    "countedIn": "PROGRAM",
+    "key": "PROGRAM",
+    "desc": "The curriculum a student is enrolled in: degree, college and major.",
+    "count": 23,
+    "tables": [
+     "PROGRAM"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "id": "person-term",
+    "parent": "person",
+    "child": "term",
+    "on": [
+     "PERSON_UID"
+    ],
+    "parentTable": "PERSON_DETAIL",
+    "childTable": "ENROLLMENT",
+    "sql": "SELECT p.PERSON_UID, p.LAST_NAME, p.FIRST_NAME, c.ACADEMIC_PERIOD, c.CURRENT_TIME_STATUS, c.TOTAL_CREDITS\nFROM PERSON_DETAIL p\nJOIN ENROLLMENT c\n  ON c.PERSON_UID = p.PERSON_UID\nORDER BY p.PERSON_UID, c.ACADEMIC_PERIOD\nLIMIT 100;",
+    "stats": {
+     "parents": 5636,
+     "withChildren": 5636,
+     "childRows": 16528,
+     "avg": 2.9,
+     "min": 1,
+     "max": 5,
+     "orphans": 0
+    },
+    "orient": "h",
+    "x1": 210,
+    "x2": 295,
+    "y": 47,
+    "start": "1",
+    "end": "many"
+   },
+   {
+    "id": "term-reg",
+    "parent": "term",
+    "child": "reg",
+    "on": [
+     "PERSON_UID",
+     "ACADEMIC_PERIOD"
+    ],
+    "parentTable": "ENROLLMENT",
+    "childTable": "STUDENT_COURSE",
+    "sql": "SELECT p.PERSON_UID, p.ACADEMIC_PERIOD, p.TOTAL_CREDITS, c.COURSE_REFERENCE_NUMBER, c.REGISTRATION_STATUS, c.COURSE_CREDITS, c.FINAL_GRADE\nFROM ENROLLMENT p\nJOIN STUDENT_COURSE c\n  ON c.PERSON_UID = p.PERSON_UID\n AND c.ACADEMIC_PERIOD = p.ACADEMIC_PERIOD\nORDER BY p.PERSON_UID, p.ACADEMIC_PERIOD, c.COURSE_REFERENCE_NUMBER\nLIMIT 100;",
+    "stats": {
+     "parents": 16528,
+     "withChildren": 16528,
+     "childRows": 67053,
+     "avg": 4.1,
+     "min": 1,
+     "max": 6,
+     "orphans": 0
+    },
+    "orient": "h",
+    "x1": 485,
+    "x2": 570,
+    "y": 47,
+    "start": "1",
+    "end": "many"
+   },
+   {
+    "id": "section-reg",
+    "parent": "section",
+    "child": "reg",
+    "on": [
+     "ACADEMIC_PERIOD",
+     "COURSE_REFERENCE_NUMBER"
+    ],
+    "parentTable": "COURSE_SECTION",
+    "childTable": "STUDENT_COURSE",
+    "sql": "SELECT p.ACADEMIC_PERIOD, p.COURSE_REFERENCE_NUMBER, p.SUBJECT, p.COURSE_NUMBER, c.PERSON_UID, c.REGISTRATION_STATUS, c.FINAL_GRADE\nFROM COURSE_SECTION p\nJOIN STUDENT_COURSE c\n  ON c.ACADEMIC_PERIOD = p.ACADEMIC_PERIOD\n AND c.COURSE_REFERENCE_NUMBER = p.COURSE_REFERENCE_NUMBER\nORDER BY p.ACADEMIC_PERIOD, p.COURSE_REFERENCE_NUMBER, c.PERSON_UID\nLIMIT 100;",
+    "stats": {
+     "parents": 707,
+     "withChildren": 707,
+     "childRows": 67053,
+     "avg": 94.8,
+     "min": 10,
+     "max": 288,
+     "orphans": 0
+    },
+    "orient": "h",
+    "x1": 760,
+    "x2": 845,
+    "y": 47,
+    "start": "many",
+    "end": "1"
+   },
+   {
+    "id": "period-section",
+    "parent": "period",
+    "child": "section",
+    "on": [
+     "ACADEMIC_PERIOD"
+    ],
+    "parentTable": "ACADEMIC_PERIOD",
+    "childTable": "COURSE_SECTION",
+    "sql": "SELECT p.ACADEMIC_PERIOD, p.ACADEMIC_PERIOD_DESC, c.COURSE_REFERENCE_NUMBER, c.SUBJECT, c.COURSE_NUMBER, c.COURSE_TITLE\nFROM ACADEMIC_PERIOD p\nJOIN COURSE_SECTION c\n  ON c.ACADEMIC_PERIOD = p.ACADEMIC_PERIOD\nORDER BY p.ACADEMIC_PERIOD, c.COURSE_REFERENCE_NUMBER\nLIMIT 100;",
+    "stats": {
+     "parents": 5,
+     "withChildren": 5,
+     "childRows": 707,
+     "avg": 141.4,
+     "min": 75,
+     "max": 158,
+     "orphans": 0
+    },
+    "orient": "h",
+    "x1": 1035,
+    "x2": 1120,
+    "y": 47,
+    "start": "many",
+    "end": "1"
+   },
+   {
+    "id": "person-degree",
+    "parent": "person",
+    "child": "degree",
+    "on": [
+     "PERSON_UID"
+    ],
+    "parentTable": "PERSON_DETAIL",
+    "childTable": "ACADEMIC_OUTCOME",
+    "sql": "SELECT p.PERSON_UID, p.LAST_NAME, c.OUTCOME_NUMBER, c.DEGREE, c.PROGRAM, c.OUTCOME_GRADUATION_DATE\nFROM PERSON_DETAIL p\nJOIN ACADEMIC_OUTCOME c\n  ON c.PERSON_UID = p.PERSON_UID\nORDER BY p.PERSON_UID, c.OUTCOME_NUMBER\nLIMIT 100;",
+    "stats": {
+     "parents": 5636,
+     "withChildren": 594,
+     "childRows": 594,
+     "avg": 1.0,
+     "min": 1,
+     "max": 1,
+     "orphans": 0
+    },
+    "orient": "v",
+    "x": 115.0,
+    "y1": 74,
+    "y2": 140,
+    "start": "1",
+    "end": "many"
+   },
+   {
+    "id": "program-term",
+    "parent": "program",
+    "child": "term",
+    "on": [
+     "PROGRAM"
+    ],
+    "parentTable": "PROGRAM",
+    "childTable": "GOVERNMENT_STUDENT",
+    "sql": "SELECT p.PROGRAM, p.PROGRAM_DESC, c.PERSON_UID, c.ACADEMIC_PERIOD, c.STUDENT_LEVEL\nFROM PROGRAM p\nJOIN GOVERNMENT_STUDENT c\n  ON c.PROGRAM = p.PROGRAM\nORDER BY p.PROGRAM, c.PERSON_UID\nLIMIT 100;",
+    "stats": {
+     "parents": 23,
+     "withChildren": 23,
+     "childRows": 16528,
+     "avg": 718.6,
+     "min": 108,
+     "max": 1678,
+     "orphans": 0
+    },
+    "orient": "v",
+    "x": 390.0,
+    "y1": 74,
+    "y2": 140,
+    "start": "many",
+    "end": "1"
+   }
+  ]
+ },
+ "modelNoteHtml": "<p>Each box shows the key column it adds to the box it hangs from. Three columns carry nearly every join: <code>PERSON_UID</code> (the person), <code>ACADEMIC_PERIOD</code> (the term code, such as 202530 for Fall 2025) and <code>COURSE_REFERENCE_NUMBER</code> (CRN, the section). A person has many student-terms; a student-term has many registrations; a section has many registrations; a term has many sections; a program has many student-terms.</p>",
+ "notesHtml": "<ul>\n<li><b>The grain decides the count.</b> Headcount is counted at the student-in-a-term grain, credit hours at the registration grain, degrees at the degree grain. Joining down a \"many\" line before counting is the usual way a headcount comes out too high.</li>\n<li><b>The tables declare their keys; the views cannot.</b> A table's primary key is enforced by the database. A view has no key, so its grain is a claim, and the test on this tab (rows against distinct keys) is how to check it. On a real reporting system, where most of what you query is a view, that test comes first.</li>\n<li><b><code>GOVERNMENT_STUDENT</code> is keyed one row per program,</b> so a student with two programs in a term would have two rows. Every student in this data has one, but the queries still filter on <code>PRIMARY_PROGRAM_IND = 'Y'</code>, which is what keeps a count at one row per student per term.</li>\n<li><b>The survey views change grain on purpose.</b> <code>v_e12_student</code> collapses a student's term rows into one row for the 12-month year; the <code>v_e12_part</code> views then count those students into survey cells, which are totals and join to nothing.</li>\n</ul>"
+}

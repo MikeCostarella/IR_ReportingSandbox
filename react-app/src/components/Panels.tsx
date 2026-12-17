@@ -39,6 +39,7 @@ export function HelpContent() {
       </p>
       <h3>The tabs</h3>
       <p><b>Data Flow</b> — one diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent. Click a box to open what it stands for.</p>
+      <p><b>Object Model</b> — what one row stands for in each table and view, and how they join. Hover a box or a line for the counts, the key test and the join written out; hover a table for its first rows.</p>
       <p><b>Dashboard</b> — census headcount, FTE, mix by college, population, residency, distance education, retention.</p>
       <p><b>IPEDS E12</b> — the 12-Month Enrollment survey built from the ODS: each Part's cells, the line definitions, and the key-value upload file exactly as IPEDS takes it.</p>
       <p><b>HEI</b> — the Ohio Student Enrollment (SN) fixed-width file with its header record and 59-column layout, the Student Entrance (SE) file, and the records the edits held back.</p>

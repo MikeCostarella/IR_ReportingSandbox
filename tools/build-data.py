@@ -13,6 +13,8 @@ Steps, in order (each is its own numbered script and can be run alone):
   (this script)           dashboard.json, dictionary.json, sql.json, then
                           copies everything the app serves into
                           react-app/public/data/
+  07_build_object_model.py  object_model.json for the Object Model tab
+                          (run last, by this script)
 
 The app reads only JSON and the generated text files; the SQLite database
 stays in tools/out (it is 9 MB, above the PWA precache budget).
@@ -205,6 +207,7 @@ def main() -> int:
     with open(os.path.join(PUBLIC, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1)
     print(f"staged {len(served) + 2} files into {PUBLIC}")
+    load("07_build_object_model.py").main()
     return 0
 
 

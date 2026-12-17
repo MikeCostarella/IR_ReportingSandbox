@@ -111,3 +111,39 @@ export interface Dictionary {
 }
 
 export interface SqlCatalog { files: { name: string; text: string }[] }
+
+/** object_model.json: the Object Model tab. Written by tools/07_build_object_model.py. */
+export interface ObjectModelTable {
+  layer: string; object: string; table: string; name: string; columns: number; keys: string[]; note: string;
+  preview: { state: "rows" | "empty"; total: number; ncols: number; cols: string[]; rows: (string | null)[][] };
+  /** Do the key columns identify one row? Rows against distinct keys, in the generated data. */
+  key: { state: "unique" | "duplicates" | "empty"; rows: number; distinct: number; declared: boolean };
+}
+
+/** One box of the diagram: an object at one grain. */
+export interface ObjectModelBox {
+  id: string; title: string; sub: string; x: number; y: number; w: number; h: number;
+  gridObject: string; noun: string; nouns: string; countedIn: string; key: string; desc: string;
+  /** Distinct keys in the table it is counted in. */
+  count: number | null;
+  /** Full names of the grid's tables at this grain. */
+  tables: string[];
+}
+
+/** One line of the diagram: one of `parent` has many of `child`. */
+export interface ObjectModelLink {
+  id: string; parent: string; child: string; on: string[]; parentTable: string; childTable: string; sql: string;
+  stats: { parents: number; withChildren: number; childRows: number; avg: number | null; min: number; max: number; orphans: number } | null;
+  orient: "h" | "v"; start: string; end: string;
+  x1?: number; x2?: number; y?: number; x?: number; y1?: number; y2?: number;
+}
+
+/** object_model.json, written by tools/06_build_object_model.py. */
+export interface ObjectModel {
+  built: string; shown: number; inDatabase: number;
+  objects: { id: string; name: string; key: string; desc: string }[];
+  layers: { id: string; name: string; desc: string }[];
+  tables: ObjectModelTable[];
+  diagram: { viewBox: string; boxes: ObjectModelBox[]; links: ObjectModelLink[] };
+  modelNoteHtml: string; notesHtml: string;
+}
