@@ -16,7 +16,7 @@ import type { ObjectModel, ObjectModelBox, ObjectModelTable } from "../types/dat
  */
 
 /** One table: its name, column count, key columns, and the hover preview. */
-function TableCard({ t, hot, onGo }: { t: ObjectModelTable; hot: boolean; onGo: (v: AppView, query?: string) => void }) {
+function TableCard({ t, hot, dim, onGo }: { t: ObjectModelTable; hot: boolean; dim: boolean; onGo: (v: AppView, query?: string) => void }) {
   const card = useRef<HTMLDivElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   // Open is state, not a CSS :hover rule: a card that ends up under a resting
@@ -61,7 +61,7 @@ function TableCard({ t, hot, onGo }: { t: ObjectModelTable; hot: boolean; onGo: 
   return (
     <div
       ref={card}
-      className={`om-card om-${t.layer}${open ? " om-open" : ""}${hot ? " om-hot" : ""}`}
+      className={`om-card om-${t.layer}${open ? " om-open" : ""}${hot ? " om-hot" : ""}${dim ? " om-dim" : ""}`}
       data-table={t.table}
       tabIndex={0}
       onMouseEnter={() => setOpen(true)}
@@ -117,7 +117,7 @@ function keyVerdict(t: ObjectModelTable): { text: string; tone?: "bad" | "dim" }
  * written out and ready to run. One panel serves the whole diagram; it stays
  * open while the pointer travels from the box or line into it.
  */
-function Diagram({ data, onGo, onHot, onShow }: { data: ObjectModel; onGo: Go; onHot: (tables: string[]) => void; onShow: (tables: string[]) => void }) {
+function Diagram({ data, onGo, onHot, onShow }: { data: ObjectModel; onGo: Go; onHot: (tables: string[]) => void; onShow: (title: string, tables: string[]) => void }) {
   const d = data.diagram;
   const [hover, setHover] = useState<Hover | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -178,7 +178,7 @@ function Diagram({ data, onGo, onHot, onShow }: { data: ObjectModel; onGo: Go; o
   const byTable = Object.fromEntries(data.tables.map((t) => [t.table, t]));
   const showInGrid = (b: ObjectModelBox) => {
     hideNow();
-    onShow(b.tables);
+    onShow(b.title, b.tables);
   };
   const runSql = (sql: string) => onGo("sql", `q=${encodeURIComponent(sql)}`);
   const act = (fn: () => void) => (e: React.KeyboardEvent) => {
@@ -267,7 +267,7 @@ function Diagram({ data, onGo, onHot, onShow }: { data: ObjectModel; onGo: Go; o
                   })}
                 </tbody>
               </table>
-              <div className="btn-row"><button type="button" className="copy-btn" onClick={() => showInGrid(box)}>Show these in the grid ›</button></div>
+              <div className="btn-row"><button type="button" className="copy-btn" onClick={() => showInGrid(box)}>Find {box.tables.length === 1 ? "it" : `these ${box.tables.length}`} in the grid below ↓</button></div>
               <div className="om-pop-foot">Made-up data, so these figures describe the sandbox. On a real reporting system, where most of what you query is a view, the key test is the first one to run.</div>
             </>
           )}
@@ -306,17 +306,18 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
   // Tables to light up in the grid: while a diagram box is hovered, and for a
   // moment after "Show these in the grid".
   const [hot, setHot] = useState<string[]>([]);
-  const [flash, setFlash] = useState<string[]>([]);
+  // "Find these in the grid": the grid is put into a mode that stays until it
+  // is cleared. The chosen cards pulse and keep their outline, every other card
+  // is dimmed, and a bar above the grid says what is being shown. `n` restarts
+  // the scroll and the pulse when the same box is chosen twice.
+  const [focus, setFocus] = useState<{ title: string; tables: string[]; n: number } | null>(null);
   const onHot = useCallback((tables: string[]) => setHot(tables), []);
-  const flashTimer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(flashTimer.current), []);
-  const showInGrid = useCallback((tables: string[]) => {
-    setFlash(tables);
-    const first = Array.from(document.querySelectorAll<HTMLElement>(".om-card[data-table]")).find((el) => tables.includes(el.dataset.table ?? ""));
-    first?.scrollIntoView({ block: "center", behavior: "smooth" });
-    window.clearTimeout(flashTimer.current);
-    flashTimer.current = window.setTimeout(() => setFlash([]), 3000);
-  }, []);
+  const focusBar = useRef<HTMLDivElement>(null);
+  const showInGrid = useCallback((title: string, tables: string[]) => setFocus((f) => ({ title, tables, n: (f?.n ?? 0) + 1 })), []);
+  useEffect(() => {
+    if (focus) focusBar.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [focus]);
+  const flash = focus?.tables ?? [];
   if (loading) return <Loading what="the object model" />;
   if (error || !data) return <LoadError what="object_model.json" error={error ?? "empty"} />;
 
@@ -325,7 +326,7 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
       <section className="card wide">
         <h2 data-tip={MODEL_HINTS.model}>The model: seven objects and how they join</h2>
         <Diagram data={data} onGo={onGo} onHot={onHot} onShow={showInGrid} />
-        <p className="card-note"><b>Hover a box</b> for how many there are, the tables at that grain, and whether each table's key really identifies one row. <b>Hover a line</b> for how many of one go with one of the other, and the join written out. Click a box to find its tables in the grid below.</p>
+        <p className="card-note"><b>Hover a box</b> for how many there are, the tables at that grain, and whether each table's key really identifies one row. <b>Hover a line</b> for how many of one go with one of the other, and the join written out. Click a box to pick out its tables in the grid below.</p>
         <div className="prose" dangerouslySetInnerHTML={{ __html: data.modelNoteHtml }} />
       </section>
 
@@ -335,8 +336,14 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
           Tables and views in the same column describe the same object at the same grain, so they join to each other on that column's key. Each card shows
           the column count and the key columns. <b>Hover a card</b> for its first rows, all made up, then browse or query it from the panel.
         </p>
+        {focus && (
+          <div ref={focusBar} className="om-focus-bar" role="status">
+            <span>Showing the <b>{focus.tables.length}</b> {focus.tables.length === 1 ? "table" : "tables and views"} at the <b>{focus.title}</b> grain. The rest are dimmed.</span>
+            <button type="button" className="copy-btn" onClick={() => setFocus(null)}>Show all ×</button>
+          </div>
+        )}
         <div className="table-scroll">
-          <table className="om-grid">
+          <table key={focus?.n ?? 0} className={"om-grid" + (focus ? " om-focus" : "")}>
             <thead>
               <tr>
                 <th />
@@ -349,7 +356,7 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
                   <th className={`om-layer om-${l.id}`} data-tip={MODEL_HINTS.layers[l.id]}><div>{l.name}</div><div className="om-layer-desc">{l.desc}</div></th>
                   {data.objects.map((o) => {
                     const cards = data.tables.filter((t) => t.layer === l.id && t.object === o.id);
-                    return <td key={o.id}>{cards.length ? cards.map((t) => <TableCard key={t.table} t={t} hot={hot.includes(t.table) || flash.includes(t.table)} onGo={onGo} />) : <div className="om-none">none</div>}</td>;
+                    return <td key={o.id}>{cards.length ? cards.map((t) => <TableCard key={t.table} t={t} hot={hot.includes(t.table) || flash.includes(t.table)} dim={!!focus && !flash.includes(t.table)} onGo={onGo} />) : <div className="om-none">none</div>}</td>;
                   })}
                 </tr>
               ))}
