@@ -157,6 +157,32 @@ export const AWARD_HINT: Record<string, string> = {
 
 // ============================================================ IPEDS 12-Month Enrollment view
 export const IPEDS_HINTS = {
+  cycle: {
+    title:
+      "IPEDS (the federal Integrated Postsecondary Education Data System) collects its surveys in three windows a year. Unlike HEI, which takes files of student records, IPEDS takes totals entered into survey forms, so the workflow is a calendar and a sign-off, not a load order.",
+    loop: "Edits are the checks the IPEDS Data Collection System runs on each form, against the form itself and against last year. Each one is fixed or explained in writing. The keyholder is the person at the institution responsible for the submission; the coordinator, usually at the state level, applies the second lock about two weeks later.",
+    source: "The NCES schedule page could not be read from here, so these dates come from copies that institutions and state agencies posted. Check them on the IPEDS Data Collection System login page before relying on them.",
+    collections: {
+      Fall: "Fall collection: opened September 16 and closed to keyholders October 28, 2026; coordinators closed November 12. Already done for this year.",
+      Winter: "Winter collection: opened December 9, 2026. Keyholder close February 10, 2027; coordinator close February 24. This is the work in progress right now.",
+      Spring: "Spring collection: opened December 9, 2026 alongside winter. Keyholder close April 7, 2027; coordinator close April 21.",
+    } as Record<string, string>,
+    parts: {
+      CST: "CST (Cost I): published tuition, fees and cost of attendance for the current year.",
+      C: "C (Completions): degrees and certificates conferred between July 1 and June 30, by program, award level, race/ethnicity and sex.",
+      E12: "E12 (12-month Enrollment): the survey this tab builds. The fall 2026 collection reported July 1, 2025 to June 30, 2026, the window this tab builds.",
+      CST2: "CST (Cost II): the second part of the Cost survey, including net price. Revisions to cost of attendance are made here.",
+      SFA: "SFA (Student Financial Aid): how many students received each kind of aid, and how much.",
+      GR: "GR (Graduation Rates): the share of a full-time, first-time cohort that finished within 150% of normal time.",
+      GR200: "GR200 (200% Graduation Rates): the same cohort followed to 200% of normal time.",
+      ADM: "ADM (Admissions): applicants, admits and enrollees, and admission test scores.",
+      OM: "OM (Outcome Measures): four entering cohorts, including part-time and transfer-in students, followed for 4, 6 and 8 years.",
+      EF: "EF (Fall Enrollment): the census-date headcount for the fall term. It sets the cohort that Graduation Rates and Outcome Measures follow in later years.",
+      F: "F (Finance): revenues, expenses and assets, from the audited financial statements.",
+      HR: "HR (Human Resources): employees by occupation, faculty status, race/ethnicity and sex.",
+      ACTS: "ACTS (Admissions and Consumer Transparency Supplement): a new component. Institutions covered by preliminary injunctions in a pending federal case do not have to complete it while those stand.",
+    } as Record<string, string>,
+  },
   tiles: {
     headcount:
       "Every student enrolled for credit at any point between July 1 and June 30, counted once however many terms they attended. That is what \"unduplicated\" means, and why this is larger than any single term's headcount.",
@@ -243,6 +269,20 @@ export function raceColumnHint(category: number, label: string): string {
 
 // ============================================================ Ohio HEI Files view
 export const HEI_HINTS = {
+  order: {
+    title:
+      "HEI (Ohio's Higher Education Information system) files refer to each other, so they are loaded parents first, like tables with foreign keys. A record that points at a student or course HEI has not seen yet is rejected or flagged.",
+    loop: "The cycle each file goes through. The edit report is HEI's list of records that broke a rule. Certify means the institution signs off that the file is final. The Edit Checks tab is the sandbox's local version of the edit report. This is a general description; each office has its own routine.",
+    inferred: "Inference: the order is worked out from the references between files, not from a published HEI calendar. Check the order and the deadlines against ODHE's HEI documentation.",
+    steps: {
+      "CI / AP":
+        "CI (Course Inventory) lists the courses the institution offers; AP (Academic Programs) lists its programs. Sent yearly or when they change. Course Enrollment records must match a course in the inventory, and degrees must match a program. Not built in this sandbox. Position in the order is an inference.",
+      SE: "SE (Student Entrance): one demographic record per student per admission area, sent once. HEI must have it before any SN, CN or DC record for that student. This part of the order is from the HEI file description. Click to open the file.",
+      SN: "SN (Student Enrollment): one record per student for the term, with rank, residency and program. It refers to the student's SE (Student Entrance) record. Click to open the file.",
+      CN: "CN (Course Enrollment): one record per student per course section, with credit hours. It refers to both the student and the Course Inventory, and it drives the state subsidy. Not built in this sandbox. Position in the order is an inference.",
+      DC: "DC (Degree Certificate): one record per degree or certificate awarded. It refers to the student and the program. Not built in this sandbox. Position in the order is an inference.",
+    } as Record<string, string>,
+  },
   tiles: {
     term: "The term being reported. HEI names a term by year and a two-letter code: AU autumn, SP spring, SM summer.",
     sn: "Student Enrollment records in the file as sent, one per student for the term. Candidates are all the students who could be reported; any that fail an edit are held back.",
@@ -507,6 +547,8 @@ export const FLOW_URLS: Record<string, string> = {
 };
 
 export const FLOW_HINTS = {
+  calendar:
+    "Every dated piece of work the diagram implies, on one twelve-month timeline. The year runs August to July because that is the IPEDS collection year. A bar is a window of time; a diamond is a single date. The vertical line is today.",
   card:
     "The whole reporting cycle on one screen, left to right: where the records start, each process that reshapes them, and where the results are sent. Hover a box for what happens there, or an arrow for what moves along it and in which format; click a box to open the table, script, file or tab it stands for.",
   stages: {
@@ -518,6 +560,24 @@ export const FLOW_HINTS = {
     write: "The files, in the exact layout each agency accepts.",
     submit: "Where each file is sent.",
     after: "What the receiving agency does with it. Outside the sandbox.",
+  } as Record<string, string>,
+  /** When each box happens. Appended to the box's hover. "Inference" marks general practice, which varies by institution. */
+  when: {
+    banner: "Follows the academic calendar each term: registration opens, classes start, add/drop ends, census, withdrawal deadline, grades, degrees conferred. Census is the date reporting freezes on; Ohio state files use the 15th day of term. Each institution sets its own census rule.",
+    ods: "Inference: reloaded from the student system on a schedule, usually overnight, so today's counts can differ from yesterday's. Frozen into point-in-time (snapshot) tables at set moments, typically census and end of term. How often, and when, varies by institution.",
+    derive: "No schedule of their own. Views are computed when queried, so they are as fresh as the last load of the data store.",
+    dashQueries: "Inference: registration counts daily or weekly before a term, compared with the same day last year; the official headcount once per term at census.",
+    dashboards: "Inference: an official census headcount each term, a preliminary fall headcount to the state in September, yearly products such as a fact book, and requests from deans and the provost as they come. Each office has its own products.",
+    ipedsViews: "Run for the fall collection, September to October, once the 12-month year (July 1 to June 30) has ended.",
+    heiViews: "Run each term before the HEI files are written, and again after every correction.",
+    checks: "Run before every file is written, and re-run after each fix. A fix made in the student system is not visible here until the data store reloads.",
+    held: "A loop, not a date: the owning office (registrar, admissions, financial aid) corrects the record, the data store reloads, the check runs again. It has to finish before the collection or the state deadline closes.",
+    kvFile: "Written once the checks pass, inside the collection window. E12 (12-month Enrollment) is in the fall collection: September 16 to October 28, 2026 for the keyholder.",
+    heiFiles: "Each term. The end-of-term SN (Student Enrollment) file waits for grades: it goes after the GPA capture date, 30 days after the term ends.",
+    nces: "Three collections a year. For 2026-27: fall September 16 to October 28 (closed); winter December 9 to February 10; spring December 9 to April 7. Then the keyholder's lock and, about two weeks later, the coordinator's. Dates are from posted copies of the schedule; check them against NCES.",
+    portal: "Each term, files in dependency order: SE (Student Entrance) before SN (Student Enrollment). Each file is loaded, its edit report read, errors fixed and the file reloaded until clean. The state sets the deadline for each term; they are not shown here.",
+    published: "Roughly a year after submission as provisional data, and a year after that as final. Each institution also gets a Data Feedback Report comparing it with a peer group.",
+    state: "Inference: course and degree completions from HEI feed SSI (State Share of Instruction), the state funding formula, on the state's yearly budget cycle. One Ohio institution lists degree and FTE projections for it as due in March.",
   } as Record<string, string>,
   /** One line per arrow, keyed "from>to": what moves along it, and in which format. */
   links: {

@@ -4,11 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
  * One shared tooltip for the whole app. Any element (HTML or SVG) carrying a
  * data-tip attribute shows its text on hover, and on keyboard focus. Rendered
  * position: fixed at the document root, so it is never clipped by a scrolling
- * tab bar, table or card. Text lives in data/hints.ts. An element may also
+ * tab bar, table or card. Text lives in data/hints.ts. Text may carry labelled
+ * sections ("\n§Label\nbody"), shown under small headings. An element may also
  * carry data-tip-url: the address is shown under the text as a real link, and
  * that tip waits a moment before closing so the pointer can reach it.
  */
-interface Tip { text: string; url: string | null; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
+interface Tip { text: string; url: string | null; go: string | null; stay: boolean; rect: DOMRect; x: number | null; y: number | null; atPointer: boolean }
 
 const GAP = 8;
 const EDGE = 8;
@@ -35,8 +36,11 @@ export default function HoverTip() {
       const text = el.getAttribute("data-tip");
       if (!text) return;
       current.current = el;
-      sticky.current = el.hasAttribute("data-tip-url");
-      setTip({ text, url: el.getAttribute("data-tip-url"), rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
+      // A tip with a link, or one long enough to have sections, stays up while
+      // the pointer travels into it, so it can be read, selected and clicked.
+      const stay = el.hasAttribute("data-tip-url") || el.hasAttribute("data-tip-go") || text.includes("\n\u00a7");
+      sticky.current = stay;
+      setTip({ text, url: el.getAttribute("data-tip-url"), go: el.getAttribute("data-tip-go"), stay, rect: el.getBoundingClientRect(), x, y, atPointer: el.getAttribute("data-tip-at") === "pointer" && y != null });
     };
     const hide = () => {
       cancel();
@@ -53,7 +57,7 @@ export default function HoverTip() {
       const next = () => (el ? show(el, e.clientX, e.clientY) : hide());
       if (sticky.current) {
         cancel();
-        pending = window.setTimeout(next, 350);
+        pending = window.setTimeout(next, 700);
       } else next();
     };
     const onDown = (e: MouseEvent) => {
@@ -121,11 +125,37 @@ export default function HoverTip() {
   return (
     <div
       ref={box}
-      className={"hover-tip" + (tip.url ? " has-link" : "")}
+      className={"hover-tip" + (tip.stay ? " has-link" : "")}
       role="tooltip"
       style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: "hidden" }}
     >
-      {tip.text}
+      {tip.text.split("\n\u00a7").map((part, i) => {
+        // Plain text, optionally followed by labelled sections: "\n§Label\nbody".
+        if (i === 0) return <div key={i}>{part}</div>;
+        const cut = part.indexOf("\n");
+        const label = part.slice(0, cut);
+        let body = part.slice(cut + 1);
+        const inferred = body.startsWith("Inference: ");
+        if (inferred) body = body.charAt(11).toUpperCase() + body.slice(12);
+        return (
+          <div key={i} className="hover-tip-sec">
+            <div className="hover-tip-label">{label}{inferred && <span className="hover-tip-badge">Inference, to confirm</span>}</div>
+            {label === "Click" && tip.go ? (
+              <a
+                className="hover-tip-go"
+                href={tip.go}
+                onClick={() => {
+                  current.current = null;
+                  sticky.current = false;
+                  setTip(null);
+                }}
+              >
+                {body.replace(/^Click to (\w)/, (_, c: string) => c.toUpperCase()).replace(/\.$/, "")} ›
+              </a>
+            ) : body}
+          </div>
+        );
+      })}
       {tip.url && (
         <div className="hover-tip-url">
           <a href={tip.url} target="_blank" rel="noopener noreferrer">{tip.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>

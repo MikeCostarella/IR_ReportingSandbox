@@ -3,6 +3,7 @@ import type { AppView } from "../components/MainMenu";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import { FLOW_HINTS, FLOW_URLS } from "../data/hints";
+import YearCalendar from "../components/YearCalendar";
 import type { Dashboard, E12, Hei, Validation } from "../types/data";
 
 /**
@@ -56,6 +57,22 @@ function Edge({ id, d, kind }: { id: string; d: string; kind?: "dashed" | "retur
       <path className="flow-hit" d={d} />
     </g>
   );
+}
+
+/**
+ * A box's hover, in sections: what it is, how the sandbox stands in for it,
+ * when it happens, and what a click opens. The text is one paragraph in
+ * hints.ts; sentences are routed to a section by how they begin.
+ */
+function nodeTip(id: string): string {
+  const what: string[] = [], here: string[] = [], click: string[] = [];
+  for (const s of (FLOW_HINTS.nodes[id] ?? "").split(/(?<=\.)\s+(?=[A-Z])/)) {
+    if (/^Click /.test(s)) click.push(s);
+    else if (/^(In (this|the) sandbox|The sandbox|Outside the sandbox)/.test(s)) here.push(s);
+    else what.push(s);
+  }
+  const sec = (label: string, body: string) => (body ? `\n\u00a7${label}\n${body}` : "");
+  return what.join(" ") + sec("In this sandbox", here.join(" ").replace(/^Outside the sandbox\.\s*/, "Not part of the sandbox. ")) + sec("When", FLOW_HINTS.when[id] ?? "") + sec("Click", click.join(" "));
 }
 
 export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) => void }) {
@@ -142,8 +159,9 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
                 <g
                   key={n.id}
                   className={`flow-node ${n.kind}` + (go ? " link" : "")}
-                  data-tip={FLOW_HINTS.nodes[n.id]}
+                  data-tip={nodeTip(n.id)}
                   data-tip-url={url}
+                  data-tip-go={n.to ? `#/view/${n.to[0]}${n.to[1] ? `?${n.to[1]}` : ""}` : undefined}
                   role={go ? "link" : undefined}
                   tabIndex={go ? 0 : undefined}
                   aria-label={go ? `${n.title}: ${n.sub}` : undefined}
@@ -159,7 +177,7 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
           </svg>
         </div>
         <p className="card-note">
-          Hover a box for what happens there, or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
+          Hover a box for what happens there and when (the panel stays open while you move the pointer into it, so you can select its text or use its link), or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
           A box or arrow that refers to a web site shows its address in the hover text: click the address, or the box or arrow itself, to open the site in a new tab.
           Dashed boxes are outside the sandbox, and nothing is actually submitted: the pipeline stops at the files.
         </p>
@@ -168,6 +186,14 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
             <Fragment key={k}><span className={`flow-key ${k}`} aria-hidden="true" /><span>{label}</span></Fragment>
           ))}
         </div>
+      </section>
+      <section className="card wide">
+        <h2 data-tip={FLOW_HINTS.calendar}>The year in the data flow: August 2026 to July 2027</h2>
+        <YearCalendar />
+        <p className="card-note">
+          One lane for each part of the diagram above. Hover a bar or a diamond for what the work is, when it happens and where the date comes from; the panel stays open so you can select its text. Solid marks are from a published schedule.
+          Dashed marks are inferred from general practice, from last year's pattern or from one Ohio institution's schedule, and each says which.
+        </p>
       </section>
     </div>
   );

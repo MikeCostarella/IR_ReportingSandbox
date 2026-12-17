@@ -369,3 +369,63 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .db-sub { margin: 12px 0 4px; }
 .detail-body h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-accent); width: fit-content; }
 .detail-body .note { margin-bottom: 8px; }
+
+/* ---- Ohio HEI Files: submission order strip ---- */
+.hei-order { margin-bottom: 14px; }
+.hei-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 0; margin: 10px 0 10px; }
+.hei-step { position: relative; flex: 1 1 170px; min-width: 170px; }
+.hei-step + .hei-step::before { content: "\203A"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; }
+.hei-step > button, .hei-step > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-content: start; width: 100%; height: 100%; text-align: left; font: inherit; color: inherit; background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--border-card); border-radius: 8px; padding: 9px 11px; cursor: help; }
+.hei-step.link > button { border-style: solid; border-color: var(--text-accent); background: rgba(91, 196, 245, 0.10); cursor: pointer; }
+.hei-step.link > button:hover, .hei-step.link > button:focus-visible { filter: brightness(1.25); }
+.hei-step.active > button { background: rgba(91, 196, 245, 0.24); box-shadow: 0 0 0 1px var(--text-accent); }
+.hei-step-n { grid-row: 1 / span 2; align-self: start; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--text-muted); display: grid; place-items: center; font-size: 12px; color: var(--text-muted); }
+.hei-step-code { font: 700 14px var(--font-mono); color: var(--text-main); }
+.hei-step-name { grid-column: 2; font-size: 12.5px; color: var(--text-card); }
+.hei-step-what { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.hei-step-tag { grid-column: 1 / -1; justify-self: start; font-size: 11px; border-radius: 10px; padding: 1px 8px; margin-top: 3px; border: 1px solid var(--border-card); color: var(--text-muted); }
+.hei-step-tag.here { border-color: #8fd18f; color: #8fd18f; }
+.hei-step-tag.confirm { border-color: #ffb300; color: #ffd98a; }
+
+/* ---- IPEDS: the three collections strip (reuses the HEI step styles) ---- */
+.ipeds-comps { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+.ipeds-comp { font-size: 12px; color: var(--text-card); border: 1px solid var(--border-card); border-radius: 6px; padding: 1px 7px; }
+.ipeds-comp b { font-family: var(--font-mono); color: var(--text-main); }
+.ipeds-comp.here { border-color: var(--text-accent); background: rgba(91, 196, 245, 0.16); }
+
+/* ---- Hover text in labelled sections ---- */
+.hover-tip-sec { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-card); }
+.hover-tip-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-accent); margin-bottom: 2px; }
+.hover-tip-badge { margin-left: 8px; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 11px; color: #ffd98a; border: 1px solid #ffb300; border-radius: 9px; padding: 0 7px; }
+.hover-tip.has-link { user-select: text; cursor: auto; }
+.hover-tip-go { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hover-tip-go:hover, .hover-tip-go:focus-visible { color: #fff; }
+
+/* ---- Data Flow: the year calendar ---- */
+.cal-svg { width: 100%; min-width: 1100px; height: auto; display: block; margin-top: 8px; }
+.cal-band { fill: rgba(255, 255, 255, 0.025); }
+.cal-month { fill: var(--text-card-label); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-anchor: middle; }
+.cal-rule { stroke: var(--border-card); stroke-width: 1; }
+.cal-lane { fill: var(--text-main); font-size: 13px; font-weight: 600; }
+.cal-lane-sub { fill: var(--text-muted); font-size: 11px; }
+.cal-item { outline: none; cursor: help; }
+.cal-item.link { cursor: pointer; }
+.cal-bar { stroke-width: 1.2; }
+.cal-item.source .cal-bar { fill: rgba(138, 180, 204, 0.20); stroke: var(--text-muted); }
+.cal-item.process .cal-bar { fill: rgba(91, 196, 245, 0.20); stroke: var(--text-accent); }
+.cal-item.output .cal-bar { fill: rgba(143, 209, 143, 0.20); stroke: #8fd18f; }
+.cal-item.dest .cal-bar { fill: rgba(255, 179, 0, 0.22); stroke: #ffb300; }
+.cal-item.outside .cal-bar { fill: rgba(255, 255, 255, 0.10); stroke: var(--text-muted-2); }
+.cal-item.inferred .cal-bar { stroke-dasharray: 4 3; fill-opacity: 0.45; }
+.cal-tail { fill: rgba(255, 179, 0, 0.09); stroke: #ffb300; stroke-opacity: 0.45; stroke-width: 1; }
+.cal-item.open .cal-bar { stroke-width: 2.2; }
+.cal-item:hover .cal-bar, .cal-item:focus-visible .cal-bar { filter: brightness(1.5); stroke-width: 2.2; }
+.cal-text { fill: var(--text-card); font-size: 11.5px; pointer-events: none; }
+.cal-item:hover .cal-text { fill: #fff; }
+.cal-hit { fill: transparent; }
+.cal-today line { stroke: #f08a8a; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.cal-today text { fill: #f08a8a; font-size: 11px; font-weight: 600; }
+.cal-key { width: 22px; height: 12px; border-radius: 3px; border: 1.2px solid #ffb300; background: rgba(255, 179, 0, 0.22); display: inline-block; }
+.cal-key.inferred { border-style: dashed; border-color: var(--text-muted); background: rgba(138, 180, 204, 0.10); }
+.cal-key.tail { background: rgba(255, 179, 0, 0.09); border-color: rgba(255, 179, 0, 0.45); }
+.cal-key.diamond { border: none; background: none; width: auto; height: auto; color: var(--text-muted); font-size: 12px; }

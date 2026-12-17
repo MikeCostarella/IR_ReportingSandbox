@@ -18,6 +18,16 @@ export function useIpedsCsv(): { header: string[]; rows: (string | number)[][] }
   }, [data]);
 }
 
+/** The 2026-27 IPEDS collections. Dates are the keyholder's window; see the "To confirm" note. */
+const IPEDS_CYCLE: { name: string; dates: string; status: string; tone: string; parts: { code: string; name: string }[] }[] = [
+  { name: "Fall", dates: "Sep 16 \u2013 Oct 28, 2026", status: "Closed", tone: "out",
+    parts: [{ code: "CST", name: "Cost I" }, { code: "C", name: "Completions" }, { code: "E12", name: "12-month Enrollment" }] },
+  { name: "Winter", dates: "Dec 9, 2026 \u2013 Feb 10, 2027", status: "Open now", tone: "here",
+    parts: [{ code: "CST2", name: "Cost II" }, { code: "SFA", name: "Student Financial Aid" }, { code: "GR", name: "Graduation Rates" }, { code: "GR200", name: "200% Graduation Rates" }, { code: "ADM", name: "Admissions" }, { code: "OM", name: "Outcome Measures" }] },
+  { name: "Spring", dates: "Dec 9, 2026 \u2013 Apr 7, 2027", status: "Open now", tone: "here",
+    parts: [{ code: "EF", name: "Fall Enrollment" }, { code: "F", name: "Finance" }, { code: "HR", name: "Human Resources" }, { code: "ACTS", name: "Admissions and Consumer Transparency" }] },
+];
+
 type Tab = "cells" | "file" | "rules";
 const asTab = (v: string | undefined): Tab => (v === "file" || v === "rules" ? v : "cells");
 
@@ -44,6 +54,27 @@ export default function IpedsView({ tab: tabParam, nav }: { tab?: string; nav?: 
         <div className="tile" data-tip={IPEDS_HINTS.tiles.cells}><div className="tile-label">Part A cells</div><div className="tile-value">{fmtInt(data.partA.cells.length)}</div><div className="tile-sub">{fmtInt(data.partATotal)} students by line × race × sex</div></div>
         <div className="tile" data-tip={IPEDS_HINTS.tiles.credits}><div className="tile-label">UG credit hours (Part B)</div><div className="tile-value">{fmtInt(data.partB.CREDHRSU)}</div><div className="tile-sub">GR {fmtInt(data.partB.CREDHRSG)} · doctoral FTE {fmtNum(data.partB.RDOCFTE, 2)}</div></div>
         <div className="tile" data-tip={IPEDS_HINTS.tiles.file}><div className="tile-label">Upload file</div><div className="tile-value small">{data.lineCount} lines</div><div className="tile-sub">{data.heldBack.length ? `${data.heldBack.length} cells held back by edits` : "no cells held back"}</div></div>
+      </section>
+
+      <section className="card wide hei-order">
+        <h2 data-tip={IPEDS_HINTS.cycle.title}>The IPEDS year: three collections, 2026-27</h2>
+        <ol className="hei-steps">
+          {IPEDS_CYCLE.map((c, i) => (
+            <li key={c.name} className="hei-step">
+              <div data-tip={IPEDS_HINTS.cycle.collections[c.name]}>
+                <span className="hei-step-n">{i + 1}</span>
+                <span className="hei-step-code">{c.name}</span>
+                <span className="hei-step-name">{c.dates}</span>
+                <span className="ipeds-comps">
+                  {c.parts.map((p) => <span key={p.code} className={"ipeds-comp" + (p.code === "E12" ? " here" : "")} data-tip={IPEDS_HINTS.cycle.parts[p.code]}><b>{p.code === "CST2" ? "CST" : p.code}</b> {p.name}</span>)}
+                </span>
+                <span className={"hei-step-tag " + c.tone}>{c.status}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="card-note" data-tip={IPEDS_HINTS.cycle.loop}><b>For each survey:</b> enter or upload the figures, clear or explain every edit, lock (the keyholder), then a second lock (the coordinator). Last year's figures can be revised alongside.</p>
+        <p className="card-note" data-tip={IPEDS_HINTS.cycle.source}><b>To confirm.</b> Dates and survey lists are from institutions' posted copies of the NCES 2026-27 schedule, not from the NCES page itself. The coordinator is usually at the state level.</p>
       </section>
 
       <div className="seg tabs-inline" role="tablist" aria-label="IPEDS views">

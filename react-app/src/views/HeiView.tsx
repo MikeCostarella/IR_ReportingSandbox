@@ -53,6 +53,15 @@ function Ruler({ length }: { length: number }) {
 
 const asTab = (v: string | undefined): Tab => (v === "se" || v === "codes" ? v : "sn");
 
+/** The order HEI files go in, parents before children. Only SE and SN are built in the sandbox. */
+const HEI_ORDER: { code: string; name: string; what: string; tab?: Tab; confirm?: boolean }[] = [
+  { code: "CI / AP", name: "Course Inventory, Academic Programs", what: "What the institution offers", confirm: true },
+  { code: "SE", name: "Student Entrance", what: "Who the student is, sent once", tab: "se" },
+  { code: "SN", name: "Student Enrollment", what: "One record per student per term", tab: "sn" },
+  { code: "CN", name: "Course Enrollment", what: "One record per student per course", confirm: true },
+  { code: "DC", name: "Degree Certificate", what: "Degrees and certificates awarded", confirm: true },
+];
+
 export default function HeiView({ tab: tabParam, nav }: { tab?: string; nav?: number }) {
   const { data, error, loading } = useData<Hei>("hei.json");
   const [tab, setTab] = useState<Tab>(() => asTab(tabParam));
@@ -77,6 +86,32 @@ export default function HeiView({ tab: tabParam, nav }: { tab?: string; nav?: nu
         <div className="tile" data-tip={HEI_HINTS.tiles.sn}><div className="tile-label">SN records</div><div className="tile-value">{fmtInt(data.sn.records)}</div><div className="tile-sub">of {fmtInt(data.sn.candidates)} candidates; {data.sn.rejected} held back</div></div>
         <div className="tile" data-tip={HEI_HINTS.tiles.se}><div className="tile-label">SE records</div><div className="tile-value">{fmtInt(data.se.records)}</div><div className="tile-sub">one per student in the SN file</div></div>
         <div className="tile" data-tip={HEI_HINTS.tiles.header}><div className="tile-label">Header record</div><div className="tile-value small mono">{data.sn.header}</div><div className="tile-sub">inst · file type · year · term · record count</div></div>
+      </section>
+
+      <section className="card wide hei-order">
+        <h2 data-tip={HEI_HINTS.order.title}>Submission order: what must be loaded before what</h2>
+        <ol className="hei-steps">
+          {HEI_ORDER.map((s, i) => {
+            const here = s.tab !== undefined;
+            const body = (
+              <>
+                <span className="hei-step-n">{i + 1}</span>
+                <span className="hei-step-code">{s.code}</span>
+                <span className="hei-step-name">{s.name}</span>
+                <span className="hei-step-what">{s.what}</span>
+                <span className={"hei-step-tag " + (here ? "here" : "out")}>{here ? "Built in this sandbox" : "Not built here"}</span>
+                {s.confirm && <span className="hei-step-tag confirm">Order to confirm</span>}
+              </>
+            );
+            return (
+              <li key={s.code} className={"hei-step" + (here ? " link" : "") + (s.tab === tab ? " active" : "")}>
+                {here ? <button type="button" data-tip={HEI_HINTS.order.steps[s.code]} onClick={() => setTab(s.tab!)}>{body}</button> : <div data-tip={HEI_HINTS.order.steps[s.code]}>{body}</div>}
+              </li>
+            );
+          })}
+        </ol>
+        <p className="card-note" data-tip={HEI_HINTS.order.loop}><b>For each file:</b> build it, load it, read the edit report, fix the errors at the source, reload, then certify.</p>
+        <p className="card-note" data-tip={HEI_HINTS.order.inferred}><b>Partly inferred.</b> SE (Student Entrance) before the files that refer to a student is from the HEI file description. The rest of the order is read from which file refers to which, and deadlines are not shown. Check both against ODHE's HEI documentation.</p>
       </section>
 
       <div className="seg tabs-inline" role="tablist" aria-label="HEI files">
