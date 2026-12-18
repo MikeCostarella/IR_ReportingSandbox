@@ -10,6 +10,7 @@ import ValidationView, { useValidationCsv } from "./views/ValidationView";
 import DictionaryView, { useDictionaryCsv } from "./views/DictionaryView";
 import SqlView from "./views/SqlView";
 import FlowView from "./views/FlowView";
+import CalendarView from "./views/CalendarView";
 import ObjectModelView from "./views/ObjectModelView";
 import { dataUrl, useData } from "./hooks/useData";
 import { downloadCsv, toCsv } from "./lib/csv";
@@ -68,7 +69,7 @@ export default function App() {
   const dictCsv = useDictionaryCsv();
 
   const exportCsv = useCallback(() => {
-    const pick = { dashboard: dashCsv, ipeds: ipedsCsv, hei: heiCsv, validation: valCsv, dictionary: dictCsv, sql: null, flow: null, model: null }[view];
+    const pick = { dashboard: dashCsv, ipeds: ipedsCsv, hei: heiCsv, validation: valCsv, dictionary: dictCsv, sql: null, flow: null, calendar: null, model: null }[view];
     if (!pick) return;
     downloadCsv(`IR_Sandbox_${view}.csv`, toCsv(pick.header, pick.rows));
   }, [view, dashCsv, ipedsCsv, heiCsv, valCsv, dictCsv]);
@@ -132,6 +133,7 @@ export default function App() {
         {view === "dictionary" && <DictionaryView object={paramFromHash("object")} filter={paramFromHash("filter")} nav={nav} />}
         {view === "sql" && <SqlView file={paramFromHash("file")} table={paramFromHash("table")} q={paramFromHash("q")} nav={nav} />}
         {view === "flow" && <FlowView onGo={go} />}
+        {view === "calendar" && <CalendarView onGo={go} />}
         {view === "model" && <ObjectModelView onGo={go} />}
       </main>
 

@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-18 - Data Calendar tab
+
+- The yearly calendar moves off the Data Flow tab onto its own **Data Calendar**
+  tab (`#/view/calendar`), second in the tab bar and the View menu, so the
+  diagram and the calendar are each seen whole without scrolling. Each tab's
+  note links to the other. New `react-app/src/views/CalendarView.tsx`; the
+  calendar component and its dates are unchanged.
+
 ## 2026-12-18 - Education Apps menu section
 
 - Main menu: a new **Education Apps** section, above My Ohio Pages, links to the

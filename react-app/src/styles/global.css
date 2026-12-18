@@ -401,7 +401,10 @@ button[data-tip], a[data-tip] { cursor: pointer; }
 .hover-tip-go { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hover-tip-go:hover, .hover-tip-go:focus-visible { color: #fff; }
 
-/* ---- Data Flow: the year calendar ---- */
+/* A tab link inside a card's note (Data Flow <-> Data Calendar): shown as a link, not as plain text. */
+.card-note .stat-link { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Data Calendar: the year calendar ---- */
 .cal-svg { width: 100%; min-width: 1100px; height: auto; display: block; margin-top: 8px; }
 .cal-band { fill: rgba(255, 255, 255, 0.025); }
 .cal-month { fill: var(--text-card-label); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-anchor: middle; }

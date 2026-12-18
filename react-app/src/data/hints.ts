@@ -37,6 +37,7 @@ export const HINTS = {
     dictionary: "Every table and view in the ODS-shaped database, with its columns and row counts, and the rows themselves once the database is loaded.",
     sql: "The scripts themselves: the schema, the derivations, and the views that produce each survey cell. A query box runs your own SQL against the same data.",
     flow: "One diagram of the whole cycle: where the data comes from, each process that reshapes it, and where it is sent.",
+    calendar: "The reporting year on one timeline, August to July: the academic calendar, data store reloads, campus counts, the IPEDS collection windows, the Ohio HEI file dates and what NCES publishes. One lane for each part of the Data Flow diagram, with today marked.",
     model: "Object model: what one row stands for in each table and view (its grain), and which columns join one to another. Hover a box, a line or a table for the counts, the key test and the join, then browse or query it.",
   } satisfies Record<AppView, string>,
 

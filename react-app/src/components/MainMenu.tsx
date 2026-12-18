@@ -1,12 +1,13 @@
 import { HINTS } from "../data/hints";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql" | "flow" | "model";
+export type AppView = "dashboard" | "ipeds" | "hei" | "validation" | "dictionary" | "sql" | "flow" | "calendar" | "model";
 
-// Data Flow is first because it is the map for the other six tabs, and it is
+// Data Flow is first because it is the map for the other tabs, and it is
 // the view the site opens on (HOME_VIEW in App.tsx).
 export const VIEWS: { id: AppView; label: string; short: string }[] = [
   { id: "flow", label: "Data Flow", short: "Flow" },
+  { id: "calendar", label: "Data Calendar", short: "Calendar" },
   { id: "model", label: "Object Model", short: "Model" },
   { id: "dashboard", label: "Enrollment Dashboard", short: "Dashboard" },
   { id: "ipeds", label: "IPEDS 12-Month Enrollment", short: "IPEDS E12" },

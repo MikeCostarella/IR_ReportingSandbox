@@ -45,6 +45,9 @@ Created by Mike Costarella, Costarella Innovations, LLC.
   each process that reshapes it, the files produced, where they are sent, and
   the return path for rows held back by the edits. Each box links to the tab,
   table or script it stands for.
+- **Data Calendar** — the same work across the reporting year, August to July:
+  one lane for each part of the diagram, with the IPEDS collection windows, the
+  Ohio HEI file dates and today marked.
 - **Object Model** — what one row stands for in each table and view, and how
   they join: counts, the key test, and each join written out and runnable.
 - **Hover explanations** — on every view, rest the pointer on a tab, tile, chart

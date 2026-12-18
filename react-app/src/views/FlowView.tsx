@@ -3,7 +3,6 @@ import type { AppView } from "../components/MainMenu";
 import { useData } from "../hooks/useData";
 import { fmtInt } from "../lib/format";
 import { FLOW_HINTS, FLOW_URLS } from "../data/hints";
-import YearCalendar from "../components/YearCalendar";
 import type { Dashboard, E12, Hei, Validation } from "../types/data";
 
 /**
@@ -180,20 +179,14 @@ export default function FlowView({ onGo }: { onGo: (v: AppView, query?: string) 
           Hover a box for what happens there and when (the panel stays open while you move the pointer into it, so you can select its text or use its link), or an arrow for what moves along it and in which format. Most boxes are links: click one to open the table, script, file or tab it stands for.
           A box or arrow that refers to a web site shows its address in the hover text: click the address, or the box or arrow itself, to open the site in a new tab.
           Dashed boxes are outside the sandbox, and nothing is actually submitted: the pipeline stops at the files.
+          For when each step happens across the year, see the{" "}
+          <button type="button" className="stat-link" data-tip="Open the Data Calendar tab: every dated piece of work in this diagram on one twelve-month timeline." onClick={() => onGo("calendar")}>Data Calendar</button> tab.
         </p>
         <div className="flow-legend">
           {([["source", "Source data"], ["process", "Process"], ["output", "File produced"], ["dest", "Where it goes"], ["held", "Sent back for correction"], ["outside", "Outside the sandbox"]] as const).map(([k, label]) => (
             <Fragment key={k}><span className={`flow-key ${k}`} aria-hidden="true" /><span>{label}</span></Fragment>
           ))}
         </div>
-      </section>
-      <section className="card wide">
-        <h2 data-tip={FLOW_HINTS.calendar}>The year in the data flow: August 2026 to July 2027</h2>
-        <YearCalendar />
-        <p className="card-note">
-          One lane for each part of the diagram above. Hover a bar or a diamond for what the work is, when it happens and where the date comes from; the panel stays open so you can select its text. Solid marks are from a published schedule.
-          Dashed marks are inferred from general practice, from last year's pattern or from one Ohio institution's schedule, and each says which.
-        </p>
       </section>
     </div>
   );
