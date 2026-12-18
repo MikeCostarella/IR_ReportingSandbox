@@ -50,7 +50,7 @@ Created by Mike Costarella, Costarella Innovations, LLC.
 - **Hover explanations** — on every view, rest the pointer on a tab, tile, chart
   title, bar, table heading, survey variable or file field for a plain-English
   account of what it shows and how it is calculated. All of the text is in `react-app/src/data/hints.ts`.
-- Fleet **hamburger accordion menu** (View, Tools, Data Sources, My Ohio Pages,
+- Fleet **hamburger accordion menu** (View, Tools, Data Sources, Education Apps, My Ohio Pages,
   Links), **view tabs** callable from the URL (`#/view/ipeds`, `#/view/hei`, …),
   a **help pane** that slides in at the right edge, CSV export of the current
   view (UTF-8 BOM, RFC-4180), download of the submission files, and a **build

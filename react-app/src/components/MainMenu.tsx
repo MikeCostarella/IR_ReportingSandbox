@@ -32,6 +32,15 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: "Corrections", url: "https://mikecostarella.github.io/OhioCorrections/" },
 ].sort((a, b) => a.label.localeCompare(b.label));
 
+// The other education apps in the fleet: the two higher-education apps built on
+// the same federal data this sandbox reports into, and the two K-12 apps.
+const EDUCATION_APPS: { label: string; url: string; hint: string }[] = [
+  { label: "College Majors", url: "https://mikecostarella.github.io/OhioCollegeMajors/", hint: "Open College Majors: which majors can be earned where, built on federal IPEDS completions (new tab)" },
+  { label: "Learning Institutions", url: "https://mikecostarella.github.io/OhioLearningInstitutions/", hint: "Open Learning Institutions: every Ohio college and university on a map, with its federal figures (new tab)" },
+  { label: "School Districts", url: "https://mikecostarella.github.io/OhioSchoolDistricts/", hint: "Open School Districts: Ohio K-12 districts, with boundaries, report cards, spending and revenue (new tab)" },
+  { label: "Schools", url: "https://mikecostarella.github.io/OhioSchools/", hint: "Open Schools: every Ohio K-12 school, public and private, with enrollment and ratings (new tab)" },
+];
+
 // The specifications the sandbox's file formats were built from.
 const DATA_LINKS: { label: string; url: string }[] = [
   { label: "IPEDS survey materials & import specs", url: "https://surveys.nces.ed.gov/ipeds/public/survey-materials/index" },
@@ -54,13 +63,13 @@ interface Props {
 
 /**
  * Hamburger accordion menu (left of the title). Sections: View, Tools,
- * Data Sources, My Ohio Pages, and Links. Each section header is a
+ * Data Sources, Education Apps, My Ohio Pages, and Links. Each section header is a
  * collapsible toggle; the collapsed set persists while the app is open.
  * Opens on click; closes on outside click / Escape.
  */
 export default function MainMenu(p: Props) {
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(["Tools", "Data Sources", "My Ohio Pages", "Links"]));
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(["Tools", "Data Sources", "Education Apps", "My Ohio Pages", "Links"]));
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -111,8 +120,8 @@ export default function MainMenu(p: Props) {
     </button>
   );
 
-  const Ext = ({ label, url }: { label: string; url: string }) => (
-    <a role="menuitem" className="menu-item menu-link" href={url} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+  const Ext = ({ label, url, hint }: { label: string; url: string; hint?: string }) => (
+    <a role="menuitem" className="menu-item menu-link" href={url} target="_blank" rel="noreferrer" title={hint} onClick={() => setOpen(false)}>
       {label} &#8599;
     </a>
   );
@@ -140,6 +149,10 @@ export default function MainMenu(p: Props) {
 
           <Section title="Data Sources">
             {DATA_LINKS.map((l) => <Ext key={l.url} label={l.label} url={l.url} />)}
+          </Section>
+
+          <Section title="Education Apps">
+            {EDUCATION_APPS.map((a) => <Ext key={a.url} label={a.label} url={a.url} hint={a.hint} />)}
           </Section>
 
           <Section title="My Ohio Pages">

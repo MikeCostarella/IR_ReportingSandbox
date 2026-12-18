@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-18 - Education Apps menu section
+
+- Main menu: a new **Education Apps** section, above My Ohio Pages, links to the
+  fleet's other education apps (College Majors, Learning Institutions, School
+  Districts, Schools). Each opens in a new tab and has hover text saying what
+  the app is. The same section is in College Majors and Learning Institutions.
+
 ## 2026-12-08 - link preview
 
 - `index.html` carries the link-preview tags (og:title, og:description, og:url, og:image, twitter:card),
