@@ -131,7 +131,18 @@ export default function HoverTip() {
     >
       {tip.text.split("\n\u00a7").map((part, i) => {
         // Plain text, optionally followed by labelled sections: "\n§Label\nbody".
-        if (i === 0) return <div key={i}>{part}</div>;
+        // A hint that opens "Tables: stored rows…" gets its lead as a title line.
+        if (i === 0) {
+          const lead = /^([A-Z][^:.\n]{0,40}): (?=\S)/.exec(part);
+          if (!lead) return <div key={i}>{part}</div>;
+          const rest = part.slice(lead[0].length);
+          return (
+            <div key={i}>
+              <div className="hover-tip-title">{lead[1]}</div>
+              {rest.charAt(0).toUpperCase() + rest.slice(1)}
+            </div>
+          );
+        }
         const cut = part.indexOf("\n");
         const label = part.slice(0, cut);
         let body = part.slice(cut + 1);

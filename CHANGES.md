@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-18 - Object Model hover panels easier to read
+
+- The hover panels on the Object Model tab (table cards, diagram boxes and lines) use larger type
+  (14px text, 13px sample rows, was 12.5 and 11.5), brighter text, an accent-coloured title,
+  a stronger header row and striped sample rows.
+- The small hover tips on every tab match them: 14px text, wider (440px), and a hint that opens
+  with a lead such as "Tables: ..." shows that lead as an accent-coloured title line.
+
 ## 2026-12-18 - Object Model fits one window
 
 - The diagram and the whole grid now fit a desktop window without scrolling (measured at 1932 x 965).
