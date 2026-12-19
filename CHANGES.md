@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-18 - Object Model fits one window
+
+- The diagram and the whole grid now fit a desktop window without scrolling (measured at 1932 x 965).
+- Table cards are two lines: name with its column count, then the key. What a table holds moved
+  into the card's hover panel, above its first rows.
+- An object with more than two tables in a layer (Reference, Survey cells) has a row of its own
+  under the grid, cards side by side, instead of a column five cards tall.
+- "Why the grain matters" is a toggle in the first card's heading row; it opens under the diagram
+  and carries the join-column note and the build line. The two instruction paragraphs became one
+  line beside each heading; the longer text is in the heading hovers.
+
 ## 2026-12-18 - Data Calendar tab
 
 - The yearly calendar moves off the Data Flow tab onto its own **Data Calendar**

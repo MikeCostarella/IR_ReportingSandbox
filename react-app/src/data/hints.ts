@@ -725,8 +725,8 @@ export const MODEL_HINTS = {
   model:
     "The seven objects the database describes, and how one leads to the next. Each box shows the key column it adds, and how many there are in the sandbox. Hover a box or a line for more. \"1\" and \"many\" say how many rows on each side: one person has many student-terms. Three columns carry nearly every join: PERSON_UID (the person), ACADEMIC_PERIOD (the term code, such as 202530 for Fall 2025) and COURSE_REFERENCE_NUMBER (CRN, the section).",
   grid:
-    "A grid of tables and views. Each column is one object at one grain, where grain means what a single row stands for. The top row is the tables the generator writes; the bottom row is the views the SQL scripts build on them. Anything in the same column joins on that column's key.",
-  notes: "Grain is what one row stands for. Most wrong numbers in reporting come from counting at the wrong grain, or from a join that quietly repeats rows.",
+    "A grid of tables and views. Each column is one object at one grain, where grain means what a single row stands for. The top row is the tables the generator writes; the bottom row is the views the SQL scripts build on them. Anything in the same column joins on that column's key. An object with many small tables, such as the reference tables and the survey's own cells, has a row of its own underneath, with its tables side by side.",
+  notes: "Open the longer explanation under the diagram: the three join columns, and how a join can quietly repeat rows. Grain is what one row stands for. Most wrong numbers in reporting come from counting at the wrong grain, or from a join that quietly repeats rows.",
   layers: {
     tables: "Tables: stored rows, written by the generator in the shape of an ODS (Operational Data Store, the reporting copy of a student system). Each declares a primary key, the columns that identify one row.",
     views: "Views: saved queries over the tables, written in the numbered SQL scripts. A view stores nothing and declares no key, so its grain has to be tested.",

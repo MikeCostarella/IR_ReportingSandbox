@@ -71,12 +71,12 @@ function TableCard({ t, hot, dim, onGo }: { t: ObjectModelTable; hot: boolean; d
       onFocus={() => setOpen(true)}
       onBlur={(e) => { if (!card.current?.contains(e.relatedTarget as Node | null)) setOpen(false); }}
     >
-      <div className="om-name">{t.name}</div>
-      <div className="om-meta">{t.columns} columns</div>
+      {/* Two lines, so the whole grid fits a window: what the table holds is in the hover panel. */}
+      <div className="om-head"><span className="om-name">{t.name}</span><span className="om-meta">{t.columns} columns</span></div>
       <div className="om-keys">{t.keys.join(" + ")}</div>
-      {t.note && <div className="om-note">{t.note}</div>}
       <div ref={pop} className="om-pop" role="group" aria-label={`Preview of ${t.table}`}>
         <div className="om-pop-name">{t.table}</div>
+        {t.note && <div className="om-pop-note">{t.note}</div>}
         {v.state === "rows" && (
           <>
             <div className="om-pop-meta">{fmtInt(v.total)} made-up rows. First {v.rows.length} shown, {v.cols.length} of {v.ncols} columns, key columns first.</div>
@@ -318,24 +318,47 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
     if (focus) focusBar.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [focus]);
   const flash = focus?.tables ?? [];
+  // The longer explanation opens under the diagram when asked for, so the diagram and the grid fit one window.
+  const [notesOpen, setNotesOpen] = useState(false);
   if (loading) return <Loading what="the object model" />;
   if (error || !data) return <LoadError what="object_model.json" error={error ?? "empty"} />;
+
+  // An object with more than two tables in one layer (the reference tables, the
+  // survey's own cells) would make its column five cards tall. Those objects get
+  // a row of their own under the grid, with their cards side by side.
+  const cardsAt = (layer: string, object: string) => data.tables.filter((t) => t.layer === layer && t.object === object);
+  const isWide = (object: string) => data.layers.some((l) => cardsAt(l.id, object).length > 2);
+  const cols = data.objects.filter((o) => !isWide(o.id));
+  const wide = data.objects.filter((o) => isWide(o.id));
+  const card = (t: ObjectModelTable) => <TableCard key={t.table} t={t} hot={hot.includes(t.table) || flash.includes(t.table)} dim={!!focus && !flash.includes(t.table)} onGo={onGo} />;
 
   return (
     <div className="page om">
       <section className="card wide">
-        <h2 data-tip={MODEL_HINTS.model}>The model: seven objects and how they join</h2>
+        <div className="om-h">
+          <h2 data-tip={MODEL_HINTS.model}>The model: seven objects and how they join</h2>
+          <span className="card-note"><b>Hover a box or a line</b> for the counts, the key test and the join. <b>Click a box</b> to pick out its tables in the grid.</span>
+          <button type="button" className={"section-toggle om-why" + (notesOpen ? " open" : "")} aria-expanded={notesOpen} data-tip={MODEL_HINTS.notes} onClick={() => setNotesOpen(!notesOpen)}>
+            <span className="chev" aria-hidden="true">▸</span> Why the grain matters
+          </button>
+        </div>
         <Diagram data={data} onGo={onGo} onHot={onHot} onShow={showInGrid} />
-        <p className="card-note"><b>Hover a box</b> for how many there are, the tables at that grain, and whether each table's key really identifies one row. <b>Hover a line</b> for how many of one go with one of the other, and the join written out. Click a box to pick out its tables in the grid below.</p>
-        <div className="prose" dangerouslySetInnerHTML={{ __html: data.modelNoteHtml }} />
+        {notesOpen && (
+          <div className="prose om-notes">
+            <div dangerouslySetInnerHTML={{ __html: data.modelNoteHtml }} />
+            <div dangerouslySetInnerHTML={{ __html: data.notesHtml }} />
+            <p className="fineprint">
+              Built {data.built} by <code>tools/07_build_object_model.py</code> from the synthetic database: {data.shown} tables and views.
+            </p>
+          </div>
+        )}
       </section>
 
       <section className="card wide">
-        <h2 data-tip={MODEL_HINTS.grid}>Where each object lives</h2>
-        <p className="card-note">
-          Tables and views in the same column describe the same object at the same grain, so they join to each other on that column's key. Each card shows
-          the column count and the key columns. <b>Hover a card</b> for its first rows, all made up, then browse or query it from the panel.
-        </p>
+        <div className="om-h">
+          <h2 data-tip={MODEL_HINTS.grid}>Where each object lives</h2>
+          <span className="card-note">Same column, same grain, same key. <b>Hover a card</b> for what it holds and its first rows, then browse or query it.</span>
+        </div>
         {focus && (
           <div ref={focusBar} className="om-focus-bar" role="status">
             <span>Showing the <b>{focus.tables.length}</b> {focus.tables.length === 1 ? "table" : "tables and views"} at the <b>{focus.title}</b> grain. The rest are dimmed.</span>
@@ -347,31 +370,30 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
             <thead>
               <tr>
                 <th />
-                {data.objects.map((o) => <th key={o.id} className="om-obj" data-tip={`${o.name}: ${o.desc} Key: ${o.key}.`}><div>{o.name}</div><div className="om-keys">{o.key}</div></th>)}
+                {cols.map((o) => <th key={o.id} className="om-obj" data-tip={`${o.name}: ${o.desc} Key: ${o.key}.`}><div>{o.name}</div><div className="om-keys">{o.key}</div></th>)}
               </tr>
             </thead>
             <tbody>
               {data.layers.map((l) => (
                 <tr key={l.id}>
                   <th className={`om-layer om-${l.id}`} data-tip={MODEL_HINTS.layers[l.id]}><div>{l.name}</div><div className="om-layer-desc">{l.desc}</div></th>
-                  {data.objects.map((o) => {
-                    const cards = data.tables.filter((t) => t.layer === l.id && t.object === o.id);
-                    return <td key={o.id}>{cards.length ? cards.map((t) => <TableCard key={t.table} t={t} hot={hot.includes(t.table) || flash.includes(t.table)} dim={!!focus && !flash.includes(t.table)} onGo={onGo} />) : <div className="om-none">none</div>}</td>;
+                  {cols.map((o) => {
+                    const cards = cardsAt(l.id, o.id);
+                    return <td key={o.id}>{cards.length ? cards.map(card) : <div className="om-none">none</div>}</td>;
                   })}
                 </tr>
               ))}
+              {wide.flatMap((o) => data.layers.filter((l) => cardsAt(l.id, o.id).length > 0).map((l) => (
+                <tr key={`${o.id}:${l.id}`}>
+                  <th className={`om-layer om-${l.id}`} data-tip={`${o.name}: ${o.desc} Key: ${o.key}. ${MODEL_HINTS.layers[l.id]}`}><div>{o.name}</div><div className="om-layer-desc">{l.name} · {o.key}</div></th>
+                  <td colSpan={cols.length}><div className="om-flow">{cardsAt(l.id, o.id).map(card)}</div></td>
+                </tr>
+              )))}
             </tbody>
           </table>
         </div>
       </section>
 
-      <section className="card wide prose">
-        <h2 data-tip={MODEL_HINTS.notes}>Why the grain matters</h2>
-        <div dangerouslySetInnerHTML={{ __html: data.notesHtml }} />
-      </section>
-      <p className="fineprint">
-        Built {data.built} by <code>tools/07_build_object_model.py</code> from the synthetic database: {data.shown} tables and views.
-      </p>
     </div>
   );
 }
