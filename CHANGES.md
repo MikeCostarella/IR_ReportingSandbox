@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-18 - Object Model row-label tips open under the label
+
+- The hover on a grid row label (Tables, Views, Reference, Survey cells) is attached to the label
+  text, not the whole cell, so the tip opens right under the words instead of below the row.
+- A hint whose lead starts with a lower-case name also gets the title line.
+
 ## 2026-12-18 - Object Model hover panels easier to read
 
 - The hover panels on the Object Model tab (table cards, diagram boxes and lines) use larger type

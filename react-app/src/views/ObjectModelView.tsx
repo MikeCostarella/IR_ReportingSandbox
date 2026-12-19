@@ -376,7 +376,7 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
             <tbody>
               {data.layers.map((l) => (
                 <tr key={l.id}>
-                  <th className={`om-layer om-${l.id}`} data-tip={MODEL_HINTS.layers[l.id]}><div>{l.name}</div><div className="om-layer-desc">{l.desc}</div></th>
+                  <th className={`om-layer om-${l.id}`}><div className="om-layer-label" data-tip={MODEL_HINTS.layers[l.id]}><div>{l.name}</div><div className="om-layer-desc">{l.desc}</div></div></th>
                   {cols.map((o) => {
                     const cards = cardsAt(l.id, o.id);
                     return <td key={o.id}>{cards.length ? cards.map(card) : <div className="om-none">none</div>}</td>;
@@ -385,7 +385,7 @@ export default function ObjectModelView({ onGo }: { onGo: (v: AppView, query?: s
               ))}
               {wide.flatMap((o) => data.layers.filter((l) => cardsAt(l.id, o.id).length > 0).map((l) => (
                 <tr key={`${o.id}:${l.id}`}>
-                  <th className={`om-layer om-${l.id}`} data-tip={`${o.name}: ${o.desc} Key: ${o.key}. ${MODEL_HINTS.layers[l.id]}`}><div>{o.name}</div><div className="om-layer-desc">{l.name} · {o.key}</div></th>
+                  <th className={`om-layer om-${l.id}`}><div className="om-layer-label" data-tip={`${o.name}: ${o.desc} Key: ${o.key}. ${MODEL_HINTS.layers[l.id]}`}><div>{o.name}</div><div className="om-layer-desc">{l.name} · {o.key}</div></div></th>
                   <td colSpan={cols.length}><div className="om-flow">{cardsAt(l.id, o.id).map(card)}</div></td>
                 </tr>
               )))}

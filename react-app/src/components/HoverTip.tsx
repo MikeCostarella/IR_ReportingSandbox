@@ -133,7 +133,7 @@ export default function HoverTip() {
         // Plain text, optionally followed by labelled sections: "\n§Label\nbody".
         // A hint that opens "Tables: stored rows…" gets its lead as a title line.
         if (i === 0) {
-          const lead = /^([A-Z][^:.\n]{0,40}): (?=\S)/.exec(part);
+          const lead = /^([A-Za-z_][^:.\n]{0,40}): (?=\S)/.exec(part);
           if (!lead) return <div key={i}>{part}</div>;
           const rest = part.slice(lead[0].length);
           return (
